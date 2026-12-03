@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇳🇵 कक्षा १२ सामाजिक अध्ययन तथा जीवनोपयोगी शिक्षा — 📌 पाठ १०: सामाजिक नक्साङ्कमा भूसूचना प्रणालीको प्रयोग (GIS, RS, GPS) — Complete & Balanced Study Capsule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" defer></script>
+<style>
+:root{
+  --purple:#8b5cf6;--magenta:#d946ef;--pink:#ec4899;--orange:#f97316;--amber:#f59e0b;--yellow:#fbbf24;--lime:#84cc16;--emerald:#10b981;--cyan:#06b6d4;--blue:#3b82f6;--red:#ef4444;
+  --ink:#1e1b4b;--soft:#4c1d95;--card:#fff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(139,92,246,.18);
+  --shadow-lg:0 18px 45px rgba(217,70,239,.30);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Mukta','Kalimati','Noto Sans Devanagari',system-ui,sans-serif;font-size:20px;line-height:1.85;color:var(--ink);background:radial-gradient(circle at 0 0,#cffafe 0,transparent 38%),radial-gradient(circle at 100% 8%,#fde68a 0,transparent 38%),radial-gradient(circle at 50% 100%,#bbf7d0 0,transparent 42%),linear-gradient(135deg,#ecfeff,#f0f9ff 50%,#fefce8);background-attachment:fixed;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5{line-height:1.5;margin:0 0 .6em;font-weight:700;letter-spacing:.2px}h1,h2,h3,h4{font-size:21px}p,ul,ol{font-size:20px;line-height:1.85;color:var(--soft);margin:0 0 14px}li{margin-bottom:9px}li::marker{color:var(--magenta);font-weight:800}strong{color:var(--ink);font-weight:800}em{color:#831843}a{color:inherit}
+.menu-btn,.print-btn,#scrollTop{position:fixed;z-index:1200;border:0;cursor:pointer;color:#fff;box-shadow:0 10px 24px rgba(30,27,75,.35);transition:.25s ease}.menu-btn{top:18px;left:18px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--emerald));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.menu-btn span{width:26px;height:3.5px;background:#fff;border-radius:4px;transition:.3s}.menu-btn:hover,.print-btn:hover{transform:translateY(-3px) scale(1.04)}.menu-btn.active span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}.menu-btn.active span:nth-child(2){opacity:0}.menu-btn.active span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg)}.print-btn{top:18px;right:18px;height:52px;padding:0 20px;border-radius:16px;font:800 16px 'Mukta';letter-spacing:1px;background:linear-gradient(135deg,var(--orange),var(--amber),var(--pink))}.print-btn .ico{font-size:20px;margin-right:8px}
+.overlay{position:fixed;inset:0;background:rgba(30,27,75,.48);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;z-index:1050}.overlay.show{opacity:1;visibility:visible}.drawer{position:fixed;top:0;left:0;height:100%;width:345px;max-width:88vw;z-index:1100;transform:translateX(-105%);transition:transform .38s cubic-bezier(.22,1,.36,1);background:linear-gradient(170deg,#fff,#ecfeff 52%,#fefce8);box-shadow:14px 0 45px rgba(30,27,75,.28);display:flex;flex-direction:column;overflow:hidden;border-right:4px solid var(--cyan)}.drawer.open{transform:translateX(0)}.drawer-head{padding:78px 24px 18px;background:linear-gradient(135deg,#0e7490,#0891b2,#059669);color:#fff}.drawer-head h2{font-size:21px;margin:0;color:#fff}.drawer-head p{font-size:15px;margin:6px 0 0;color:#cffafe}.drawer-nav{flex:1;overflow-y:auto;padding:16px 14px 40px}.drawer-nav a{display:block;text-decoration:none;color:var(--soft);font-size:17px;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:4px;border-left:4px solid transparent;transition:.2s;line-height:1.5}.drawer-nav a:hover{background:#cffafe;color:var(--blue);border-left-color:var(--cyan);transform:translateX(4px)}.drawer-nav a.sub{font-size:16px;padding-left:30px;font-weight:500;color:#0e7490}.group-title{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);padding:16px 14px 6px;margin-top:6px;border-top:1px dashed rgba(6,182,212,.3)}
+.page{max-width:1020px;margin:0 auto;padding:100px 22px 90px}.hero{position:relative;border-radius:26px;padding:40px 34px;margin-bottom:24px;color:#fff;background:linear-gradient(135deg,#0e7490 0%,#0891b2 22%,#2563eb 48%,#7c3aed 75%,#10b981 100%);box-shadow:var(--shadow-lg);overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}.hero:before{width:260px;height:260px;top:-105px;right:-70px}.hero:after{width:180px;height:180px;bottom:-85px;left:-45px;background:rgba(134,239,172,.25)}.hero h1,.hero .hero-sub,.hero .chips{position:relative;z-index:2}.hero h1{font-size:21px;line-height:1.65;margin:0 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.28)}.hero .hero-sub{font-size:19px;margin:0;font-weight:600;color:#bbf7d0;line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{font-size:15px;font-weight:700;padding:6px 15px;border-radius:999px;background:rgba(255,255,255,.20);border:1.5px solid rgba(255,255,255,.55)}
+.study-guide{background:linear-gradient(135deg,#ecfeff,#cffafe 50%,#dbeafe);border:2px solid var(--cyan);border-radius:16px;padding:20px 26px;margin:0 0 26px;box-shadow:0 8px 24px rgba(6,182,212,.15);break-inside:avoid;scroll-margin-top:88px}.study-guide .sg-label{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--cyan),var(--blue));padding:5px 16px;border-radius:999px;margin-bottom:12px}.study-guide p{margin:0;font-size:19px;line-height:1.8;color:var(--ink)}
+.print-toc{display:none;background:#fff;border:2px solid var(--cyan);border-radius:12px;padding:20px 24px 22px;margin-bottom:16px}.print-toc h2{display:block;color:#fff;background:linear-gradient(120deg,var(--cyan),var(--blue));padding:8px 18px;border-radius:10px;font-size:21px}.print-toc ol{margin:0;padding-left:24px;font-size:17px}.section{background:var(--card);border-radius:var(--radius);padding:30px 30px 26px;margin-bottom:32px;box-shadow:var(--shadow);border-top:6px solid var(--magenta);scroll-margin-top:88px}.s2{border-top-color:var(--cyan)}.s3{border-top-color:var(--amber)}.s4{border-top-color:var(--pink)}.s5{border-top-color:var(--orange)}.s6{border-top-color:var(--red)}.section>h2{display:inline-block;margin:0 0 22px;padding:10px 22px;border-radius:14px;color:#fff;background:linear-gradient(120deg,var(--purple),var(--magenta));box-shadow:0 8px 20px rgba(139,92,246,.3);break-after:avoid}.s2>h2{background:linear-gradient(120deg,#0891b2,#2563eb);box-shadow:0 8px 20px rgba(6,182,212,.3)}.s3>h2{background:linear-gradient(120deg,#d97706,#f59e0b);box-shadow:0 8px 20px rgba(245,158,11,.3)}.s4>h2{background:linear-gradient(120deg,#db2777,#f97316);box-shadow:0 8px 20px rgba(236,72,153,.3)}.s5>h2{background:linear-gradient(120deg,#ea580c,#dc2626);box-shadow:0 8px 20px rgba(249,115,22,.3)}.s6>h2{background:linear-gradient(120deg,#dc2626,#d946ef);box-shadow:0 8px 20px rgba(239,68,68,.3)}.sub-block{background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-left:7px solid var(--cyan);border-radius:14px;padding:18px 22px;margin:26px 0;scroll-margin-top:88px}.sub-block:nth-of-type(even){background:linear-gradient(135deg,#eff6ff,#fff7ed);border-left-color:var(--blue)}.sub-block h3{color:#0e7490;margin:0 0 14px}.sub-block:nth-of-type(even) h3{color:#1d4ed8}h4{color:#be123c;margin:18px 0 8px;padding-left:12px;border-left:4px solid var(--orange);break-after:avoid;font-size:20px}h5{color:var(--emerald);font-size:19px;margin:16px 0 8px;font-weight:700;padding-left:10px;border-left:3px solid var(--lime);break-after:avoid}
+.gloss{display:grid;gap:12px;margin-top:14px}.gloss-item{background:linear-gradient(135deg,#fff,#ecfeff);border:1.5px solid rgba(6,182,212,.18);border-left:6px solid var(--cyan);border-radius:12px;padding:14px 18px;break-inside:avoid}.gloss-item .term{font-weight:800;color:var(--ink)}.gloss-item:nth-child(1){border-left-color:var(--cyan)}.gloss-item:nth-child(2){border-left-color:var(--blue)}.gloss-item:nth-child(3){border-left-color:var(--purple)}.gloss-item:nth-child(4){border-left-color:var(--magenta)}.gloss-item:nth-child(5){border-left-color:var(--pink)}.gloss-item:nth-child(6){border-left-color:var(--orange)}.gloss-item:nth-child(7){border-left-color:var(--amber)}.gloss-item:nth-child(8){border-left-color:var(--emerald)}.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;font-weight:800;margin-right:8px;vertical-align:middle;background:linear-gradient(135deg,var(--cyan),var(--blue))}.gloss-item:nth-child(2) .num{background:linear-gradient(135deg,var(--blue),var(--purple))}.gloss-item:nth-child(3) .num{background:linear-gradient(135deg,var(--purple),var(--magenta))}.gloss-item:nth-child(4) .num{background:linear-gradient(135deg,var(--magenta),var(--pink))}.gloss-item:nth-child(5) .num{background:linear-gradient(135deg,var(--pink),var(--orange))}.gloss-item:nth-child(6) .num{background:linear-gradient(135deg,var(--orange),var(--amber))}.gloss-item:nth-child(7) .num{background:linear-gradient(135deg,var(--amber),var(--yellow))}.gloss-item:nth-child(8) .num{background:linear-gradient(135deg,var(--lime),var(--emerald))}
+.table-wrap{overflow-x:auto;border-radius:16px;box-shadow:0 8px 24px rgba(6,182,212,.14);margin:18px 0 26px;border:2px solid rgba(6,182,212,.16);break-inside:avoid}table{width:100%;border-collapse:collapse;min-width:720px;background:#fff;font-size:18px}thead th{background:linear-gradient(120deg,var(--cyan),var(--blue));color:#fff;font-size:17px;text-align:left;padding:14px 16px;border-right:1px solid rgba(255,255,255,.25)}tbody td{padding:13px 16px;font-size:17px;line-height:1.7;color:var(--soft);border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;vertical-align:top}tbody td:first-child{font-weight:700;color:var(--ink);background:#ecfeff}tbody tr:nth-child(even) td{background:#f0f9ff}tbody tr:nth-child(even) td:first-child{background:#bae6fd}tbody tr:hover td{background:#fff7ed}.table-wrap.amber{box-shadow:0 8px 24px rgba(245,158,11,.14);border-color:rgba(245,158,11,.16)}.table-wrap.amber thead th{background:linear-gradient(120deg,var(--amber),var(--orange))}.table-wrap.amber tbody td:first-child{background:#fffbeb}.table-wrap.amber tbody tr:nth-child(even) td{background:#fef3c7}.table-wrap.amber tbody tr:nth-child(even) td:first-child{background:#fde68a}
+.mnemonic{background:linear-gradient(135deg,#fffbeb,#fef3c7 50%,#fef9c3);border:2px solid var(--amber);border-left:7px solid var(--orange);border-radius:14px;padding:16px 20px;margin:18px 0;break-inside:avoid;box-shadow:0 6px 18px rgba(245,158,11,.12)}.mnemonic-title{font-size:19px;font-weight:800;color:#92400e;margin:0 0 10px;line-height:1.5}.mnemo-code{display:inline-block;background:linear-gradient(120deg,var(--amber),var(--orange));color:#fff;padding:3px 12px;border-radius:8px;font-size:17px;font-weight:800;letter-spacing:1px;margin:0 2px;box-shadow:0 3px 8px rgba(245,158,11,.3)}.mnemonic ul{margin:8px 0 0}.mnemonic li{font-size:17px;margin-bottom:6px;color:var(--soft);line-height:1.6}
+.flowchart{background:linear-gradient(135deg,#ecfeff,#cffafe 50%,#f0fdfa);border:2px solid var(--cyan);border-radius:16px;padding:22px 18px 24px;margin:20px 0;break-inside:avoid;box-shadow:0 8px 24px rgba(6,182,212,.15)}.flow-label{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--cyan),var(--blue));padding:4px 14px;border-radius:999px;margin-bottom:18px}.flow-node{border-radius:12px;padding:14px 16px;text-align:center;font-weight:700;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);font-size:17px;line-height:1.5;max-width:460px;margin:0 auto}.flow-node small{display:block;font-weight:500;font-size:14px;opacity:.92;margin-top:3px}.flow-root{background:linear-gradient(135deg,#4c1d95,#7c3aed,#9333ea)}.flow-result{background:linear-gradient(135deg,#059669,#10b981,#14b8a6)}.flow-cols{display:flex;gap:12px;justify-content:center;align-items:stretch;margin:0 auto;max-width:720px}.flow-col{flex:1;min-width:0}.flow-gps{background:linear-gradient(135deg,#dc2626,#f59e0b)}.flow-rs{background:linear-gradient(135deg,#0891b2,#06b6d4)}.flow-gis{background:linear-gradient(135deg,#7c3aed,#a855f7)}.flow-conn{text-align:center;color:var(--cyan);font-size:26px;line-height:1;margin:8px 0;font-weight:800}
+.note{background:linear-gradient(135deg,#fff7ed,#fefce8);border:2px dashed var(--amber);border-radius:14px;padding:18px 22px;margin:18px 0}.quote{background:linear-gradient(135deg,#ecfeff,#cffafe);border-left:6px solid var(--cyan);border-radius:10px;padding:14px 18px;margin:12px 0;font-style:italic;color:#0e7490;font-size:18px;line-height:1.7;break-inside:avoid}
+.qa{background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border-left:7px solid var(--emerald);border-radius:14px;padding:18px 22px;margin:20px 0;break-inside:avoid}.qa.short{background:linear-gradient(135deg,#faf5ff,#fce7f3);border-left-color:var(--purple)}.qa .q{font-size:20px;font-weight:800;color:#047857;margin:0 0 12px}.qa.short .q{color:var(--purple)}.a-label{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--emerald),var(--cyan));padding:3px 14px;border-radius:999px;margin-bottom:10px}.qa.short .a-label{background:linear-gradient(120deg,var(--purple),var(--magenta))}.practice-group>h3{color:var(--red);margin-top:26px}
+#scrollTop{right:22px;bottom:26px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--emerald));font-size:24px;opacity:0;visibility:hidden;transform:translateY(24px) scale(.85);transition:.25s}#scrollTop.show{opacity:1;visibility:visible;transform:none}#scrollTop:hover{transform:translateY(-5px) scale(1.08)}.footer{text-align:center;padding:26px 18px;font-size:17px;font-weight:600;color:var(--ink);border-top:3px dashed rgba(6,182,212,.25);margin-top:12px}
+.pdf-loading{position:fixed;inset:0;background:rgba(30,27,75,.78);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}.pdf-loading.show{display:flex}.pdf-loading-box{background:#fff;border-radius:22px;padding:32px 36px;text-align:center;max-width:340px;width:100%}.pdf-spinner{width:56px;height:56px;border:5px solid rgba(6,182,212,.18);border-top-color:var(--cyan);border-radius:50%;animation:spin .85s linear infinite;margin:0 auto 18px}@keyframes spin{to{transform:rotate(360deg)}}.pdf-loading-box p{font-weight:800;color:var(--ink)}
+body.pdf-capture{background:#fff!important}body.pdf-capture .menu-btn,body.pdf-capture .print-btn,body.pdf-capture #scrollTop,body.pdf-capture .drawer,body.pdf-capture .overlay,body.pdf-capture .pdf-loading{display:none!important}body.pdf-capture .print-toc{display:block!important;break-after:page}body.pdf-capture .page{padding:22px 26px 30px!important;max-width:100%!important;overflow:visible!important}body.pdf-capture .table-wrap,body.pdf-capture .flowchart,body.pdf-capture .mnemonic{overflow:visible!important}body.pdf-capture table{min-width:0!important;width:100%!important;table-layout:fixed}body.pdf-capture td,body.pdf-capture th{word-break:break-word;overflow-wrap:anywhere}body.pdf-capture .flow-cols{flex-wrap:wrap}
+@media(max-width:640px){body{font-size:19px}p,ul,ol,li{font-size:19px}.page{padding:92px 14px 90px}.hero{padding:30px 22px;border-radius:20px}.section{padding:22px 18px}.sub-block,.qa,.mnemonic,.note{padding:16px}.menu-btn{width:52px;height:52px;top:14px;left:14px}.print-btn{height:46px;padding:0 14px;top:14px;right:14px}.print-btn .txt{font-size:14px}table{font-size:16px;min-width:620px}thead th,tbody td{font-size:16px;padding:11px 12px}#scrollTop{right:16px;bottom:18px;width:52px;height:52px}.flow-node{font-size:16px;padding:12px 10px}.flow-cols{flex-direction:column;gap:10px}.flow-col{max-width:100%}}
+@page{size:A4;margin:13mm 12mm 15mm}@media print{html,body{background:#fff!important;font-size:20px!important}body{line-height:1.72;-webkit-print-color-adjust:exact;print-color-adjust:exact}.menu-btn,.print-btn,.drawer,.overlay,#scrollTop,.pdf-loading{display:none!important}.page{max-width:100%;padding:0!important}.hero{box-shadow:none;border-radius:12px;padding:20px 22px;margin-bottom:14px;break-inside:avoid}.hero:before,.hero:after{display:none}.print-toc{display:block;break-after:page}.section{box-shadow:none;border:1px solid #e5e7eb;border-top-width:6px;padding:16px 18px 12px;margin-bottom:14px;border-radius:12px}.sub-block{padding:14px 16px;margin:16px 0}p,ul,ol,li{font-size:19px;line-height:1.7}.table-wrap,.flowchart,.mnemonic{overflow:visible;box-shadow:none}table{min-width:0;width:100%;font-size:13px}thead th{font-size:12px;padding:7px 8px}tbody td{font-size:12.5px;padding:6px 8px;line-height:1.45}.flow-node{font-size:14px;padding:10px 8px}.flow-cols{flex-direction:row;gap:8px}.mnemonic{padding:12px 14px}.footer{font-size:14px;padding:14px 10px}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="विषयसूची खोल्नुहोस्" aria-expanded="false"><span></span><span></span><span></span></button>
+<button class="print-btn" id="printBtn" aria-label="PDF डाउनलोड गर्नुहोस्"><span class="ico">⬇</span><span class="txt">PDF</span></button>
+<div class="pdf-loading" id="pdfLoading"><div class="pdf-loading-box"><div class="pdf-spinner"></div><p>PDF तयार हुँदैछ...</p><small>लामो दस्ताबेज भएकाले केही समय लाग्न सक्छ।</small></div></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>📚 विषयसूची (Contents)</h2><p>कक्षा १२ · एकाइ ५ · पाठ १०</p></div><nav class="drawer-nav">
+<a href="#top" class="toc-link">🏠 गृहपृष्ठ / परिचय</a>
+<a href="#study-guide" class="toc-link">📖 अध्ययन निर्देशिका</a>
+<div class="group-title">खण्ड १ — शब्दावली</div><a href="#glossary" class="toc-link">📚 पारिभाषिक शब्दावली</a>
+<div class="group-title">खण्ड २ — ३ प्रणालीहरू</div><a href="#khand2" class="toc-link">📊 GIS, RS र GPS विस्तृत अध्ययन</a>
+<a href="#१-gis" class="sub toc-link">1. भौगोलिक सूचना प्रणाली (GIS)</a>
+<a href="#२-rs" class="sub toc-link">2. दूर संवेदन (RS)</a>
+<a href="#३-gps" class="sub toc-link">3. ग्लोबल पोजिसनिङ (GPS)</a>
+<a href="#४-तुलनात्मक-तालिका" class="sub toc-link">4. तुलनात्मक मास्टर तालिका</a>
+<div class="group-title">खण्ड ३ — सुत्र</div><a href="#khand3" class="toc-link">🧠 सुत्रत्मक घोक्ने बुँदाहरू</a>
+<div class="group-title">खण्ड ४ — क्रियाकलाप</div><a href="#khand4" class="toc-link">📝 क्रियाकलाप समाधान</a>
+<div class="group-title">खण्ड ५ — अभ्यास</div><a href="#khand5" class="toc-link">📖 अभ्यास पूर्ण समाधान</a>
+<div class="group-title">खण्ड ६ — परीक्षा प्रश्नोत्तर</div><a href="#khand6" class="toc-link">🏆 NEB नमुना प्रश्नोत्तर</a>
+</nav></aside>
+<main class="page" id="top">
+<header class="hero"><h1>🇳🇵 कक्षा १२ सामाजिक अध्ययन तथा जीवनोपयोगी शिक्षा<br>📑 एकाइ ५: भूगोल र सामाजिक जीवन<br>📌 पाठ १०: सामाजिक नक्साङ्कमा भूसूचना प्रणालीको प्रयोग (Complete &amp; Balanced Study Capsule)</h1><p class="hero-sub">GIS · RS · GPS — भूसूचना प्रणालीका तीन आयाम</p><div class="chips"><span class="chip">NEB नयाँ पाठ्यक्रम</span><span class="chip">GIS + RS + GPS</span><span class="chip">सुत्रसहित</span><span class="chip">नमुना प्रश्नोत्तर</span></div></header>
+<div class="study-guide" id="study-guide"><span class="sg-label">📖 अध्ययन निर्देशिका</span><p>यो शैक्षिक क्याप्सुल कक्षा १२ सामाजिक अध्ययनको <strong>एकाइ ५ (भूगोल र सामाजिक जीवन) अन्तर्गतको पाठ १० ("सामाजिक नक्साङ्कमा भूसूचना प्रणालीको प्रयोग")</strong> को पूर्ण, आधिकारिक र सन्तुलित अध्ययन सामग्री हो। पाठ्यपुस्तकको पाठ १० मा आधारित भई यसमा <strong>भौगोलिक सूचना प्रणाली (GIS)</strong>, <strong>दूर संवेदन (Remote Sensing - RS)</strong>, र <strong>ग्लोबल पोजिसनिङ सिस्टम (GPS)</strong> — यी तीनवटै भूसूचना प्रणालीहरूलाई समान महत्त्व दिई तिनको अवधारणा, ऐतिहासिक विकासक्रम, कार्यप्रणाली, सामाजिक नक्साङ्कनमा प्रयोग, सुत्रत्मक घोक्ने बुँदा, पाठ्यपुस्तकका सम्पूर्ण क्रियाकलापहरू, अभ्यासका सबै प्रश्नोत्तर र NEB बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तरहरू समेटिएका छन्।</p></div>
+<nav class="print-toc"><h2>विषयसूची (Contents)</h2><ol><li><a href="#study-guide">अध्ययन निर्देशिका</a></li><li><a href="#glossary">खण्ड १: पारिभाषिक शब्दावली</a></li><li><a href="#khand2">खण्ड २: भूसूचना प्रविधिका ३ मुख्य प्रणालीहरू</a></li><li><a href="#khand3">खण्ड ३: सुत्रत्मक घोक्ने बुँदाहरू</a></li><li><a href="#khand4">खण्ड ४: क्रियाकलापहरूको पूर्ण समाधान</a></li><li><a href="#khand5">खण्ड ५: अभ्यासका प्रश्नोत्तरहरू</a></li><li><a href="#khand6">खण्ड ६: NEB परीक्षा विशेष प्रश्नोत्तर</a></li></ol></nav>
+<section class="section" id="glossary"><h2>📚 खण्ड १: विषयगत पारिभाषिक शब्दावली (Glossary Guide)</h2><div class="gloss">
+<div class="gloss-item"><span class="num">1</span><span class="term"><strong>सामाजिक नक्साङ्कन (Social Mapping)</strong></span>कुनै निश्चित समुदाय वा बस्तीको सामाजिक, भौतिक, साङ्ख्यिकीय र भौगोलिक अवस्था (घरधुरी, विद्यालय, बाटो, खानेपानीका स्रोत आदि) लाई नक्सामा चित्र वा प्रतीकका माध्यमबाट उतारेर विश्लेषण गर्ने प्रक्रिया।</div>
+<div class="gloss-item"><span class="num">2</span><span class="term"><strong>भौगोलिक सूचना प्रणाली (GIS - Geographic Information System)</strong></span>कम्प्युटर प्रविधिमा आधारित भौगोलिक तथ्य तथा सूचनाहरूको सङ्कलन, प्रविष्टि, भण्डारण, प्रशोधन, विश्लेषण, व्यवस्थापन र नक्सा निर्माण गर्ने प्रणाली। (सुरुवात: <strong>सन् १९६२ मा रोजर टोम्लिनसन</strong>)।</div>
+<div class="gloss-item"><span class="num">3</span><span class="term"><strong>दूर संवेदन (Remote Sensing - RS)</strong></span>कुनै वस्तु, क्षेत्र वा घटनाको प्रत्यक्ष भौतिक सम्पर्कमा नगई भू-उपग्रह (Satellite) वा विमानमा राखिएका सेन्सर र विद्युत् चुम्बकीय विकिरणका माध्यमबाट टाढैबाट सूचना सङ्कलन गर्ने प्रविधि।</div>
+<div class="gloss-item"><span class="num">4</span><span class="term"><strong>ग्लोबल पोजिसनिङ सिस्टम (GPS)</strong></span>अमेरिकी रक्षा विभागद्वारा विकसित उपग्रह, ग्राउन्ड स्टेसन, रिसिभर र एल्गोरिदमको सञ्जालमार्फत पृथ्वीको कुनै पनि स्थानको अक्षांश, देशान्तर र उचाइ सटीक रूपमा मापन गर्ने वैश्विकस्थान निर्धारण प्रणाली।</div>
+<div class="gloss-item"><span class="num">5</span><span class="term"><strong>विद्युत् चुम्बकीय विकिरण (Electromagnetic Radiation)</strong></span>सूर्यको ताप वा तरङ्ग, जसले वस्तुमा परेर परावर्तित भएपछि रिमोट सेन्सिङका सेन्सरहरूमा दृश्य तस्बिर (Image) रेकर्ड गर्न मद्दत गर्दछ।</div>
+<div class="gloss-item"><span class="num">6</span><span class="term"><strong>स्थानिक तथ्याङ्क (Spatial Data)</strong></span>वस्तु वा स्थलको भौगोलिक अवस्थिति (Coordinates - Point, Line, Polygon) जनाउने तथ्याङ्क।</div>
+<div class="gloss-item"><span class="num">7</span><span class="term"><strong>गैर-स्थानिक तथ्याङ्क (Attribute Data)</strong></span>भौगोलिक अवस्थितिको थप विशेषता, गुण, नाम वा सङ्ख्या जनाउने विवरण (जस्तै: विद्यालयको नाम, जनसङ्ख्या)।</div>
+<div class="gloss-item"><span class="num">8</span><span class="term"><strong>बिन्दु, रेखा र बहुभुज (Point, Line, Polygon)</strong></span>GIS नक्सामा भौगोलिक तत्वहरू देखाउने आकृतिहरू: विन्दु (स्थान/केन्द्र), रेखा (बाटो/नदी/सिमाना), बहुभुज (भू-उपयोग/वन/जिल्ला सिमाना)।</div>
+</div></section>
+<section class="section s2" id="khand2"><h2>📊 खण्ड २: भूसूचना प्रविधिका ३ मुख्य प्रणालीहरू (GIS, RS र GPS) को विस्तृत अध्ययन</h2>
+<div class="sub-block" id="१-gis"><h3><strong>१. भौगोलिक सूचना प्रणाली (GIS - Geographic Information System)</strong></h3>
+<ul>
+<li><strong>अवधारणा र इतिहास:</strong> रोजर टोम्लिनसनले सन् १९६२ मा सुरुवात गरेको GIS कम्प्युटरमा आधारित भौगोलिक सूचनाहरू प्रशोधन र विश्लेषण गर्ने प्रविधि हो।</li>
+<li><strong>तथ्याङ्कका स्रोतहरू:</strong> कागजी नक्सा, हवाई तस्बिर, GPS, र दूर संवेदनका विम्बहरू (Images)।</li>
+<li><strong>डाटा आकृतिहरू (Data Geometry):</strong>
+<ol>
+<li><strong>बिन्दु (Point):</strong> बस्ती, विद्यालय, अस्पताल, खानेपानीको धारा जस्ता विशिष्ट अवस्थिति।</li>
+<li><strong>रेखा (Line):</strong> सडक, नदी, खोला, ढल, र प्रशासनिक सिमाना।</li>
+<li><strong>बहुभुज (Polygon):</strong> कृषि जमिन, वन क्षेत्र, ताल/पोखरी, र वडा/पालिकाको सिमाना।</li>
+</ol>
+</li>
+<li><strong>सामाजिक नक्साङ्कनमा भूमिका:</strong> सडक, नदी, बस्ती र कृषि क्षेत्रका छुट्टाछुट्टै पत्र (Layers) बनाई १० वर्ष अगाडिको र अहिलेको नक्सा तुलना गर्न, विद्यालय सुधार योजना तयार गर्न, र सहरी पूर्वाधार योजना बनाउन।</li>
+</ul>
+<hr/></div>
+<div class="sub-block" id="२-rs"><h3><strong>२. दूर संवेदन (Remote Sensing - RS)</strong></h3>
+<ul>
+<li><strong>अवधारणा:</strong> प्रत्यक्ष भौतिक सम्पर्कमा नगई टाढाका घटना र भौगोलिक सतहको अवलोकन, अभिलेख र विश्लेषण गर्ने प्रविधि।</li>
+<li><strong>कार्यप्रणाली:</strong> सूर्य तापको प्रमुख स्रोत हो। सूर्यका विकिरण तरङ्गहरू धरातलीय वस्तुमा परेपछि सेन्सरले ती तरङ्गहरू रेकर्ड गरी तस्बिर (Image) मा रूपान्तरण गर्दछ।</li>
+<li><strong>ऐतिहासिक विकासक्रम:</strong>
+<ul>
+<li><strong>सुरुवाती चरण:</strong> फोटो खिच्न मेसेन्जर परेवा, पतङ्ग, रकेट, र मानवरहित बेलुनहरूको प्रयोग।</li>
+<li><strong>सैन्य निगरानी र हवाई तस्बिर:</strong> पहिलो र दोस्रो विश्वयुद्धमा सैन्य निगरानीका लागि हवाई तस्बिर (Aerial Photography) को विकास।</li>
+<li><strong>उपग्रह युग:</strong> सन् १९६० र १९७० को दशकमा स्पेस प्रोब्स र भू-उपग्रहहरूलाई फोटो संस्करण (Satellite Imagery) को रूपमा विकास गरियो।</li>
+</ul>
+</li>
+<li><strong>मुख्य उपयोगिता र फाइदाहरू:</strong>
+<ol>
+<li><strong>विपत् क्षति मूल्याङ्कन:</strong> भूकम्प, बाढी वा पहिरोबाट भएको क्षतिको तत्काल विस्तृत विवरण र तस्बिर तयार पार्न।</li>
+<li><strong>सामुद्रिक तथा वातावरणीय अध्ययन:</strong> समुद्रको गहिराइको तस्बिर हेर्न र महासागरको तापक्रममा हुने परिवर्तन अभिलेख गर्न।</li>
+<li><strong>भूउपयोग र वन अनुगमन:</strong> वन विनाशको दर, सहरी विकासको गति, र कृषि क्षेत्रको परिवर्तन अनुगमन गर्न।</li>
+<li><strong>अगम्य क्षेत्रको अध्ययन:</strong> मानिस प्रत्यक्ष पुग्न नसक्ने हिमाली क्षेत्र, मरुभूमि वा गहिरो महासागरको सूचना सङ्कलन गर्न।</li>
+</ol>
+</li>
+</ul>
+<hr/></div>
+<div class="sub-block" id="३-gps"><h3><strong>३. ग्लोबल पोजिसनिङ सिस्टम (GPS - वैश्विकस्थान निर्धारण प्रणाली)</strong></h3>
+<ul>
+<li><strong>अवधारणा र संरचना:</strong> अमेरिकी रक्षा विभागले विकसित गरेको यो प्रणाली <strong>भू-उपग्रहहरू (कमसेकम २४ वटा), ग्राउन्ड स्टेसन (नियन्त्रण केन्द्र), रिसिभर, र एल्गोरिदम</strong> मिलेर बनेको हुन्छ।</li>
+<li><strong>ऐतिहासिक विकासक्रम:</strong>
+<ul>
+<li>सुरुमा अमेरिकी सेनाको सैनिक स्थिति सेवाका लागि प्रयोग गरियो।</li>
+<li>सन् १९८३ पछि सार्वजनिक गरियो र सन् १९९० को सुरुमा सर्वसाधारणका लागि उपलब्ध गराइयो।</li>
+</ul>
+</li>
+<li><strong>GPS का ५ मुख्य कार्यहरू (Uses &amp; Functions):</strong>
+<ol>
+<li><strong>स्थान (Location):</strong> कुनै पनि वस्तु वा स्थलको सटीक अवस्थिति (अक्षांश, देशान्तर र उचाइ) पहिचान गर्न।</li>
+<li><strong>नेभिगेसन (Navigation):</strong> एक स्थानबाट अर्को स्थानमा जान वा पुग्न सडक मार्गदर्शन प्रदान गर्न।</li>
+<li><strong>अनुगमन (Tracking):</strong> गुडिरहेका सवारी साधन, सामान वा व्यक्तिलाई रियल-टाइम अनुगमन गर्न।</li>
+<li><strong>नक्साङ्कन (Mapping):</strong> विश्वको वा स्थानीय क्षेत्रको डिजिटल नक्सा तयार गर्न।</li>
+<li><strong>समय (Timing):</strong> अत्यन्त सटीक वास्तविक समय (Precise Time) मापन गर्न।</li>
+</ol>
+</li>
+<li><strong>दैनिक तथा व्यावसायिक जीवनमा प्रयोग:</strong>
+<ul>
+<li><strong>यातायात र राइड सेयरिङ:</strong> Pathao, InDrive र गाडीहरूमा सडक मार्गदर्शन।</li>
+<li><strong>अनलाइन डेलिभरी:</strong> फुडमान्डु वा अनलाइन अर्डर गर्दा ग्राहकको लोकेसनमा डेलिभरी पुर्‍याउन।</li>
+<li><strong>मोबाइल सेवा:</strong> एन्ड्रोइड/आइफोनमा आपत्कालीन लोकेसन र नजिकैका सेवाहरू खोज्न।</li>
+<li><strong>उद्योग र सर्भेक्षण:</strong> खानी, कृषि जमिन र वन क्षेत्रको नक्साङ्कन गर्न।</li>
+</ul>
+</li>
+</ul>
+<hr/></div>
+<div class="sub-block" id="४-तुलनात्मक-तालिका"><h3><strong>४. GIS, RS र GPS बिचको तुलनात्मक मास्टर तालिका</strong></h3>
+<div class="table-wrap"><table style="min-width:920px">
+<thead><tr><th style="min-width:130px">मुख्य आधार</th><th>भौगोलिक सूचना प्रणाली (GIS)</th><th>दूर संवेदन (Remote Sensing - RS)</th><th>ग्लोबल पोजिसनिङ सिस्टम (GPS)</th></tr></thead>
+<tbody>
+<tr><td><strong>मूल अर्थ</strong></td><td>भौगोलिक डाटाहरूको कम्प्युटरमा विश्लेषण र नक्साङ्कन गर्ने सफ्टवेयर प्रणाली।</td><td>प्रत्यक्ष सम्पर्कबिना उपग्रह वा हवाई सेन्सरबाट धरातलको तस्बिर लिने प्रविधि।</td><td>२४+ उपग्रह र रिसिभरमार्फत पृथ्वीको कुनै पनि स्थानको अक्षांश/देशान्तर नाप्ने प्रविधि।</td></tr>
+<tr><td><strong>मुख्य स्रोत/उपकरण</strong></td><td>कम्प्युटर, QGIS/ArcGIS, कागजी/डिजिटल नक्सा।</td><td>सूर्यको विकिरण, उपग्रह सेन्सर, ड्रोन, हवाई तस्बिर।</td><td>भू-उपग्रह (Satellites), ग्राउन्ड स्टेसन, रिसिभर/मोबाइल।</td></tr>
+<tr><td><strong>मुख्य कार्य</strong></td><td>Layering, विश्लेषण, नक्सा निर्माण र भण्डारण।</td><td>धरातलीय तस्बिर सङ्कलन, भूकम्प क्षति, वन अनुगमन।</td><td>Location, Navigation, Tracking, Mapping, Timing।</td></tr>
+<tr><td><strong>इतिहास/प्रवर्धक</strong></td><td>सन् १९६२ (रोजर टोम्लिनसन)।</td><td>१९६०/७० दशकको उपग्रह प्रविधि (परेवा/बेलुनदेखि)।</td><td>अमेरिकी रक्षा विभाग (१९८३ सार्वजनिक, १९९० सर्वसाधारण)।</td></tr>
+<tr><td><strong>सामाजिक नक्साङ्कमा भूमिका</strong></td><td>सडक, घर, वनका लेयरहरू मिलाएर नक्सा बनाउन।</td><td>समुदायको भूउपयोग र विपत् क्षतिको तस्बिर दिन।</td><td>घरधुरी र सार्वजनिक स्थलका सटीक Coordinates लिन।</td></tr>
+</tbody>
+</table></div>
+<hr/></div></section>
+<section class="section s3" id="khand3"><h2>🧠 खण्ड ३: सुत्रत्मक घोक्ने बुँदाहरू (Mnemonics &amp; Shortcuts)</h2>
+<div class="mnemonic">
+<p class="mnemonic-title">🔑 सुत्र १: <span class="mnemo-code">जी-आर-जी</span> (भूसूचना प्रणालीका ३ खम्बा)</p>
+<ul>
+<li><strong>जी (GIS):</strong> नक्साङ्कन र डाटा विश्लेषण प्रणाली</li>
+<li><strong>आर (RS):</strong> टाढाबाट तस्बिर लिने दूर संवेदन प्रविधि</li>
+<li><strong>जी (GPS):</strong> अक्षांश/देशान्तर नाप्ने स्थान निर्धारण प्रणाली</li>
+</ul>
+</div>
+<div class="mnemonic">
+<p class="mnemonic-title">🔑 सुत्र २: <span class="mnemo-code">रोजर-१९६२-बि-रे-ब</span> (GIS सम्झिने सुत्र)</p>
+<ul>
+<li><strong>रोजर टोम्लिनसन:</strong> संस्थापक (१९६२)</li>
+<li><strong>बि (बिन्दु):</strong> स्थान/घर | <strong>रे (रेखा):</strong> बाटो | <strong>ब (बहुभुज):</strong> क्षेत्र/वन</li>
+</ul>
+</div>
+<div class="mnemonic">
+<p class="mnemonic-title">🔑 सुत्र ३: <span class="mnemo-code">स्था-ने-अ-न-स</span> (GPS का ५ मुख्य कार्यहरू)</p>
+<ul>
+<li><strong>स्था (स्थान - Location):</strong> अवस्थिति पत्ता लगाउन</li>
+<li><strong>ने (नेभिगेसन - Navigation):</strong> यात्रा मार्ग तय गर्न</li>
+<li><strong>अ (अनुगमन - Tracking):</strong> साधन/व्यक्ति पछ्याउन</li>
+<li><strong>न (नक्साङ्कन - Mapping):</strong> नक्सा बनाउन</li>
+<li><strong>स (समय - Timing):</strong> समय मापन गर्न</li>
+</ul>
+</div>
+<div class="mnemonic">
+<p class="mnemonic-title">🔑 सुत्र ४: <span class="mnemo-code">विकिरण-सेन्सर-उपग्रह</span> (RS सम्झिने सुत्र)</p>
+<ul>
+<li>सूर्यको विकिरण + रिमोट सेन्सर + भू-उपग्रह = दूर संवेदन प्रविधि।</li>
+</ul>
+</div>
+</section>
+<section class="section s4" id="khand4"><h2>📝 खण्ड ४: पाठ्यपुस्तकका क्रियाकलापहरूको पूर्ण समाधान (Activities Solved)</h2>
+<div class="sub-block" id="क्रियाकलाप-१-gps-नक्साङ्कन"><h3><strong>📌 क्रियाकलाप १: जिपिएस (GPS) को प्रयोग गरी आफ्नो पालिकाको खानी रहेको क्षेत्र, खेतीयोग्य जमिन र जङ्गलको नक्साङ्कन गर्ने कार्यविधि तयार पार्नुहोस्।</strong></h3>
+<span class="a-label">उत्तर</span>
+<p>GPS प्रविधिको प्रयोग गरी स्थानीय पालिकाको खानी, खेतीयोग्य जमिन र जङ्गलको नक्साङ्कन गर्न देहाय बमोजिमको चरणबद्ध कार्यविधि अपनाइन्छ:</p>
+<ol>
+<li><strong>चरण १ (पूर्वतयारी र GPS उपकरण छनोट):</strong> मोबाइलमा GPS/Google Maps एप वा Handheld GPS रिसिभर तयारी अवस्थामा राख्ने।</li>
+<li><strong>चरण २ (क्षेत्रगत भ्रमण र विन्दु सङ्कलन - Coordinates Collection):</strong>
+<ul>
+<li><strong>खानी क्षेत्र:</strong> खानी अवस्थित स्थानमा पुगी GPS रिसिभरमार्फत उक्त स्थानको सटीक अक्षांश (Latitude) र देशान्तर (Longitude) लाई <strong>बिन्दु (Point Feature)</strong> का रूपमा रेकर्ड गर्ने।</li>
+<li><strong>खेतीयोग्य जमिन र जङ्गल:</strong> कृषि क्षेत्र र वनको चारैतिर घुमेर सिमानाका विभिन्न मोडहरूमा GPS Waypoints लिने, जसले पछि <strong>बहुभुज (Polygon Feature)</strong> बनाउन मद्दत गर्छ।</li>
+</ul>
+</li>
+<li><strong>चरण ३ (डाटा कम्प्युटरमा प्रविष्टि):</strong> सङ्कलित GPS डाटाहरूलाई QGIS वा Google Earth सफ्टवेयरमा आयात (Import) गर्ने।</li>
+<li><strong>चरण ४ (नक्साङ्कन र वर्गीकरण):</strong> खानी क्षेत्रलाई रातो बिन्दु, खेतीयोग्य जमिनलाई पहेँलो बहुभुज र जङ्गललाई हरियो बहुभुजको रूपमा रङ भरेर नक्सा लेआउट तयार पार्ने।</li>
+<li><strong>चरण ५ (प्रकाशन):</strong> शीर्षक, सङ्केट (Legend), उत्तर दिशा र नाप (Scale) राखी पालिकाको अन्तिम भू-उपयोग नक्सा तयार गर्ने।</li>
+</ol>
+<hr/></div>
+<div class="sub-block" id="क्रियाकलाप-२-rs-प्रतिवेदन"><h3><strong>📌 क्रियाकलाप २: दूर संवेदन (Remote Sensing) को उपयोगिता सम्बन्धी कक्षाकोठा छलफलको प्रतिवेदन तयार पार्नुहोस्।</strong></h3>
+<span class="a-label">उत्तर</span>
+<h4>कक्षाकोठा छलफल प्रतिवेदन</h4>
+<p><strong>विषय:</strong> दूर संवेदन (Remote Sensing) को आधुनिक उपयोगिता</p>
+<ul>
+<li><strong>१. परिचय:</strong> कक्षा १२ सामाजिक अध्ययन अन्तर्गत पाठ १० को अध्ययनका क्रममा 'दूर संवेदनको उपयोगिता' विषयमा कक्षाका विद्यार्थीहरूबिच समूहगत छलफल सञ्चालन गरियो।</li>
+<li><strong>२. छलफलका मुख्य निष्कर्षहरू:</strong>
+<ul>
+<li><strong>(क) विपत् व्यवस्थापनमा सहायता:</strong> बाढी, पहिरो र भूकम्पजस्ता आपत्कालीन अवस्थामा प्रत्यक्ष जान जोखिमयुक्त हुने हुँदा उपग्रह तस्बिरबाट क्षतिको द्रुत मूल्याङ्कन गर्न सकिन्छ।</li>
+<li><strong>(ख) जल तथा वातावरणीय अध्ययन:</strong> समुद्रको गहिराइ, महासागरको तापक्रम वृद्धि, र हिमनदी पग्लिने क्रम दूर संवेदनका सेन्सरबाट अभिलेख गरिन्छ।</li>
+<li><strong>(ग) वन र भूउपयोग अनुगमन:</strong> वन विनाशको दर र सहरीकरणले कृषि जमिन ओगटेको अवस्था टाढैबाट अनुगमन गर्न सकिन्छ।</li>
+</ul>
+</li>
+<li><strong>३. निष्कर्ष:</strong> प्रत्यक्ष पहुँच नभएका क्षेत्रको वैज्ञानिक अध्ययन र वातावरणीय संरक्षणका लागि दूर संवेदन प्रविधि क्रान्तिकारी माध्यम बनेको छ।</li>
+</ul>
+<hr/></div></section>
+<section class="section s5" id="khand5"><h2>📖 खण्ड ५: पाठ्यपुस्तकका अभ्यासका प्रश्नोत्तरहरू (Textbook Exercises Solved)</h2>
+<div class="qa short"><p class="q"><strong>प्रश्न १ (क): जिपिएस (GPS) को पूर्ण रूप लेख्नुहोस्।</strong></p><span class="a-label">उत्तर</span><p>जिपिएस (GPS) को पूर्ण रूप <strong>Global Positioning System</strong> (ग्लोबल पोजिसनिङ सिस्टम / वैश्विकस्थान निर्धारण प्रणाली) हो।</p><hr/></div>
+<div class="qa"><p class="q"><strong>प्रश्न १ (ख): जिपिएसको उपयोगिता लेख्नुहोस्।</strong></p><span class="a-label">उत्तर</span>
+<p>जिपिएस (GPS) का मुख्य उपयोगिताहरू निम्न अनुसार रहेका छन्:</p>
+<ol>
+<li><strong>स्थान पहिचान (Location):</strong> पृथ्वीको कुनै पनि स्थानको अक्षांश, देशान्तर र उचाइ सटीक रूपमा पत्ता लगाउन।</li>
+<li><strong>दिशा र मार्ग निर्देश (Navigation):</strong> सवारी साधन वा पैदल यात्रीलाई एक स्थानबाट अर्को स्थानमा जाने बाटो देखाउन।</li>
+<li><strong>अनुगमन (Tracking):</strong> गाडी, राइड सेयरिङ (Pathao/InDrive) वा अनलाइन डेलिभरीका सामानको स्थिति ट्र्याक गर्न।</li>
+<li><strong>नक्साङ्कन (Mapping):</strong> स्थानीय तथा विश्वव्यापी क्षेत्रको डिजिटल नक्सा निर्माण गर्न।</li>
+<li><strong>समय मापन (Timing):</strong> वैज्ञानिक तथा व्यावसायिक कार्यका लागि सटीक वास्तविक समय मापन गर्न।</li>
+</ol>
+<hr/></div>
+<div class="qa"><p class="q"><strong>प्रश्न १ (ग): दूर संवेदन (Remote Sensing) ले वर्तमान समयमा पुर्‍याएका फाइदाहरूको सूची तयार पार्नुहोस्।</strong></p><span class="a-label">उत्तर</span>
+<p>दूर संवेदन (Remote Sensing) ले वर्तमान समयमा पुर्‍याएका प्रमुख फाइदाहरूको सूची देहाय बमोजिम छ:</p>
+<ul>
+<li>प्रत्यक्ष भौतिक सम्पर्कबिना टाढाका तथा जोखिमयुक्त धरातलको तस्बिर र सूचना प्राप्त हुनु।</li>
+<li>बाढी, पहिरो र भूकम्पबाट भएका क्षतिको तत्काल तस्बिर लिई राहत र उद्धार योजना बनाउन सहज हुनु।</li>
+<li>समुद्रको गहिराइ, महासागरको तापक्रम परिवर्तन र हिमनदीहरूको अवस्था अनुगमन गर्न सकिनु।</li>
+<li>वन विनाश नियन्त्रण, डढेलो अनुगमन र सहरी बसोबासको परिवर्तन नियन्त्रण गर्न सहयोग पुग्नु।</li>
+<li>मौसम पूर्वानुमान र सैन्य/सुरक्षा निगरानीमा उच्च योगदान पुग्नु।</li>
+</ul>
+<hr/></div>
+<div class="qa"><p class="q"><strong>प्रश्न १ (घ): जिआइएस (GIS) प्रविधिको उपयोग तपाईंले कहाँ कहाँ कसरी गर्नुभएको छ, उदाहरणसहित लेख्नुहोस्।</strong></p><span class="a-label">उत्तर</span>
+<p>मैले मेरो दैनिक जीवन र शैक्षिक अध्ययनका क्रममा जिआइएस (GIS) प्रविधिको उपयोग देहायका क्षेत्रहरूमा गरेको छु:</p>
+<ol>
+<li><strong>नेभिगेसन र बाटो खोजीमा (Google Maps):</strong> नयाँ शहर वा अपरिचित स्थानमा जाँदा मोबाइलमा रहेको गूगल म्याप्स (GIS र GPS मा आधारित) प्रयोग गरी छोटो र सहज बाटो पत्ता लगाउन।</li>
+<li><strong>विद्यालय र वडाको नक्साङ्कनमा:</strong> सामाजिक अध्ययनको परियोजना कार्य गर्दा आफ्नो वडाका विद्यालय, स्वास्थ्य चौकी र सडकहरूलाई डिजिटल नक्सामा सङ्केत गरी अध्ययन गर्न।</li>
+<li><strong>अनलाइन सेवा र डेलिभरीमा:</strong> खाना वा सामान अनलाइन अर्डर गर्दा आफ्नो घरको लोकेसन (Point Feature) सेयर गरी सामान मगाउन।</li>
+</ol>
+<hr/></div></section>
+<section class="section s6" id="khand6"><h2>🏆 खण्ड ६: बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर (High-Yield NEB Q&amp;A)</h2>
+<div class="practice-group"><h3>❓ अति संक्षिप्त प्रश्न उत्तर (१ अङ्क)</h3>
+<div class="qa short"><p class="q">प्र.न. १: Remote Sensing (दूर संवेदन) मा सूचना सङ्कलन गर्ने मुख्य माध्यम के हो?</p><span class="a-label">उत्तर</span><p>दूर संवेदनमा सूचना सङ्कलन गर्ने मुख्य माध्यम <strong>सूर्यको विद्युत् चुम्बकीय विकिरण (Electromagnetic Radiation) र भू-उपग्रह/विमानमा जडान गरिएका रिमोट सेन्सरहरू</strong> हुन्।</p></div>
+<div class="qa short"><p class="q">प्र.न. २: GPS प्रणाली कसले र कुन प्रयोजनका लागि सुरु गरेको थियो?</p><span class="a-label">उत्तर</span><p>GPS प्रणाली <strong>संयुक्त राज्य अमेरिकाको रक्षा विभागले सैनिक स्थिति सेवा (Military Navigation)</strong> का लागि सुरु गरेको थियो।</p></div>
+</div>
+<div class="practice-group"><h3>👥 संक्षिप्त प्रश्न उत्तर (५ अङ्क)</h3>
+<div class="qa"><p class="q">प्र.न. ३: दूर संवेदन (Remote Sensing) को अवधारणा स्पष्ट पार्दै यसका ऐतिहासिक विकासक्रम र मुख्य विशेषताहरू उल्लेख गर्नुहोस्।</p><span class="a-label">उत्तर</span>
+<h4>📌 १. परिचय</h4>
+<p>कुनै पनि वस्तु वा घटनाको प्रत्यक्ष भौतिक सम्पर्कमा नगई टाढैबाट भू-उपग्रह वा हवाई जहाजमा रहेका सेन्सरमार्फत तस्बिर र सूचना लिने प्रविधिलाई <strong>दूर संवेदन (Remote Sensing)</strong> भनिन्छ।</p>
+<h4>📊 २. ऐतिहासिक विकासक्रम र विशेषताहरू</h4>
+<ul>
+<li><strong>सुरुवाती चरण:</strong> १९औँ शताब्दीमा फोटो खिच्न मेसेन्जर परेवा, पतङ्ग, रकेट र मानवरहित बेलुनहरू प्रयोग गरियो।</li>
+<li><strong>हवाई तस्बिर:</strong> पहिलो र दोस्रो विश्वयुद्धमा सैन्य निगरानीका लागि हवाई तस्बिर (Aerial Photography) को विकास भयो।</li>
+<li><strong>उपग्रह युग:</strong> सन् १९६० र १९७० को दशकमा स्पेस प्रोब्स र भू-उपग्रहहरू मार्फत भू-धरातलका उपग्रह तस्बिरहरू (Satellite Images) लिन थालियो।</li>
+<li><strong>मुख्य विशेषताहरू:</strong>
+<ol>
+<li>direct contact बिना नै तथ्याङ्क प्राप्त हुनु।</li>
+<li>सूर्यको विकिरण र परावर्तित तरङ्गको प्रयोग हुनु।</li>
+<li>भूकम्प क्षति, समुद्रको गहिराइ, महासागरको तापक्रम र वन विनाशको अध्ययन गर्न सकिनु।</li>
+</ol>
+</li>
+</ul>
+<h4>🎯 ३. निष्कर्ष</h4>
+<p>तसर्थ, दूर संवेदन आधुनिक भूगोल र विपत् व्यवस्थापनका लागि एक शक्तिशाली र अपरिहार्य प्रविधि हो।</p>
+<hr/></div>
+</div>
+<div class="practice-group"><h3>🏆 विस्तृत प्रश्न उत्तर (८ अङ्क)</h3>
+<div class="qa"><p class="q">प्र.न. ४: "सामाजिक नक्साङ्कमा भूसूचना प्रणालीका तीन आयामहरू (GIS, RS र GPS) एक-अर्काका पूरक हुन्।" यस भनाइलाई पुष्टि गर्दै सामाजिक विकास र योजना निर्माणमा यी प्रविधिहरूको एकीकृत योगदानको विश्लेषण गर्नुहोस्।</p><span class="a-label">उत्तर</span>
+<h4>📌 १. परिचय</h4>
+<p>आधुनिक युगमा सामाजिक नक्साङ्कन केवल हातले कोरिने कागजी चित्रमा सीमित छैन। भौगोलिक तथ्यहरूलाई वैज्ञानिक र सटिक बनाउन कम्प्युटर र उपग्रहमा आधारित ३ वटा प्रणालीहरू — <strong>GIS (भौगोलिक सूचना प्रणाली), RS (दूर संवेदन), र GPS (ग्लोबल पोजिसनिङ सिस्टम)</strong> को एकीकृत प्रयोग भइरहेको छ।</p>
+<div class="flowchart">
+<span class="flow-label">📊 एकीकृत भूसूचना प्रणाली प्रवाह चित्र (Flowchart)</span>
+<div class="flow-node flow-root">एकीकृत भूसूचना प्रणाली<small>(Integrated Geo-Information)</small></div>
+<div class="flow-conn">▼</div>
+<div class="flow-cols">
+<div class="flow-col"><div class="flow-node flow-gps">१. GPS<small>अक्षांश र देशान्तर डाटा सङ्कलन</small></div></div>
+<div class="flow-col"><div class="flow-node flow-rs">२. RS<small>उपग्रह र हवाई तस्बिर (Images) सङ्कलन</small></div></div>
+<div class="flow-col"><div class="flow-node flow-gis">३. GIS<small>कम्प्युटरमा लेयरिङ र नक्सा विश्लेषण</small></div></div>
+</div>
+<div class="flow-conn">▼</div>
+<div class="flow-node flow-result">एकीकृत सामाजिक नक्सा<small>र विकास योजना</small></div>
+</div>
+<h4>📊 २. मुख्य विश्लेषणात्मक खण्ड</h4>
+<h5>(क) GIS, RS र GPS एक-अर्काका पूरक हुनुका कारणहरू</h5>
+<ol>
+<li><strong>GPS ले अवस्थिति दिन्छ:</strong> GPS ले धरातलका घर, बाटो वा खानीको सही अक्षांश/देशान्तर (Point Coordinates) उपलब्ध गराउँछ।</li>
+<li><strong>RS ले तस्बिर र धरातल दिन्छ:</strong> दूर संवेदन (RS) ले उक्त क्षेत्रको उपग्रह तस्बिर, वन क्षेत्र, र धरातलीय अवस्थाको बेस-म्याप (Base Map) प्रदान गर्छ।</li>
+<li><strong>GIS ले प्रशोधन र नक्सा बनाउँछ:</strong> GPS को स्थान र RS को तस्बिरलाई कम्प्युटरको GIS सफ्टवेयरमा राखेर बिन्दु, रेखा र बहुभुजका लेयरहरू (Layers) मिलाई अन्तिम सामाजिक नक्सा तयार पारिन्छ।</li>
+</ol>
+<div class="quote">तसर्थ, यी तीनै वटा प्रविधिबिना आधुनिक नक्साङ्कन अधुरो रहन्छ।</div>
+<h5>(ख) सामाजिक विकास र योजना निर्माणमा एकीकृत योगदान</h5>
+<div class="table-wrap amber"><table style="min-width:720px">
+<thead><tr><th style="min-width:240px">विकासको क्षेत्र</th><th>एकीकृत भूसूचना प्रविधिको योगदान</th></tr></thead>
+<tbody>
+<tr><td><strong>१. सहरी तथा ग्रामीण पूर्वाधार योजना</strong></td><td>सडक, खानेपानी, ढल निकासी र विद्युत् लाइन कहाँबाट लैजाँदा उपयुक्त हुन्छ भनी डिजिटल नक्साङ्कन गर्न।</td></tr>
+<tr><td><strong>२. स्वास्थ्य र शिक्षाको पहुँच</strong></td><td>कुन बस्तीमा विद्यालय वा स्वास्थ्य चौकी टाढा छ भनी कभरेज विश्लेषण गरी नयाँ पूर्वाधार स्थापना गर्न।</td></tr>
+<tr><td><strong>३. विपत् जोखिम न्यूनीकरण</strong></td><td>बाढी, पहिरो र भूकम्पको सम्भावित जोखिम क्षेत्र नक्साङ्कन गरी पूर्वसूचना र उद्धार मार्ग तय गर्न।</td></tr>
+<tr><td><strong>४. भू-उपयोग र कृषि विकास</strong></td><td>खेतीयोग्य जमिन, वन क्षेत्र र बसोबास क्षेत्रको स्पष्ट सिमाना तोकी दिगो भू-उपयोग नीति लागु गर्न।</td></tr>
+</tbody>
+</table></div>
+<h4>🎯 ३. निष्कर्ष</h4>
+<p>निष्कर्षमा, GIS, RS र GPS को त्रिकोणात्मक प्रविधिले सामाजिक नक्साङ्कनलाई अत्यन्त सटिक, आधुनिक र भरपर्दो बनाएको छ। डिजिटल नेपालको सपना साकार पार्न र स्थानीय तहका योजनाहरूलाई वस्तुनिष्ठ बनाउन यी प्रविधिहरूको प्रयोगलाई व्यापकीकरण गर्नु आवश्यक छ।</p></div>
+</div></section>
+<div class="footer">✦ कक्षा १२ · एकाइ ५ · पाठ १० — सामाजिक नक्साङ्कमा भूसूचना प्रणालीको प्रयोग ✦</div>
+</main><button id="scrollTop" aria-label="माथि जानुहोस्">▲</button>
+<script>(function(){'use strict';const menuBtn=document.getElementById('menuBtn'),printBtn=document.getElementById('printBtn'),drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay'),scrollTop=document.getElementById('scrollTop'),pdfLoading=document.getElementById('pdfLoading');function close(){drawer.classList.remove('open');overlay.classList.remove('show');menuBtn.classList.remove('active');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}function open(){drawer.classList.add('open');overlay.classList.add('show');menuBtn.classList.add('active');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}menuBtn.addEventListener('click',()=>drawer.classList.contains('open')?close():open());overlay.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.querySelectorAll('.toc-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));close();if(t)setTimeout(()=>window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-84,behavior:'smooth'}),220)}));window.addEventListener('scroll',()=>scrollTop.classList.toggle('show',window.pageYOffset>320),{passive:true});scrollTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));async function downloadPDF(){if(typeof window.html2pdf==='undefined'){alert('PDF library अझै लोड भएको छैन। केही सेकेन्डपछि फेरि प्रयास गर्नुहोस्।');return}close();pdfLoading.classList.add('show');printBtn.disabled=true;document.body.classList.add('pdf-capture');await new Promise(r=>setTimeout(r,220));const opts={margin:[10,10,12,10],filename:'Class-12-Unit-5-Lesson-10-GIS-Social-Mapping.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2.2,useCORS:true,backgroundColor:'#fff',windowWidth:1024,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.gloss-item','.qa','.table-wrap','tr','.flowchart','.mnemonic','.sub-block','.quote','.note','.practice-group','.flow-cols']}};try{await window.html2pdf().set(opts).from(document.querySelector('.page')).save()}catch(e){console.warn(e);window.print()}document.body.classList.remove('pdf-capture');pdfLoading.classList.remove('show');printBtn.disabled=false}printBtn.addEventListener('click',downloadPDF);document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault();downloadPDF()}})})();</script>
+</body></html>
