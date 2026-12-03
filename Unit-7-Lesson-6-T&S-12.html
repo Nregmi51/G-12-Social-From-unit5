@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा १२ — एकाइ ७ पाठ ६: समतामूलक समाज | Study Capsule</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" defer></script>
+
+<style>
+/* ============================================================
+   THEME TOKENS — Teal / Rose / Amber palette
+   ============================================================ */
+:root{
+  --teal:#0d9488;
+  --teal-d:#0f766e;
+  --teal-l:#14b8a6;
+  --emerald:#10b981;
+  --rose:#e11d48;
+  --rose-d:#be123c;
+  --pink:#ec4899;
+  --amber:#d97706;
+  --amber-l:#f59e0b;
+  --violet:#7c3aed;
+  --violet-d:#6d28d9;
+  --cyan:#0891b2;
+  --ink:#134e4a;
+  --ink-soft:#3f4c4a;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(13,148,136,.10);
+  --shadow-lg:0 18px 45px rgba(13,148,136,.22);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;padding:0;
+  font-family:'Mukta','Kalimati','Noto Sans Devanagari',system-ui,-apple-system,sans-serif;
+  font-size:20px;
+  line-height:1.85;
+  color:var(--ink);
+  background:
+     radial-gradient(circle at 0% 0%, #ccfbf1 0%, transparent 45%),
+     radial-gradient(circle at 100% 8%, #ffe4e6 0%, transparent 45%),
+     radial-gradient(circle at 50% 100%, #fef3c7 0%, transparent 50%),
+     linear-gradient(135deg,#f0fdfa 0%,#fef2f2 50%,#fffbeb 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-size:21px;
+  line-height:1.5;
+  margin:0 0 .6em 0;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+/* ============================================================
+   HAMBURGER
+   ============================================================ */
+.menu-btn{
+  position:fixed;top:18px;left:18px;z-index:1200;
+  width:56px;height:56px;border:none;border-radius:16px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--teal-d),var(--teal),var(--emerald));
+  box-shadow:0 10px 24px rgba(13,148,136,.45);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.menu-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 32px rgba(16,185,129,.55);}
+.menu-btn span{display:block;width:26px;height:3.5px;border-radius:4px;background:#fff;transition:transform .32s ease, opacity .25s ease;}
+.menu-btn.active span:nth-child(1){transform:translateY(9.5px) rotate(45deg);}
+.menu-btn.active span:nth-child(2){opacity:0;transform:scaleX(.2);}
+.menu-btn.active span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg);}
+
+/* ============================================================
+   PDF BUTTON
+   ============================================================ */
+.print-btn{
+  position:fixed;top:18px;right:18px;z-index:1200;
+  display:flex;align-items:center;gap:9px;
+  height:52px;padding:0 20px;
+  border:none;border-radius:16px;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.6px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--rose-d),var(--rose),var(--amber-l));
+  box-shadow:0 10px 24px rgba(225,29,72,.45);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.print-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 32px rgba(217,119,6,.55);}
+.print-btn:active{transform:scale(.95);}
+.print-btn:disabled{opacity:.75;cursor:wait;transform:none;}
+.print-btn .ico{font-size:20px;line-height:1;}
+.print-btn .txt{font-size:16px;letter-spacing:1.1px;}
+
+/* ============================================================
+   PDF LOADING MODAL
+   ============================================================ */
+.pdf-loading{
+  position:fixed;inset:0;background:rgba(19,78,74,.78);
+  z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.pdf-loading.show{display:flex;}
+.pdf-loading-box{
+  background:#fff;border-radius:22px;padding:32px 36px;text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:340px;width:100%;
+  animation:pdfPop .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes pdfPop{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.pdf-spinner{
+  width:56px;height:56px;border:5px solid rgba(13,148,136,.18);
+  border-top-color:var(--teal);border-radius:50%;
+  animation:pdfspin .85s linear infinite;margin:0 auto 18px;
+}
+@keyframes pdfspin{to{transform:rotate(360deg);}}
+.pdf-loading-box p{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px;line-height:1.4;}
+.pdf-loading-box small{font-size:14px;color:#6b7280;display:block;line-height:1.55;font-weight:500;}
+
+/* ============================================================
+   OVERLAY + DRAWER
+   ============================================================ */
+.overlay{
+  position:fixed;inset:0;background:rgba(19,78,74,.45);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease;z-index:1050;
+}
+.overlay.show{opacity:1;visibility:visible;}
+
+.drawer{
+  position:fixed;top:0;left:0;height:100%;width:345px;max-width:88vw;z-index:1100;
+  transform:translateX(-105%);transition:transform .38s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(170deg,#ffffff 0%,#f0fdfa 45%,#fffbeb 100%);
+  box-shadow:14px 0 45px rgba(19,78,74,.28);
+  display:flex;flex-direction:column;overflow:hidden;
+  border-right:4px solid transparent;
+  border-image:linear-gradient(180deg,var(--teal-d),var(--teal),var(--emerald),var(--amber-l),var(--rose)) 1;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:78px 24px 18px;background:linear-gradient(135deg,var(--teal-d),var(--teal) 55%,var(--emerald));color:#fff;flex-shrink:0;}
+.drawer-head h2{font-size:21px;margin:0;color:#fff;letter-spacing:.5px;}
+.drawer-head p{font-size:15px;margin:6px 0 0;opacity:.92;line-height:1.5;}
+.drawer-nav{flex:1;overflow-y:auto;padding:16px 14px 40px;scrollbar-width:thin;scrollbar-color:var(--teal) transparent;}
+.drawer-nav::-webkit-scrollbar{width:8px;}
+.drawer-nav::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--rose));border-radius:8px;}
+.drawer-nav a{display:block;text-decoration:none;color:var(--ink-soft);font-size:17px;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:4px;border-left:4px solid transparent;transition:all .2s ease;line-height:1.5;}
+.drawer-nav a:hover{background:linear-gradient(90deg,rgba(13,148,136,.13),rgba(225,29,72,.08));color:var(--teal-d);border-left-color:var(--rose);transform:translateX(4px);}
+.drawer-nav a.sub{font-size:16px;font-weight:500;padding-left:30px;color:#4f5c5a;}
+.drawer-nav .group-title{font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--rose);padding:16px 14px 6px;margin-top:6px;border-top:1px dashed rgba(13,148,136,.25);}
+.drawer-nav .group-title:first-child{border-top:none;margin-top:0;padding-top:4px;}
+
+/* ============================================================
+   PRINT TOC
+   ============================================================ */
+.print-toc{
+  display:none;
+  background:#fff;
+  border:2px solid var(--teal);
+  border-radius:12px;
+  padding:20px 24px 22px;
+  margin:0 0 16px;
+}
+.print-toc h2{
+  display:block;color:#fff;
+  background:linear-gradient(120deg,var(--teal-d),var(--teal));
+  padding:8px 18px;border-radius:10px;font-size:21px;margin:0 0 14px;
+}
+.print-toc ol{margin:0;padding-left:24px;font-size:17px;line-height:1.7;color:var(--ink-soft);}
+.print-toc .p-sub{padding-left:20px;list-style:none;margin-top:4px;}
+.print-toc li{margin-bottom:6px;}
+.print-toc a{color:var(--ink-soft);text-decoration:none;}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+.page{max-width:1020px;margin:0 auto;padding:100px 22px 90px;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;border-radius:26px;padding:40px 34px;margin-bottom:34px;color:#fff;
+  background:linear-gradient(135deg,#0f766e 0%,#0d9488 30%,#10b981 55%,#f59e0b 100%);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);}
+.hero::before{width:250px;height:250px;top:-95px;right:-65px;}
+.hero::after{width:180px;height:180px;bottom:-85px;left:-45px;background:rgba(255,255,255,.10);}
+.hero h1{font-size:21px;line-height:1.65;margin:0 0 10px;position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.22);}
+.hero .hero-sub{font-size:19px;position:relative;z-index:2;margin:0;font-weight:600;letter-spacing:.4px;color:#fff7ed;line-height:1.55;}
+.hero .chips{position:relative;z-index:2;margin-top:20px;display:flex;flex-wrap:wrap;gap:9px;}
+.hero .chip{font-size:15px;font-weight:700;padding:6px 15px;border-radius:999px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{
+  background:var(--card);border-radius:var(--radius);padding:30px 30px 26px;
+  margin-bottom:32px;box-shadow:var(--shadow);
+  border-top:6px solid var(--teal);scroll-margin-top:88px;
+}
+.section.s2{border-top-color:var(--rose);}
+.section.s3{border-top-color:var(--amber-l);}
+.section.s4{border-top-color:var(--violet);}
+.section.s5{border-top-color:var(--cyan);}
+.section.s6{border-top-color:var(--emerald);}
+.section > h2{
+  display:inline-block;margin:0 0 22px 0;padding:10px 22px;border-radius:14px;
+  color:#fff;background:linear-gradient(120deg,var(--teal-d),var(--teal));
+  box-shadow:0 8px 20px rgba(13,148,136,.30);
+  break-after:avoid;page-break-after:avoid;
+}
+.section.s2 > h2{background:linear-gradient(120deg,var(--rose-d),var(--rose));box-shadow:0 8px 20px rgba(225,29,72,.30);}
+.section.s3 > h2{background:linear-gradient(120deg,#b45309,var(--amber-l));box-shadow:0 8px 20px rgba(217,119,6,.30);}
+.section.s4 > h2{background:linear-gradient(120deg,var(--violet-d),var(--violet));box-shadow:0 8px 20px rgba(124,58,237,.30);}
+.section.s5 > h2{background:linear-gradient(120deg,#0e7490,var(--cyan));box-shadow:0 8px 20px rgba(8,145,178,.30);}
+.section.s6 > h2{background:linear-gradient(120deg,#047857,var(--emerald));box-shadow:0 8px 20px rgba(5,150,105,.30);}
+
+.sub-block{
+  background:linear-gradient(135deg,#f0fdfa 0%,#ffe4e6 100%);
+  border-left:7px solid var(--teal);
+  border-radius:14px;padding:18px 22px;margin:26px 0;scroll-margin-top:88px;
+}
+.sub-block:nth-of-type(even){background:linear-gradient(135deg,#fef3c7 0%,#f0fdfa 100%);border-left-color:var(--amber);}
+.sub-block h3{color:var(--teal-d);margin:0 0 14px;break-after:avoid;page-break-after:avoid;}
+.sub-block:nth-of-type(even) h3{color:#92400e;}
+
+h4{color:var(--rose-d);margin:18px 0 8px;padding-left:12px;border-left:4px solid var(--amber-l);break-after:avoid;page-break-after:avoid;}
+
+/* ============================================================
+   TEXT
+   ============================================================ */
+p{font-size:20px;line-height:1.85;margin:0 0 14px;color:var(--ink-soft);}
+ul,ol{font-size:20px;line-height:1.85;margin:0 0 16px;padding-left:26px;color:var(--ink-soft);}
+li{font-size:20px;margin-bottom:9px;}
+li::marker{color:var(--rose);font-weight:800;}
+strong{color:var(--teal-d);font-weight:700;}
+.hl{background:linear-gradient(180deg,transparent 58%,#fde68a 58%);padding:0 3px;font-weight:700;color:#7c2d12;}
+ul ul,ol ul,ul ol{margin-top:8px;margin-bottom:8px;}
+em{color:var(--violet-d);font-style:italic;font-weight:600;}
+
+.note{
+  background:linear-gradient(135deg,#fef3c7,#fffbeb);
+  border:2px dashed var(--amber-l);border-radius:14px;
+  padding:18px 22px;margin:18px 0;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.note p:last-child{margin-bottom:0;}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{
+  overflow-x:auto;border-radius:16px;
+  box-shadow:0 8px 24px rgba(13,148,136,.14);
+  margin:18px 0 26px;border:2px solid rgba(13,148,136,.16);
+  break-inside:avoid;page-break-inside:avoid;
+}
+table{width:100%;border-collapse:collapse;min-width:640px;background:#fff;font-size:18px;}
+thead th{
+  background:linear-gradient(120deg,var(--teal-d),var(--rose));
+  color:#fff;font-size:17px;font-weight:800;text-align:left;
+  padding:14px 16px;letter-spacing:.3px;border-right:1px solid rgba(255,255,255,.22);
+}
+thead th:last-child{border-right:none;}
+tbody td{
+  padding:13px 16px;font-size:18px;line-height:1.7;color:var(--ink-soft);
+  border-bottom:1px solid #e6faf6;border-right:1px solid #f1f3ff;vertical-align:top;
+}
+tbody td:first-child{font-weight:700;color:var(--teal-d);background:#f0fdfa;}
+tbody tr:nth-child(even) td{background:#fefcfd;}
+tbody tr:nth-child(even) td:first-child{background:#e6faf6;}
+tbody tr:hover td{background:#fef2f2;}
+tbody td:last-child{border-right:none;}
+tbody tr{break-inside:avoid;page-break-inside:avoid;}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+.gloss{display:grid;gap:12px;margin-top:14px;}
+.gloss-item{
+  background:linear-gradient(135deg,#ffffff,#f0fdfa);
+  border:1.5px solid rgba(13,148,136,.16);
+  border-left:6px solid var(--rose);
+  border-radius:12px;padding:14px 18px;
+  transition:transform .2s ease, box-shadow .2s ease;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.gloss-item:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(225,29,72,.18);}
+.gloss-item .term{font-weight:800;color:var(--teal-d);display:inline-block;margin-bottom:4px;}
+
+/* ============================================================
+   FORMULA / MNEMONIC CARDS
+   ============================================================ */
+.formula-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+  margin:20px 0;
+}
+.formula-card{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:2px solid var(--amber-l);
+  border-radius:16px;
+  padding:20px 22px;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.formula-card .fc-title{
+  font-size:19px;font-weight:800;color:#92400e;
+  margin:0 0 10px;display:flex;align-items:center;gap:8px;
+}
+.formula-card .fc-title::before{
+  content:"🔑";font-size:18px;
+}
+.formula-card .fc-code{
+  background:#fff;
+  border:1.5px dashed var(--amber);
+  border-radius:10px;
+  padding:8px 14px;
+  font-size:18px;font-weight:800;color:var(--amber);
+  margin:0 0 12px;
+  text-align:center;
+  letter-spacing:.6px;
+}
+.formula-card ul{margin:0;padding-left:20px;}
+.formula-card li{font-size:16.5px;margin-bottom:5px;line-height:1.6;color:#78350f;}
+
+/* ============================================================
+   FLOW STEPS (converted from mermaid)
+   ============================================================ */
+.flow-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.flow-step{
+  background:linear-gradient(135deg,#f0fdfa,#ccfbf1);
+  border:1.5px solid rgba(13,148,136,.3);
+  border-left:6px solid var(--teal);
+  border-radius:12px;
+  padding:14px 16px;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.flow-step .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-d),var(--teal));
+  color:#fff;font-size:14px;font-weight:800;
+  margin-bottom:8px;
+}
+.flow-step .label{font-size:16px;font-weight:800;color:var(--teal-d);line-height:1.5;}
+
+/* ============================================================
+   Q&A BLOCKS
+   ============================================================ */
+.qa{
+  background:linear-gradient(135deg,#ecfdf5,#f0fdf4);
+  border-left:7px solid var(--emerald);
+  border-radius:14px;padding:18px 22px;margin:20px 0;scroll-margin-top:88px;
+}
+.qa .q{font-size:20px;font-weight:800;color:#065f46;margin:0 0 12px;break-after:avoid;page-break-after:avoid;}
+.qa .a-label{
+  display:inline-block;font-size:16px;font-weight:800;color:#fff;
+  background:linear-gradient(120deg,#047857,var(--emerald));
+  padding:3px 14px;border-radius:999px;margin-bottom:10px;
+  break-after:avoid;page-break-after:avoid;
+}
+.qa.short{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left-color:var(--teal);}
+.qa.short .q{color:#115e59;}
+.qa.short .a-label{background:linear-gradient(120deg,var(--teal-d),var(--teal));}
+
+/* Speech block */
+.speech{
+  background:linear-gradient(135deg,#fdf2f8,#fce7f3);
+  border-left:7px solid var(--rose);
+  border-radius:14px;padding:22px 26px;margin:20px 0;
+  font-size:19px;line-height:1.9;color:#831843;
+}
+.speech p{margin:0 0 14px;color:#831843;}
+.speech p:last-child{margin-bottom:0;}
+.speech .speech-title{
+  font-size:20px;font-weight:800;color:#9d174d;
+  margin:0 0 14px;display:block;
+  padding-bottom:10px;border-bottom:2px dashed rgba(225,29,72,.3);
+}
+
+/* Report block */
+.report{
+  background:linear-gradient(135deg,#ecfeff,#cffafe);
+  border:2px solid var(--cyan);
+  border-radius:14px;padding:20px 24px;margin:18px 0;
+}
+.report .report-title{
+  font-size:19px;font-weight:800;color:#0e7490;
+  margin:0 0 12px;display:block;
+}
+.report ol{margin:0;padding-left:22px;}
+.report li{font-size:18.5px;margin-bottom:8px;color:#155e75;}
+
+/* ============================================================
+   SCROLL TOP
+   ============================================================ */
+#scrollTop{
+  position:fixed;right:22px;bottom:26px;z-index:1150;
+  width:58px;height:58px;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(135deg,var(--rose),var(--amber-l));
+  color:#fff;font-size:24px;font-weight:800;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(225,29,72,.45);
+  opacity:0;visibility:hidden;transform:translateY(24px) scale(.85);
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+}
+#scrollTop.show{opacity:1;visibility:visible;transform:translateY(0) scale(1);}
+#scrollTop:hover{background:linear-gradient(135deg,var(--teal),var(--emerald));transform:translateY(-5px) scale(1.08);box-shadow:0 18px 36px rgba(13,148,136,.5);}
+#scrollTop:active{transform:scale(.94);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  text-align:center;padding:26px 18px;font-size:17px;font-weight:600;
+  color:var(--teal-d);border-top:3px dashed rgba(13,148,136,.25);margin-top:12px;
+}
+
+/* ============================================================
+   PDF CAPTURE MODE
+   ============================================================ */
+body.pdf-capture{
+  background:#ffffff !important;
+  background-image:none !important;
+  background-attachment:scroll !important;
+}
+body.pdf-capture .menu-btn,
+body.pdf-capture .print-btn,
+body.pdf-capture #scrollTop,
+body.pdf-capture .drawer,
+body.pdf-capture .overlay,
+body.pdf-capture .pdf-loading{
+  display:none !important;
+}
+body.pdf-capture .print-toc{
+  display:block !important;
+  break-after:page;
+  page-break-after:always;
+}
+body.pdf-capture .page{
+  padding:22px 26px 30px !important;
+  max-width:100% !important;
+  overflow:visible !important;
+}
+body.pdf-capture .table-wrap{overflow:visible !important;}
+body.pdf-capture table{
+  min-width:0 !important;
+  width:100% !important;
+  table-layout:fixed;
+}
+body.pdf-capture thead th,
+body.pdf-capture tbody td{
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
+body.pdf-capture .hero::before,
+body.pdf-capture .hero::after{display:none !important;}
+body.pdf-capture .formula-grid,
+body.pdf-capture .flow-grid{
+  grid-template-columns:1fr 1fr !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:640px){
+  body{font-size:19px;}
+  p,ul,ol,li{font-size:19px;}
+  .page{padding:92px 14px 90px;}
+  .hero{padding:30px 22px;border-radius:20px;}
+  .section{padding:22px 18px;}
+  .sub-block{padding:16px 16px;}
+  .qa{padding:16px 16px;}
+  .speech{padding:18px 18px;font-size:18px;}
+  .menu-btn{width:52px;height:52px;top:14px;left:14px;}
+  .print-btn{height:46px;padding:0 14px;top:14px;right:14px;}
+  .print-btn .ico{font-size:18px;}
+  .print-btn .txt{font-size:14px;}
+  table{font-size:17px;min-width:580px;}
+  thead th,tbody td{font-size:17px;padding:11px 12px;}
+  #scrollTop{right:16px;bottom:18px;width:52px;height:52px;font-size:21px;}
+  .pdf-loading-box{padding:26px 22px;}
+  .pdf-loading-box p{font-size:17px;}
+  .pdf-loading-box small{font-size:13px;}
+  .pdf-spinner{width:46px;height:46px;}
+  .formula-grid{grid-template-columns:1fr;}
+  .flow-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ============================================================
+   PRINT fallback
+   ============================================================ */
+@page{size:A4;margin:13mm 12mm 15mm 12mm;}
+
+@media print{
+  html,body{background:#fff !important;background-image:none !important;font-size:20px !important;}
+  body{line-height:1.72;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;orphans:3;widows:3;}
+  .menu-btn,.print-btn,.drawer,.overlay,#scrollTop,.pdf-loading{display:none !important;}
+  .page{max-width:100%;padding:0 !important;margin:0;}
+
+  .hero{box-shadow:none !important;border-radius:12px;padding:20px 22px;margin-bottom:14px;break-inside:avoid;break-after:avoid;}
+  .hero::before,.hero::after{display:none !important;}
+  .hero h1{font-size:21px;margin-bottom:6px;}
+  .hero .hero-sub{font-size:17px;}
+  .hero .chips{margin-top:12px;gap:6px;}
+  .hero .chip{font-size:12px;padding:4px 11px;}
+
+  .print-toc{display:block;break-after:page;page-break-after:always;}
+
+  .section{box-shadow:none !important;border:1px solid #e5e7eb;border-top-width:6px;padding:16px 18px 12px;margin-bottom:14px;border-radius:12px;}
+  .section > h2{box-shadow:none !important;font-size:21px;padding:8px 18px;margin-bottom:14px;}
+
+  .sub-block{padding:14px 16px;margin:16px 0;}
+  h4{margin:14px 0 6px;}
+  p,ul,ol,li{font-size:19px;line-height:1.7;}
+  li{margin-bottom:6px;}
+
+  .note,.qa,.gloss-item,.speech,.report,.formula-card,.flow-step{box-shadow:none !important;}
+  .qa{padding:14px 16px;margin:14px 0;}
+  .gloss-item{padding:11px 14px;}
+  .gloss{gap:8px;}
+  .formula-grid,.flow-grid{grid-template-columns:1fr 1fr !important;gap:10px;}
+
+  .table-wrap{overflow:visible !important;box-shadow:none !important;border-radius:10px;margin:12px 0 18px;}
+  table{min-width:0 !important;width:100%;font-size:14px;}
+  thead{display:table-header-group;}
+  thead th{font-size:13px;padding:8px 9px;}
+  tbody td{font-size:13.5px;padding:7px 9px;line-height:1.5;}
+
+  a{color:inherit !important;text-decoration:none !important;}
+  .footer{border-top:2px dashed rgba(13,148,136,.35);font-size:14px;padding:14px 10px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HAMBURGER -->
+<button class="menu-btn" id="menuBtn" aria-label="विषयसूची खोल्नुहोस्" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- PDF BUTTON -->
+<button class="print-btn" id="printBtn" aria-label="PDF डाउनलोड गर्नुहोस्" title="PDF डाउनलोड गर्नुहोस्">
+  <span class="ico">⬇️</span>
+  <span class="txt">PDF</span>
+</button>
+
+<!-- PDF LOADING MODAL -->
+<div class="pdf-loading" id="pdfLoading" aria-hidden="true">
+  <div class="pdf-loading-box">
+    <div class="pdf-spinner"></div>
+    <p>PDF तयार हुँदैछ...</p>
+    <small>लामो दस्ताबेज भएकाले १०–४० सेकेन्ड लाग्न सक्छ।<br>कृपया पर्खनुहोस् — तयार भएपछि स्वतः डाउनलोड हुनेछ।</small>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- DRAWER / TOC -->
+<aside class="drawer" id="drawer" aria-label="विषयसूची">
+  <div class="drawer-head">
+    <h2>📚 विषयसूची (Contents)</h2>
+    <p>कक्षा १२ · एकाइ ७ · पाठ ६</p>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#top" class="toc-link">🏠 गृहपृष्ठ / परिचय</a>
+    <a href="#directive" class="toc-link">📌 अध्ययन निर्देशिका</a>
+
+    <div class="group-title">खण्ड १ — शब्दावली</div>
+    <a href="#glossary" class="toc-link">📚 पारिभाषिक शब्दावली</a>
+
+    <div class="group-title">खण्ड २ — प्राज्ञिक नोट</div>
+    <a href="#khand2" class="toc-link">📖 विस्तृत प्राज्ञिक नोट</a>
+    <a href="#concept" class="sub toc-link">१. समतामूलक समाजको अवधारणा</a>
+    <a href="#measures" class="sub toc-link">२. ७ वटा मुख्य उपायहरू</a>
+    <a href="#efforts" class="sub toc-link">३. नेपालमा प्रयासहरू</a>
+
+    <div class="group-title">खण्ड ३ — सुत्रत्मक बुँदा</div>
+    <a href="#mnemonics" class="toc-link">🧠 घोक्ने सुत्रहरू</a>
+
+    <div class="group-title">खण्ड ४ — क्रियाकलाप</div>
+    <a href="#activities" class="toc-link">📝 क्रियाकलाप समाधान</a>
+
+    <div class="group-title">खण्ड ५ — अभ्यास</div>
+    <a href="#exercises" class="toc-link">✍️ अभ्यास प्रश्नोत्तर</a>
+
+    <div class="group-title">खण्ड ६ — NEB प्रश्नोत्तर</div>
+    <a href="#neb" class="toc-link">🎯 NEB नमुना प्रश्नोत्तर</a>
+    <a href="#very-short" class="sub toc-link">अति संक्षिप्त प्रश्न</a>
+    <a href="#short" class="sub toc-link">संक्षिप्त प्रश्न</a>
+    <a href="#long" class="sub toc-link">विस्तृत प्रश्न</a>
+  </nav>
+</aside>
+
+<!-- PAGE -->
+<main class="page" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>🇳🇵 कक्षा १२ सामाजिक अध्ययन तथा जीवनोपयोगी शिक्षा<br>एकाइ ७: हाम्रो सामाजिक मूल्य र मान्यता — पाठ ६</h1>
+    <p class="hero-sub">समतामूलक समाज (Equitable Society) — पूर्ण शैक्षिक क्याप्सुल</p>
+    <div class="chips">
+      <span class="chip">NEB नयाँ पाठ्यक्रम</span>
+      <span class="chip">शब्दावली + तालिका</span>
+      <span class="chip">घोक्ने सुत्रहरू</span>
+      <span class="chip">नमुना प्रश्नोत्तर</span>
+    </div>
+  </header>
+
+  <!-- PRINT-ONLY TOC -->
+  <nav class="print-toc" aria-hidden="true">
+    <h2>विषयसूची (Contents)</h2>
+    <ol>
+      <li><a href="#directive">अध्ययन निर्देशिका</a></li>
+      <li><a href="#glossary">खण्ड १: विषयगत पारिभाषिक शब्दावली</a></li>
+      <li><a href="#khand2">खण्ड २: विस्तृत प्राज्ञिक अध्ययन नोट</a>
+        <ul class="p-sub">
+          <li><a href="#concept">१. समतामूलक समाजको अवधारणा</a></li>
+          <li><a href="#measures">२. समतामूलक समाज निर्माणका ७ उपाय</a></li>
+          <li><a href="#efforts">३. नेपालमा भएका प्रयासहरू</a></li>
+        </ul>
+      </li>
+      <li><a href="#mnemonics">खण्ड ३: सुत्रत्मक घोक्ने बुँदाहरू</a></li>
+      <li><a href="#activities">खण्ड ४: पाठ्यपुस्तकका क्रियाकलाप समाधान</a></li>
+      <li><a href="#exercises">खण्ड ५: पाठ्यपुस्तकका अभ्यास प्रश्नोत्तर</a></li>
+      <li><a href="#neb">खण्ड ६: NEB बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर</a></li>
+    </ol>
+  </nav>
+
+  <!-- DIRECTIVE -->
+  <section class="section s3" id="directive">
+    <h2>📌 अध्ययन निर्देशिका</h2>
+    <p>यो शैक्षिक क्याप्सुल कक्षा १२ सामाजिक अध्ययनको <strong>एकाइ ७ ("हाम्रो सामाजिक मूल्य र मान्यता") अन्तर्गतको पाठ ६ ("समतामूलक समाज")</strong> को पूर्ण, अद्यावधिक र परीक्षा-विशेष अध्ययन सामग्री हो।</p>
+    <p>यसमा समतामूलक समाजको अवधारणा, निर्माणका लागि राज्यले अपनाउनुपर्ने ७ वटा मुख्य उपायहरू, नेपालमा समावेशीकरण र समतामूलक समाज निर्माणका लागि शासकीय, राज्य संयन्त्र र सामाजिक न्यायका क्षेत्रमा भएका प्रयासहरू, निजामती/सैनिक/प्रहरी सेवामा आरक्षणको प्रतिशत वितरण (४५% को १००% विभाजन), पिछडिएका ९ जिल्लाहरू, पाठ्यपुस्तकका सम्पूर्ण क्रियाकलापहरू, अभ्यासका प्रश्नोत्तरहरू र NEB बोर्ड परीक्षा विशेष ३-स्तरीय नमुना प्रश्नोत्तरहरू समेटिएका छन्।</p>
+  </section>
+
+  <!-- ================= खण्ड १ ================= -->
+  <section class="section" id="glossary">
+    <h2>📚 खण्ड १: विषयगत पारिभाषिक शब्दावली</h2>
+    <div class="gloss">
+      <div class="gloss-item"><span class="term">समतामूलक समाज (Equitable Society):</span> जात, जाति, लिङ्ग, वर्ण, आर्थिक अवस्था, शारीरिक अवस्था वा सामाजिक पहिचानका आधारमा कुनै पनि भेदभाव नगरी सबै नागरिकलाई राज्यको विकास र अवसरमा समान र न्यायोचित पहुँच सुनिश्चित गरिएको समाज।</div>
+      <div class="gloss-item"><span class="term">सकारात्मक विभेद (Affirmative Action / Positive Discrimination):</span> ऐतिहासिक रूपमा पछाडि पारिएका वर्ग, लिङ्ग वा समुदायलाई अरू सरह बराबरीको स्तरमा ल्याउनका लागि राज्यद्वारा दिइने विशेष सुविधा, प्राथमिकता वा आरक्षणको नीति।</div>
+      <div class="gloss-item"><span class="term">मूल प्रवाहीकरण (Mainstreaming):</span> विकास, राजनीति र राज्यका हरेक संरचनाबाट बाहिर परेका सीमान्तकृत समुदायलाई राज्यको मूल धार वा मुख्य प्रक्रियामा सहभागी गराउने कार्य।</div>
+      <div class="gloss-item"><span class="term">हस्तक्षेपकारी नीति (Interventional Policy):</span> समाजमा विद्यमान विभेद र विषमता अन्त्य गर्न राज्यले विशेष कानुन, बजेट, तालिम र कार्यक्रममार्फत प्रत्यक्ष हस्तक्षेप गरी कार्यान्वयन गर्ने नीति।</div>
+      <div class="gloss-item"><span class="term">आरक्षण (Reservation / Quotas):</span> निजामती, सैनिक, प्रहरी तथा सार्वजनिक निकायका पदहरूमा पिछडिएका र लक्ष्यित वर्गका लागि निश्चित प्रतिशत सिट सुरक्षित गर्ने कानुनी व्यवस्था।</div>
+      <div class="gloss-item"><span class="term">सामाजिक न्याय (Social Justice):</span> समाजका सबै नागरिकलाई मानव अधिकार, स्रोत र साधनको न्यायोचित वितरण, अवसर र आत्मसम्मानको समान ग्यारेन्टी गर्ने अवस्था।</div>
+      <div class="gloss-item"><span class="term">सुशासन (Good Governance):</span> कानुनी राज्य, पारदर्शिता, जवाफदेहिता, भ्रष्टाचार नियन्त्रण र नागरिकप्रतिको उत्तरदायित्वसहित सञ्चालन गरिने शासकीय व्यवस्था।</div>
+      <div class="gloss-item"><span class="term">वञ्चितीकरण (Exclusion/Deprivation):</span> आर्थिक, सामाजिक, सांस्कृतिक वा राजनीतिक अधिकार र सुविधाहरूबाट कुनै वर्ग वा समुदायलाई बाहिर पारिने वा छुटाइने नकारात्मक अवस्था।</div>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड २ ================= -->
+  <section class="section s2" id="khand2">
+    <h2>📖 खण्ड २: विस्तृत प्राज्ञिक अध्ययन नोट</h2>
+
+    <!-- १ -->
+    <div class="sub-block" id="concept">
+      <h3>१. समतामूलक समाजको अवधारणा</h3>
+      <ul>
+        <li><strong>परिभाषा:</strong> समतामूलक समाज भनेको त्यस्तो समाज हो जहाँ समावेशी समाजभन्दा पनि अझ एक स्तरमाथिको सामाजिक न्याय र समानता कायम हुन्छ।</li>
+        <li><strong>मूल मर्म:</strong> विविधता र विषमतायुक्त राष्ट्रमा समतामूलक समाजको निर्माण एकैपटक हुन सक्दैन। यसका लागि <strong>सकारात्मक विभेद, समानुपातिक प्रतिनिधित्व, आरक्षण, कोटा प्रणाली, सशक्तीकरण र मूल प्रवाहीकरण</strong> लाई मुख्य मार्गका रूपमा प्रयोग गरिन्छ।</li>
+        <li><strong>उद्देश्य:</strong> "हुनेखाने र हुँदा खानेबिचको खाडल अन्त्य गरी सबैलाई सम्मानपूर्वक बाँच्ने वातावरण तयार पार्नु" र समाजका कमजोर वर्गलाई विशेष सुविधा दिएर मूल धारमा ल्याउनु समतामूलक समाजको मूल उद्देश्य हो।</li>
+      </ul>
+    </div>
+
+    <!-- २ -->
+    <div class="sub-block" id="measures">
+      <h3>२. समतामूलक समाज निर्माणका लागि राज्यले अपनाउनुपर्ने ७ वटा मुख्य उपायहरू</h3>
+
+      <div class="flow-grid">
+        <div class="flow-step"><span class="num">१</span><span class="label">सशक्तीकरण (Empowerment)</span></div>
+        <div class="flow-step"><span class="num">२</span><span class="label">मूल प्रवाहीकरण (Mainstreaming)</span></div>
+        <div class="flow-step"><span class="num">३</span><span class="label">हस्तक्षेपकारी नीति (Interventional Policy)</span></div>
+        <div class="flow-step"><span class="num">४</span><span class="label">रोजगारमूलक लक्षित कार्यक्रम</span></div>
+        <div class="flow-step"><span class="num">५</span><span class="label">सहज र न्यायोचित पहुँच</span></div>
+        <div class="flow-step"><span class="num">६</span><span class="label">सुशासन कायम (Good Governance)</span></div>
+        <div class="flow-step"><span class="num">७</span><span class="label">समावेशीकरण (Inclusion)</span></div>
+      </div>
+
+      <ol>
+        <li><strong>सशक्तीकरण (Empowerment):</strong> पछाडि पारिएका नागरिकहरूका लागि सर्वसुलभ शिक्षा, साक्षरता, सीपमूलक तालिम, सहुलियतपूर्ण/निर्व्याजी पुँजीको उपलब्धता गराई क्षमता अभिवृद्धि गर्ने।</li>
+        <li><strong>मूल प्रवाहीकरण (Mainstreaming):</strong> पछाडि परेका वर्गलाई राज्यको विकासको मूल प्रवाहमा समाहित गर्न सामाजिक न्यायको सिद्धान्तअनुसार सकारात्मक विभेद र आरक्षणको नीति लिने।</li>
+        <li><strong>हस्तक्षेपकारी नीति (Interventional Policy):</strong> राज्यमा लक्षित वर्गका लागि तालिम, पुँजी र रोजगारीको व्यवस्था गर्न विशेष संवैधानिक तथा कानुनी हस्तक्षेप गर्ने।</li>
+        <li><strong>रोजगारमूलक लक्षित कार्यक्रम:</strong> पिछडिएका क्षेत्र, जाति, लिङ्ग र आर्थिक रूपमा विपन्न वर्गका लागि विशेष रोजगारमूलक कार्यक्रम सञ्चालन गरी आयआर्जन बढाउने।</li>
+        <li><strong>सहज र न्यायोचित पहुँचको सुनिश्चितता:</strong> धनी र गरिबबिचको खाडल कम गर्न सामाजिक, भौतिक, कानुनी र आर्थिक कारणले पछाडि परेका वर्गलाई राज्यका सेवामा सहज र न्यायोचित पहुँच दिलाउने।</li>
+        <li><strong>सुशासन (Good Governance):</strong> नागरिकमा राज्यप्रतिको अपनत्व बढाउन, भ्रष्टाचार नियन्त्रण गर्न र कानुनी शासन कायम गर्न सुशासन अनिवार्य सर्तका रूपमा लागू गर्ने।</li>
+        <li><strong>समावेशीकरण (Inclusion):</strong> आर्थिक, सामाजिक, राजनीतिक र सांस्कृतिक अधिकारहरूबाट वञ्चित भएका समूहलाई राज्यका सबै अङ्गमा समेट्ने।</li>
+      </ol>
+    </div>
+
+    <!-- ३ -->
+    <div class="sub-block" id="efforts">
+      <h3>३. नेपालमा समावेशीकरण र समतामूलक समाज निर्माणका लागि भएका प्रयासहरू</h3>
+
+      <h4>(क) शासकीय प्रणालीमा सुधार</h4>
+      <ul>
+        <li><strong>राष्ट्रपति र उपराष्ट्रपति:</strong> फरक-फरक लिङ्ग वा समुदायको हुने गरी निर्वाचन गरिने संवैधानिक व्यवस्था।</li>
+        <li><strong>सभामुख र उपसभामुख:</strong> सङ्घीय संसद र प्रदेश सभामा मध्ये एक जना अनिवार्य रूपमा महिला हुनुपर्ने।</li>
+        <li><strong>राष्ट्रिय सभा:</strong> समानुपातिक प्रतिनिधित्व (महिला, आदिवासी जनजाति, दलित, अपाङ्गता भएका व्यक्ति) सुनिश्चित गरिने।</li>
+        <li><strong>प्रतिनिधि सभा र प्रदेश सभा:</strong> दलहरूले बन्दसूची पेस गर्दा ५० प्रतिशत महिला सदस्य अनिवार्य हुनुपर्ने।</li>
+        <li><strong>सङ्घीय र प्रदेश कार्यपालिका:</strong> समावेशी सिद्धान्तका आधारमा मन्त्रिपरिषद् गठन गरिने।</li>
+        <li><strong>स्थानीय तहको कार्यपालिकामा आरक्षण:</strong>
+          <ul>
+            <li><strong>गाउँ कार्यपालिका:</strong> गाउँसभाले निर्वाचित गरेका दलित वा अल्पसङ्ख्यकबाट <strong>२ जना</strong> र महिला <strong>४ जना</strong> (जम्मा ६ जना थप)।</li>
+            <li><strong>नगर कार्यपालिका:</strong> नगरसभाले निर्वाचित गरेका दलित वा अल्पसङ्ख्यकबाट <strong>३ जना</strong> र महिला <strong>५ जना</strong> (जम्मा ८ जना थप)।</li>
+            <li><strong>जिल्ला समन्वय समिति:</strong> कम्तीमा <strong>३ जना महिला</strong> र कम्तीमा <strong>१ जना दलित वा अल्पसङ्ख्यक</strong>सहित बढीमा <strong>९ जना</strong> सदस्य।</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>(ख) राज्यका संयन्त्रमा सुधार — आरक्षण प्रतिशत</h4>
+      <p>नेपालमा निजामती सेवा, न्याय सेवा र शिक्षक सेवामा कुल खुला प्रतियोगिताद्वारा पदपूर्ति हुनेमध्ये <strong>४५ प्रतिशत पदलाई १०० प्रतिशत मानी</strong> देहाय अनुसार आरक्षणको व्यवस्था गरिएको छ:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>क्र.सं.</th>
+              <th>समावेशी समूह / क्षेत्र</th>
+              <th>निजामती, न्याय र शिक्षक सेवा (%)</th>
+              <th>सैनिक र प्रहरी सेवा (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>१</td><td>महिला</td><td>३३%</td><td>२०%</td></tr>
+            <tr><td>२</td><td>आदिवासी / जनजाति</td><td>२७%</td><td>३२%</td></tr>
+            <tr><td>३</td><td>मधेसी</td><td>२२%</td><td>२५%</td></tr>
+            <tr><td>४</td><td>दलित</td><td>९%</td><td>१५%</td></tr>
+            <tr><td>५</td><td>अपाङ्गता भएका व्यक्ति</td><td>५%</td><td>—</td></tr>
+            <tr><td>६</td><td>पिछडिएको क्षेत्र</td><td>४%</td><td>५%</td></tr>
+            <tr><td colspan="2"><strong>जम्मा — आरक्षित पदहरू</strong></td><td><strong>१००%</strong></td><td><strong>१००%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>📌 पिछडिएको क्षेत्रका ९ जिल्लाहरू:</strong> अछाम, कालिकोट, जाजरकोट, जुम्ला, डोल्पा, बझाङ, बाजुरा, मुगु र हुम्ला।</p>
+      </div>
+
+      <h4>(ग) सामाजिक न्यायका क्षेत्रमा सुधार</h4>
+      <ol>
+        <li><strong>सामाजिक सुरक्षा भत्ता:</strong> ज्येष्ठ नागरिक, एकल महिला, अपाङ्गता भएका व्यक्ति र लोपोन्मुख जातिलाई मासिक भत्ताको व्यवस्था।</li>
+        <li><strong>संवैधानिक आयोगहरूको गठन:</strong> राष्ट्रिय समावेशी आयोग, दलित आयोग, मधेसी आयोग, थारू आयोग, मुस्लिम आयोग र महिला आयोगको संवैधानिक व्यवस्था।</li>
+        <li><strong>पारिश्रमिक र न्यूनतम ज्याला:</strong> समान कामका लागि समान पारिश्रमिकको संवैधानिक ग्यारेन्टी र श्रमिकको न्यूनतम ज्याला निर्धारण।</li>
+        <li><strong>कुप्रथा र विभेद उन्मूलन:</strong> छुवाछुत, कमैया, हलिया, कमलरी, देउकी, झुमा, छाउपडी जस्ता सामाजिक कुप्रथाहरूको कानुनी अन्त्य र पीडितको पुनर्स्थापना।</li>
+        <li><strong>छात्रवृत्ति र लक्षित कार्यक्रम:</strong> दलित, जनजाति, अपाङ्गता भएका र पिछडिएका क्षेत्रका विद्यार्थीका लागि निःशुल्क शिक्षा तथा छात्रवृत्ति व्यवस्था।</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ३ ================= -->
+  <section class="section s3" id="mnemonics">
+    <h2>🧠 खण्ड ३: सुत्रत्मक घोक्ने बुँदाहरू (Mnemonics)</h2>
+
+    <div class="formula-grid">
+      <div class="formula-card">
+        <span class="fc-title">सुत्र १ — ७ उपायहरू</span>
+        <div class="fc-code">स-मू-ह-रो-स-सु-स</div>
+        <ul>
+          <li><strong>स:</strong> सशक्तीकरण</li>
+          <li><strong>मू:</strong> मूल प्रवाहीकरण</li>
+          <li><strong>ह:</strong> हस्तक्षेपकारी नीति</li>
+          <li><strong>रो:</strong> रोजगारमूलक कार्यक्रम</li>
+          <li><strong>स:</strong> सहज र न्यायोचित पहुँच</li>
+          <li><strong>सु:</strong> सुशासन</li>
+          <li><strong>स:</strong> समावेशीकरण</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <span class="fc-title">सुत्र २ — निजामती आरक्षण</span>
+        <div class="fc-code">म-आ-म-द-अ-पि</div>
+        <ul>
+          <li><strong>म (महिला):</strong> ३३%</li>
+          <li><strong>आ (आदिवासी/जनजाति):</strong> २७%</li>
+          <li><strong>म (मधेसी):</strong> २२%</li>
+          <li><strong>द (दलित):</strong> ९%</li>
+          <li><strong>अ (अपाङ्ग):</strong> ५%</li>
+          <li><strong>पि (पिछडिएको क्षेत्र):</strong> ४%</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <span class="fc-title">सुत्र ३ — पिछडिएका ९ जिल्ला</span>
+        <div class="fc-code">अ-का-जा-जु-डो-ब-बा-मु-हु</div>
+        <ul>
+          <li><strong>अ:</strong> अछाम</li>
+          <li><strong>का:</strong> कालिकोट</li>
+          <li><strong>जा:</strong> जाजरकोट</li>
+          <li><strong>जु:</strong> जुम्ला</li>
+          <li><strong>डो:</strong> डोल्पा</li>
+          <li><strong>ब:</strong> बझाङ</li>
+          <li><strong>बा:</strong> बाजुरा</li>
+          <li><strong>मु:</strong> मुगु</li>
+          <li><strong>हु:</strong> हुम्ला</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ४ ================= -->
+  <section class="section s4" id="activities">
+    <h2>📝 खण्ड ४: पाठ्यपुस्तकका क्रियाकलापहरूको पूर्ण समाधान</h2>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप १: तपाईंको समुदायमा समतामूलक समाज निर्माणका लागि भएका प्रयासका उदाहरणहरू सङ्कलन गरी कक्षामा सुनाउनुहोस्।</h3>
+      <div class="report">
+        <span class="report-title">अध्ययन प्रतिवेदन — मेरो समुदायमा भएका प्रयासहरू</span>
+        <ol>
+          <li><strong>लक्षित वर्ग बजेट विनियोजन:</strong> स्थानीय वडा कार्यालयले वार्षिक बजेटको निश्चित हिस्सा महिला, दलित, अपाङ्गता भएका व्यक्ति र विपन्न समुदायको सीप विकास (सिलाई-कटाई, प्लम्बिङ, डिजिटल साक्षरता) मा खर्च गरेको।</li>
+          <li><strong>सामाजिक सुरक्षा र स्वास्थ्य बिमा:</strong> ७० वर्ष पुगेका ज्येष्ठ नागरिक, पूर्ण अपाङ्गता भएका व्यक्ति र अति विपन्न परिवारलाई घरदैलोमै सामाजिक सुरक्षा भत्ता वितरण र निःशुल्क स्वास्थ्य बिमा गराइएको।</li>
+          <li><strong>छात्रवृत्ति वितरण:</strong> सामुदायिक विद्यालयमा अध्ययनरत दलित, अपाङ्गता भएका र जेहेन्दार छात्राहरूलाई वार्षिक रूपमा पोशाक तथा अध्ययन छात्रवृत्ति उपलब्ध गराइएको।</li>
+          <li><strong>कुप्रथा विरुद्ध सचेतना:</strong> छुवाछुत र घरेलु हिंसा उन्मूलनका लागि आमा समूह र बाल क्लबहरूमार्फत निरन्तर सचेतनामूलक अभियान सञ्चालन गरिएको।</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप २: "समतामूलक समाजको निर्माणका मुख्य चुनौतीहरू" खोजी गरी कक्षामा छलफल गर्नुहोस्।</h3>
+      <p><strong>उत्तर — समतामूलक समाज निर्माणका मुख्य चुनौतीहरू:</strong></p>
+      <ul>
+        <li><strong>१. परम्परागत सोच र रुढिवादी संस्कार:</strong> समाजमा अझै पनि जातीय छुवाछुत, पितृसत्तात्मक सोच र लैङ्गिक विभेदको अवशेष बाँकी रहनु।</li>
+        <li><strong>२. आरक्षणको दुरुपयोग र वास्तविक विपन्नसम्म नपुग्नु:</strong> आरक्षण र लक्षित वर्गका सुविधाहरू सोही समुदायका पहिचान र पहुँच भएका सम्भ्रान्त वर्गले मात्र दोहोर्‍याएर लिने र वास्तविक गरिब/विपन्न छुट्नु।</li>
+        <li><strong>३. नीतिको प्रभावकारी कार्यान्वयनको अभाव:</strong> संविधान र ऐनमा राम्रा कानुनी प्रावधान भए तापनि व्यवहारमा पूर्ण रूपमा लागू हुन नसक्नु।</li>
+        <li><strong>४. सुशासनको कमजोरी र भ्रष्टाचार:</strong> राज्यका सेवा प्रवाहमा ढिलासुस्ती र पारदर्शिताको कमी हुनु।</li>
+        <li><strong>५. आर्थिक स्रोतको सीमितता:</strong> पछाडि पारिएका वर्गका लागि ठुला आर्थिक तथा रोजगारमूलक कार्यक्रम सञ्चालन गर्न आवश्यक बजेटको अभाव हुनु।</li>
+      </ul>
+    </div>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप ३: "समतामूलक समाजको निर्माण, एकाइसौँ शताब्दीको प्रण" शीर्षकमा वक्तृत्वकला प्रतियोगिता सञ्चालन गर्नुहोस्।</h3>
+      <div class="speech">
+        <span class="speech-title">वक्तृत्वकलाको नमुना भाषण</span>
+        <p><strong>सभाध्यक्ष महोदय, निर्णायक मण्डल, गुरुवर्ग तथा मेरा प्रतिस्पर्धी मित्रहरू!</strong></p>
+        <p>आजको यस वक्तृत्वकला प्रतियोगितामा <strong>"समतामूलक समाजको निर्माण, एकाइसौँ शताब्दीको प्रण"</strong> शीर्षकमा आफ्ना विचारहरू राख्न पाउँदा म अत्यन्तै गौरवान्वित महसुस गर्दछु।</p>
+        <p>इतिहासको लामो कालखण्डसम्म समाजमा मानिसलाई जात, लिङ्ग, वर्ण र सम्पत्तिका आधारमा विभाजित गरियो। तर एकाइसौँ शताब्दीको आधुनिक मानव अधिकारको युगमा कुनै पनि मानिस जन्मका आधारमा श्रेष्ठ वा निकृष्ट हुन सक्दैन। समतामूलक समाज भनेको केवल कानुनी समानता मात्र होइन, पछाडि पारिएका वर्गलाई विशेष अवसर (आरक्षण र सशक्तीकरण) दिएर अगाडि ल्याउने न्यायपूर्ण व्यवस्था हो।</p>
+        <p>नेपालको संविधान २०७२ ले समानुपातिक समावेशी र समतामूलक समाजको परिकल्पना गरेको छ। जबसम्म हाम्रो समाजमा छुवाछुत, महिलामाथिको हिंसा, र आर्थिक गरिबी रहन्छ, तबसम्म मुलुकमा दिगो शान्ति र समृद्धि सम्भव छैन। तसर्थ, एकाइसौँ शताब्दीमा हामी प्रत्येक युवाले विभेदकारी सोच त्यागेर, राज्यका नीतिहरूलाई व्यवहारमा उतार्दै समतामूलक समाज निर्माणमा हातेमालो गर्नु नै आजको मुख्य प्रण हुनुपर्छ।</p>
+        <p>धन्यवाद!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ५ ================= -->
+  <section class="section s5" id="exercises">
+    <h2>✍️ खण्ड ५: पाठ्यपुस्तकका अभ्यास प्रश्नोत्तरहरू</h2>
+
+    <div class="qa">
+      <p class="q">प्र.न. १ (क): समतामूलक समाजको परिचय दिनुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>जात, जाति, लिङ्ग, वर्ण, धर्म, वैचारिक आस्था, आर्थिक अवस्था वा शारीरिक अशक्तताका आधारमा कुनै पनि नागरिकमाथि विभेद नगरी राज्यका अवसर, स्रोत र अधिकारमा न्यायोचित पहुँच सुनिश्चित गरिएको समाजलाई <strong>समतामूलक समाज</strong> भनिन्छ। यस्तो समाजमा ऐतिहासिक रूपमा पछाडि पारिएका कमजोर र सीमान्तकृत वर्गलाई सकारात्मक विभेद, आरक्षण र सशक्तीकरणका माध्यमबाट राज्यको मूल प्रवाहमा समेटेर सम्मानपूर्वक बाँच्ने वातावरण तयार पारिन्छ।</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्र.न. १ (ख): समतामूलक समाज निर्माण गर्ने उपायहरू प्रस्तुत गर्नुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>समतामूलक समाज निर्माणका लागि राज्य तथा नागरिक तहबाट देहाय अनुसारका उपायहरू अपनाउनुपर्छ:</p>
+      <ol>
+        <li><strong>सशक्तीकरण:</strong> पछाडि पारिएका वर्गलाई गुणस्तरीय शिक्षा, प्राविधिक सीप, र सहुलियतपूर्ण पुँजी उपलब्ध गराउने।</li>
+        <li><strong>मूल प्रवाहीकरण र सकारात्मक विभेद:</strong> राज्यका हरेक तहमा समावेशी सिद्धान्त र आरक्षण नीतिको प्रभावकारी कार्यान्वयन गर्ने।</li>
+        <li><strong>हस्तक्षेपकारी लक्षित कार्यक्रम:</strong> गरिबी निवारण र रोजगारमूलक कार्यक्रमहरू विपन्न क्षेत्र र वर्गमा केन्द्रित गर्ने।</li>
+        <li><strong>सुशासन र कानुनी शासन:</strong> भ्रष्टाचार नियन्त्रण गरी राज्यका सेवाहरूमा सबै नागरिकको सहज र निष्पक्ष पहुँच सुनिश्चित गर्ने।</li>
+        <li><strong>सामाजिक सचेतना र कुप्रथा अन्त्य:</strong> छुवाछुत, छाउपडी, र लैङ्गिक हिंसा जस्ता सामाजिक कुप्रथा उन्मूलन गर्न व्यापक चेतना फैलाउने।</li>
+      </ol>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्र.न. १ (ग): नेपालमा समावेशीकरणका लागि भएका प्रयासहरूको समीक्षा गर्नुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>नेपालमा समतामूलक समाज निर्माणका लागि शासकीय, कानुनी र सामाजिक क्षेत्रमा महत्त्वपूर्ण प्रयासहरू भएका छन्:</p>
+      <ul>
+        <li><strong>सबल पक्षहरू:</strong> नेपालको संविधान २०७२ ले समानुपातिक समावेशी सिद्धान्तलाई अङ्गीकार गरेको छ। राष्ट्रपति/उपराष्ट्रपति फरक लिङ्ग/समुदाय, स्थानीय तहका कार्यपालिकामा महिला र दलितको अनिवार्य प्रतिनिधित्व, र निजामती/सुरक्षा निकायमा ४५ प्रतिशत आरक्षित सिटको व्यवस्थाले सीमान्तकृत वर्गको उपस्थिति बढाएको छ। सामाजिक सुरक्षा भत्ता र विभिन्न ६ वटा समावेशी संवैधानिक आयोगहरूको गठन सकारात्मक कदम हुन्।</li>
+        <li><strong>कमजोरी तथा समीक्षा:</strong> प्रयासहरू भए तापनि आरक्षणको लाभ वास्तविक गरिब र विपन्नसम्म पुग्नुको सट्टा उही वर्गका पहुँचवालाहरूले दोहोर्‍याएर लिने समस्या देखिएको छ। नीतिगत व्यवस्थाहरू कागजातमा उत्कृष्ट भए पनि कार्यान्वयन पक्ष सुस्त छ। तसर्थ, अबको समीक्षा अनुसार लक्षित वर्गको वर्गीकरण गरी वास्तविक विपन्नसम्म सुविधा पुर्‍याउनु आवश्यक छ।</li>
+      </ul>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्र.न. १ (घ): समतामूलक समाज निर्माणमा तपाईंले खेल्न सक्ने भूमिकाको सूची तयार पार्नुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>समतामूलक समाज निर्माणका लागि एक सचेत नागरिक र विद्यार्थीका रूपमा मैले खेल्न सक्ने भूमिकाको सूची:</p>
+      <ol>
+        <li><strong>आफ्नो व्यवहारमा समानता कायम गर्ने:</strong> आफ्नो परिवार, विद्यालय र समाजमा कुनै पनि व्यक्तिमाथि जात, लिङ्ग वा शारीरिक अवस्थाका आधारमा भेदभाव नगर्ने।</li>
+        <li><strong>सामाजिक कुप्रथाको विरोध गर्ने:</strong> छुवाछुत, बालविवाह, र छाउपडी जस्ता कुप्रथा विरुद्ध आवाज उठाउने र सचेतना फैलाउने।</li>
+        <li><strong>सहयोग र समानुभूति दर्साउने:</strong> अपाङ्गता भएका व्यक्ति, ज्येष्ठ नागरिक र विपन्न सहपाठीहरूलाई अध्ययन र दैनिक जीवनमा सहयोग पुर्‍याउने।</li>
+        <li><strong>सचेतनामूलक कार्यक्रममा सहभागिता:</strong> बाल क्लब र युवा समूहमा आबद्ध भई लैङ्गिक समानता र सामाजिक न्याय सम्बन्धी अभियान सञ्चालन गर्ने।</li>
+        <li><strong>संवैधानिक अधिकार र कर्तव्यबारे जानकारी दिने:</strong> समुदायका निरक्षर र पछाडि पारिएका मानिसहरूलाई उनीहरूले पाउने कानुनी अधिकार र सरकारी सुविधाहरूबारे जानकारी गराउने।</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ६ ================= -->
+  <section class="section s6" id="neb">
+    <h2>🎯 खण्ड ६: बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर</h2>
+
+    <div id="very-short">
+      <h3>❓ अति संक्षिप्त प्रश्नोत्तर (१ अङ्क)</h3>
+
+      <div class="qa short">
+        <p class="q">प्र.न. १: सकारात्मक विभेद (Affirmative Action) भनेको के हो?</p>
+        <span class="a-label">उत्तर</span>
+        <p>ऐतिहासिक रूपमा पछाडि पारिएका वा वञ्चितीकरणमा परेका वर्ग र समुदायलाई अन्य सरह बराबरीको स्तरमा ल्याउन राज्यले दिने विशेष सुविधा, आरक्षण वा प्राथमिकताको नीतिलाई सकारात्मक विभेद भनिन्छ।</p>
+      </div>
+
+      <div class="qa short">
+        <p class="q">प्र.न. २: निजामती सेवामा खुल्ला प्रतियोगिताको कति प्रतिशत पदलाई समावेशीतातर्फ छुट्याइएको छ?</p>
+        <span class="a-label">उत्तर</span>
+        <p>निजामती सेवामा कुल पदपूर्ति हुनेमध्ये <strong>४५ प्रतिशत पदलाई</strong> समावेशीतातर्फ (आरक्षण) छुट्याइएको छ।</p>
+      </div>
+    </div>
+
+    <div id="short">
+      <h3>👥 संक्षिप्त प्रश्नोत्तर (५ अङ्क)</h3>
+
+      <div class="qa">
+        <p class="q">प्र.न. ३: नेपालको निजामती सेवामा आरक्षणको प्रतिशत विभाजन कसरी गरिएको छ? तालिकामा प्रस्तुत गर्नुहोस्।</p>
+        <span class="a-label">उत्तर</span>
+        <p>नेपालको निजामती सेवा ऐनअनुसार ४५ प्रतिशत आरक्षित पदलाई १०० प्रतिशत मानी निम्न अनुसार ६ वटा समावेशी समूहमा विभाजन गरिएको छ:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>क्र.सं.</th>
+                <th>समावेशी समूह</th>
+                <th>आरक्षण प्रतिशत</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>१</td><td>महिला</td><td>३३%</td></tr>
+              <tr><td>२</td><td>आदिवासी / जनजाति</td><td>२७%</td></tr>
+              <tr><td>३</td><td>मधेसी</td><td>२२%</td></tr>
+              <tr><td>४</td><td>दलित</td><td>९%</td></tr>
+              <tr><td>५</td><td>अपाङ्गता भएका व्यक्ति</td><td>५%</td></tr>
+              <tr><td>६</td><td>पिछडिएको क्षेत्र (९ जिल्ला)</td><td>४%</td></tr>
+              <tr><td colspan="2"><strong>जम्मा — आरक्षणको कुल योग</strong></td><td><strong>१००%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="long">
+      <h3>🏆 विस्तृत प्रश्नोत्तर (८ अङ्क)</h3>
+
+      <div class="qa">
+        <p class="q">प्र.न. ४: "समतामूलक समाज निर्माणका लागि कानुनी व्यवस्था मात्र पर्याप्त हुँदैन, सोच र व्यवहारमा परिवर्तन आवश्यक छ।" यस भनाइलाई आधार मानी नेपालमा समतामूलक समाज निर्माणका शासकीय प्रयास र विद्यमान चुनौतीहरूबारे विस्तृत विश्लेषणात्मक लेख तयार पार्नुहोस्।</p>
+        <span class="a-label">उत्तर</span>
+
+        <h4>शीर्षक: नेपालमा समतामूलक समाज निर्माण — शासकीय प्रयास र व्यवहारिक चुनौतीहरू</h4>
+
+        <h4>१. परिचय</h4>
+        <p>जात, लिङ्ग, वर्ण, धर्म, क्षेत्र र आर्थिक अवस्थाका आधारमा हुने सबै प्रकारका विभेदहरूको अन्त्य गरी समाजका सबै नागरिकलाई न्यायोचित अधिकार, अवसर र आत्मसम्मान प्रदान गरिएको समाज नै समतामूलक समाज हो। नेपालको संविधान २०७२ ले नेपाललाई बहुजातीय, बहुभाषिक, बहुधार्मिक र बहुसांस्कृतिक विशेषतायुक्त धर्मनिरपेक्ष, समावेशी र समतामूलक राष्ट्रका रूपमा अङ्गीकार गरेको छ।</p>
+
+        <h4>२. समतामूलक समाज निर्माणका लागि भएका शासकीय प्रयासहरू</h4>
+        <p>नेपाल सरकारले कानुनी र संरचनात्मक रूपमा देहाय अनुसारका महत्त्वपूर्ण कदमहरू चालेको छ:</p>
+        <ul>
+          <li><strong>(क) राजनीति र शासनमा समावेशी प्रतिनिधित्व:</strong> राष्ट्रपति र उपराष्ट्रपति फरक लिङ्ग/समुदायको हुनुपर्ने, सभामुख र उपसभामुखमा एक जना महिला हुनुपर्ने, तथा प्रतिनिधि सभा र प्रदेश सभामा ५०% महिला बन्दसूची पेस गर्नुपर्ने व्यवस्था गरिएको छ।</li>
+          <li><strong>(ख) स्थानीय तहमा आरक्षण:</strong> गाउँ कार्यपालिकामा ४ जना र नगर कार्यपालिकामा ५ जना महिला तथा दलित/अल्पसङ्ख्यकबाट क्रमशः २ र ३ जना सदस्य अनिवार्य निर्वाचित हुने व्यवस्था छ।</li>
+          <li><strong>(ग) निजामती तथा सुरक्षा सेवामा आरक्षण:</strong> निजामती र सुरक्षा निकायमा ४५ प्रतिशत पदलाई आरक्षित गरी महिला (३३%), आदिवासी जनजाति (२७%), मधेसी (२२%), दलित (९%), अपाङ्ग (५%) र पिछडिएको क्षेत्र (४%) का लागि सिट सुरक्षित गरिएको छ।</li>
+          <li><strong>(घ) सामाजिक न्याय र कल्याणकारी नीति:</strong> सामाजिक सुरक्षा भत्ता, निःशुल्क शिक्षा तथा छात्रवृत्ति, र राष्ट्रिय समावेशी आयोग, दलित आयोग, महिला आयोग जस्ता संवैधानिक अङ्गहरूको स्थापना गरिएको छ।</li>
+        </ul>
+
+        <h4>३. समतामूलक समाज निर्माणका विद्यमान चुनौतीहरू</h4>
+        <p>कानुनी प्रावधानहरू उत्कृष्ट भए तापनि समतामूलक समाज निर्माणमा निम्न चुनौतीहरू विद्यमान छन्:</p>
+        <ul>
+          <li><strong>सोच र व्यवहारमा परिवर्तन नहुनु:</strong> कानुनी रूपमा छुवाछुत र लैङ्गिक विभेद अन्त्य भए पनि समाजमा अझै रुढिवादी सोच कायम हुनु।</li>
+          <li><strong>आरक्षणको लाभ लक्षित वर्गसम्म नपुग्नु:</strong> आरक्षणको सुविधा सोही समुदायका आर्थिक र शैक्षिक रूपमा सम्पन्न वर्गले मात्र कब्जा गर्ने र दूरदराजका वास्तविक विपन्न छुट्ने।</li>
+          <li><strong>नीति कार्यान्वयनमा ढिलासुस्ती:</strong> बनेका ऐन-कानुनहरूलाई पूर्ण रूपमा व्यवहारमा उतार्न सुशासन र प्रतिबद्धताको कमी हुनु।</li>
+        </ul>
+
+        <h4>४. निष्कर्ष</h4>
+        <p>निष्कर्षमा, समतामूलक समाज निर्माणका लागि कानुनी कागजात र आरक्षण नीति महत्त्वपूर्ण प्रस्थानबिन्दु हुन्। तर, यसलाई मूर्तरूप दिन नागरिकको सोच, संस्कार र व्यवहारमा रूपान्तरण आउनु अपरिहार्य छ। राज्यले आरक्षणलाई क्रीमी लेयर (सम्भ्रान्त) बाट हटाएर वास्तविक गरिब र विपन्नसम्म पुर्‍याउने नीति लिनु आजको मुख्य आवश्यकता हो।</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    ✦ कक्षा १२ · एकाइ ७ · पाठ ६ — समतामूलक समाज (Equitable Society) ✦
+  </div>
+
+</main>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" aria-label="माथि जानुहोस्" title="माथि जानुहोस्">▲</button>
+
+<!-- SCRIPT -->
+<script>
+(function () {
+  "use strict";
+
+  const menuBtn    = document.getElementById('menuBtn');
+  const printBtn   = document.getElementById('printBtn');
+  const drawer     = document.getElementById('drawer');
+  const overlay    = document.getElementById('overlay');
+  const scrollTop  = document.getElementById('scrollTop');
+  const tocLinks   = document.querySelectorAll('.toc-link');
+  const pdfLoading = document.getElementById('pdfLoading');
+
+  /* ---------- Drawer ---------- */
+  function openDrawer(){
+    drawer.classList.add('open');
+    overlay.classList.add('show');
+    menuBtn.classList.add('active');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('show');
+    menuBtn.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  function toggleDrawer(){
+    drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+  }
+
+  menuBtn.addEventListener('click', toggleDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  /* ---------- TOC smooth jump ---------- */
+  tocLinks.forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      closeDrawer();
+      setTimeout(function(){
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 84;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 220);
+    });
+  });
+
+  /* ============================================================
+     PDF DOWNLOAD (direct — no print dialog)
+     ============================================================ */
+  async function downloadPDF(){
+    if (typeof window.html2pdf === 'undefined') {
+      alert('PDF लाइब्रेरी अझै लोड भएको छैन। कृपया केही सेकेन्ड पर्खेर फेरि प्रयास गर्नुहोस्।\n\n(इन्टरनेट जडान भएको सुनिश्चित गर्नुहोस्।)');
+      return;
+    }
+
+    if (drawer.classList.contains('open')) closeDrawer();
+    document.body.style.overflow = '';
+
+    pdfLoading.classList.add('show');
+    pdfLoading.setAttribute('aria-hidden','false');
+    printBtn.disabled = true;
+
+    document.body.classList.add('pdf-capture');
+    await new Promise(function(r){ setTimeout(r, 220); });
+
+    const element = document.querySelector('.page');
+
+    function buildOptions(scale){
+      return {
+        margin: [10, 10, 12, 10],
+        filename: 'Class-12-Unit-7-Lesson-6-Equitable-Society.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: {
+          scale: scale,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          windowWidth: 1024,
+          scrollX: 0,
+          scrollY: 0,
+          x: 0,
+          y: 0
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: ['.gloss-item', '.note', '.table-wrap', 'tr', '.speech', '.report', '.formula-card', '.flow-step']
+        }
+      };
+    }
+
+    let success = false;
+    const scalesToTry = [3, 2.2, 1.6];
+
+    for (let i = 0; i < scalesToTry.length; i++) {
+      try {
+        await window.html2pdf().set(buildOptions(scalesToTry[i])).from(element).save();
+        success = true;
+        break;
+      } catch (err) {
+        console.warn('PDF attempt at scale ' + scalesToTry[i] + ' failed:', err);
+        await new Promise(function(r){ setTimeout(r, 350); });
+      }
+    }
+
+    document.body.classList.remove('pdf-capture');
+    pdfLoading.classList.remove('show');
+    pdfLoading.setAttribute('aria-hidden','true');
+    printBtn.disabled = false;
+
+    if (!success) {
+      const proceed = confirm(
+        'सीधा PDF बनाउन सकिएन।\n\n' +
+        'अब प्रिन्ट विन्डो खुल्नेछ — त्यहाँ "Save as PDF" वा "PDF मा सुरक्षित गर्नुहोस्" छान्नुहोस्।\n\n' +
+        'प्रिन्ट विन्डो खोल्ने?'
+      );
+      if (proceed) setTimeout(function(){ window.print(); }, 200);
+    }
+  }
+
+  printBtn.addEventListener('click', downloadPDF);
+
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.altKey && (e.key === 'p' || e.key === 'P')) {
+      e.preventDefault();
+      downloadPDF();
+    }
+  });
+
+  window.addEventListener('beforeprint', function(){
+    if (drawer.classList.contains('open')) closeDrawer();
+    document.body.style.overflow = '';
+  });
+
+  /* ---------- Scroll-top button ---------- */
+  function handleScroll(){
+    if (window.pageYOffset > 320) {
+      scrollTop.classList.add('show');
+    } else {
+      scrollTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', handleScroll, { passive:true });
+  handleScroll();
+
+  scrollTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+
+</body>
+</html>

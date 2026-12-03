@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कक्षा १२ — एकाइ ७ पाठ १: वर्ग र सामाजिक रूपान्तरण | Study Capsule</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" defer></script>
+
+<style>
+/* ============================================================
+   THEME TOKENS
+   ============================================================ */
+:root{
+  --indigo:#4f46e5;
+  --indigo-d:#3730a3;
+  --violet:#7c3aed;
+  --pink:#ec4899;
+  --orange:#f97316;
+  --amber:#f59e0b;
+  --cyan:#06b6d4;
+  --teal:#14b8a6;
+  --green:#10b981;
+  --red:#ef4444;
+  --ink:#1e1b4b;
+  --ink-soft:#37305e;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(79,70,229,.10);
+  --shadow-lg:0 18px 45px rgba(79,70,229,.22);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;padding:0;
+  font-family:'Mukta','Kalimati','Noto Sans Devanagari',system-ui,-apple-system,sans-serif;
+  font-size:20px;
+  line-height:1.85;
+  color:var(--ink);
+  background:
+     radial-gradient(circle at 0% 0%, #e0e7ff 0%, transparent 45%),
+     radial-gradient(circle at 100% 8%, #fce7f3 0%, transparent 45%),
+     radial-gradient(circle at 50% 100%, #ccfbf1 0%, transparent 50%),
+     linear-gradient(135deg,#f5f3ff 0%,#eef2ff 50%,#ecfeff 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-size:21px;
+  line-height:1.5;
+  margin:0 0 .6em 0;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+/* ============================================================
+   HAMBURGER
+   ============================================================ */
+.menu-btn{
+  position:fixed;top:18px;left:18px;z-index:1200;
+  width:56px;height:56px;border:none;border-radius:16px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--indigo),var(--violet) 55%,var(--pink));
+  box-shadow:0 10px 24px rgba(79,70,229,.45);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.menu-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 32px rgba(236,72,153,.5);}
+.menu-btn span{display:block;width:26px;height:3.5px;border-radius:4px;background:#fff;transition:transform .32s ease, opacity .25s ease;}
+.menu-btn.active span:nth-child(1){transform:translateY(9.5px) rotate(45deg);}
+.menu-btn.active span:nth-child(2){opacity:0;transform:scaleX(.2);}
+.menu-btn.active span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg);}
+
+/* ============================================================
+   PDF BUTTON
+   ============================================================ */
+.print-btn{
+  position:fixed;top:18px;right:18px;z-index:1200;
+  display:flex;align-items:center;gap:9px;
+  height:52px;padding:0 20px;
+  border:none;border-radius:16px;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.6px;
+  color:#fff;
+  background:linear-gradient(135deg,#047857,#10b981 50%,#06b6d4);
+  box-shadow:0 10px 24px rgba(16,185,129,.45);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.print-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 32px rgba(6,182,212,.55);}
+.print-btn:active{transform:scale(.95);}
+.print-btn:disabled{opacity:.75;cursor:wait;transform:none;}
+.print-btn .ico{font-size:20px;line-height:1;}
+.print-btn .txt{font-size:16px;letter-spacing:1.1px;}
+
+/* ============================================================
+   PDF LOADING MODAL
+   ============================================================ */
+.pdf-loading{
+  position:fixed;inset:0;background:rgba(30,27,75,.78);
+  z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.pdf-loading.show{display:flex;}
+.pdf-loading-box{
+  background:#fff;border-radius:22px;padding:32px 36px;text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:340px;width:100%;
+  animation:pdfPop .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes pdfPop{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.pdf-spinner{
+  width:56px;height:56px;border:5px solid rgba(79,70,229,.18);
+  border-top-color:var(--indigo);border-radius:50%;
+  animation:pdfspin .85s linear infinite;margin:0 auto 18px;
+}
+@keyframes pdfspin{to{transform:rotate(360deg);}}
+.pdf-loading-box p{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px;line-height:1.4;}
+.pdf-loading-box small{font-size:14px;color:#6b7280;display:block;line-height:1.55;font-weight:500;}
+
+/* ============================================================
+   OVERLAY + DRAWER
+   ============================================================ */
+.overlay{
+  position:fixed;inset:0;background:rgba(30,27,75,.45);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease;z-index:1050;
+}
+.overlay.show{opacity:1;visibility:visible;}
+
+.drawer{
+  position:fixed;top:0;left:0;height:100%;width:345px;max-width:88vw;z-index:1100;
+  transform:translateX(-105%);transition:transform .38s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(170deg,#ffffff 0%,#f5f3ff 45%,#eff6ff 100%);
+  box-shadow:14px 0 45px rgba(30,27,75,.28);
+  display:flex;flex-direction:column;overflow:hidden;
+  border-right:4px solid transparent;
+  border-image:linear-gradient(180deg,var(--indigo),var(--violet),var(--pink),var(--amber),var(--cyan)) 1;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:78px 24px 18px;background:linear-gradient(135deg,var(--indigo),var(--violet) 55%,var(--pink));color:#fff;flex-shrink:0;}
+.drawer-head h2{font-size:21px;margin:0;color:#fff;letter-spacing:.5px;}
+.drawer-head p{font-size:15px;margin:6px 0 0;opacity:.92;line-height:1.5;}
+.drawer-nav{flex:1;overflow-y:auto;padding:16px 14px 40px;scrollbar-width:thin;scrollbar-color:var(--violet) transparent;}
+.drawer-nav::-webkit-scrollbar{width:8px;}
+.drawer-nav::-webkit-scrollbar-thumb{background:linear-gradient(var(--indigo),var(--pink));border-radius:8px;}
+.drawer-nav a{display:block;text-decoration:none;color:var(--ink-soft);font-size:17px;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:4px;border-left:4px solid transparent;transition:all .2s ease;line-height:1.5;}
+.drawer-nav a:hover{background:linear-gradient(90deg,rgba(79,70,229,.13),rgba(236,72,153,.08));color:var(--indigo-d);border-left-color:var(--pink);transform:translateX(4px);}
+.drawer-nav a.sub{font-size:16px;font-weight:500;padding-left:30px;color:#5b5578;}
+.drawer-nav .group-title{font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--pink);padding:16px 14px 6px;margin-top:6px;border-top:1px dashed rgba(79,70,229,.25);}
+.drawer-nav .group-title:first-child{border-top:none;margin-top:0;padding-top:4px;}
+
+/* ============================================================
+   PRINT TOC (inside PDF)
+   ============================================================ */
+.print-toc{
+  display:none;
+  background:#fff;
+  border:2px solid var(--indigo);
+  border-radius:12px;
+  padding:20px 24px 22px;
+  margin:0 0 16px;
+}
+.print-toc h2{
+  display:block;color:#fff;
+  background:linear-gradient(120deg,var(--indigo),var(--violet));
+  padding:8px 18px;border-radius:10px;font-size:21px;margin:0 0 14px;
+}
+.print-toc ol{margin:0;padding-left:24px;font-size:17px;line-height:1.7;color:var(--ink-soft);}
+.print-toc .p-sub{padding-left:20px;list-style:none;margin-top:4px;}
+.print-toc li{margin-bottom:6px;}
+.print-toc a{color:var(--ink-soft);text-decoration:none;}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+.page{max-width:1020px;margin:0 auto;padding:100px 22px 90px;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;border-radius:26px;padding:40px 34px;margin-bottom:34px;color:#fff;
+  background:linear-gradient(135deg,#4338ca 0%,#7c3aed 30%,#db2777 65%,#f97316 100%);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);}
+.hero::before{width:250px;height:250px;top:-95px;right:-65px;}
+.hero::after{width:180px;height:180px;bottom:-85px;left:-45px;background:rgba(255,255,255,.10);}
+.hero h1{font-size:21px;line-height:1.65;margin:0 0 10px;position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.22);}
+.hero .hero-sub{font-size:19px;position:relative;z-index:2;margin:0;font-weight:600;letter-spacing:.4px;color:#fff7ed;line-height:1.55;}
+.hero .chips{position:relative;z-index:2;margin-top:20px;display:flex;flex-wrap:wrap;gap:9px;}
+.hero .chip{font-size:15px;font-weight:700;padding:6px 15px;border-radius:999px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{
+  background:var(--card);border-radius:var(--radius);padding:30px 30px 26px;
+  margin-bottom:32px;box-shadow:var(--shadow);
+  border-top:6px solid var(--indigo);scroll-margin-top:88px;
+}
+.section.s2{border-top-color:var(--pink);}
+.section.s3{border-top-color:var(--amber);}
+.section.s4{border-top-color:var(--teal);}
+.section.s5{border-top-color:var(--green);}
+.section > h2{
+  display:inline-block;margin:0 0 22px 0;padding:10px 22px;border-radius:14px;
+  color:#fff;background:linear-gradient(120deg,var(--indigo),var(--violet));
+  box-shadow:0 8px 20px rgba(79,70,229,.30);
+  break-after:avoid;page-break-after:avoid;
+}
+.section.s2 > h2{background:linear-gradient(120deg,#db2777,#f97316);box-shadow:0 8px 20px rgba(219,39,119,.30);}
+.section.s3 > h2{background:linear-gradient(120deg,#d97706,#f59e0b);box-shadow:0 8px 20px rgba(217,119,6,.30);}
+.section.s4 > h2{background:linear-gradient(120deg,#0d9488,#22c55e);box-shadow:0 8px 20px rgba(13,148,136,.30);}
+.section.s5 > h2{background:linear-gradient(120deg,#059669,#22c55e);box-shadow:0 8px 20px rgba(5,150,105,.30);}
+
+.sub-block{
+  background:linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%);
+  border-left:7px solid var(--indigo);
+  border-radius:14px;padding:18px 22px;margin:26px 0;scroll-margin-top:88px;
+}
+.sub-block:nth-of-type(even){background:linear-gradient(135deg,#ecfeff 0%,#f0fdf4 100%);border-left-color:var(--teal);}
+.sub-block h3{color:var(--indigo-d);margin:0 0 14px;break-after:avoid;page-break-after:avoid;}
+.sub-block:nth-of-type(even) h3{color:#0f766e;}
+
+h4{color:#6d28d9;margin:18px 0 8px;padding-left:12px;border-left:4px solid var(--amber);break-after:avoid;page-break-after:avoid;}
+
+/* ============================================================
+   TEXT
+   ============================================================ */
+p{font-size:20px;line-height:1.85;margin:0 0 14px;color:var(--ink-soft);}
+ul,ol{font-size:20px;line-height:1.85;margin:0 0 16px;padding-left:26px;color:var(--ink-soft);}
+li{font-size:20px;margin-bottom:9px;}
+li::marker{color:var(--pink);font-weight:800;}
+strong{color:var(--indigo-d);font-weight:700;}
+.hl{background:linear-gradient(180deg,transparent 58%,#fde68a 58%);padding:0 3px;font-weight:700;color:#7c2d12;}
+ul ul,ol ul,ul ol{margin-top:8px;margin-bottom:8px;}
+em{color:#5b21b6;font-style:italic;font-weight:600;}
+
+.note{
+  background:linear-gradient(135deg,#fff7ed,#fffbeb);
+  border:2px dashed var(--amber);border-radius:14px;
+  padding:18px 22px;margin:18px 0;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.note p:last-child{margin-bottom:0;}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap{
+  overflow-x:auto;border-radius:16px;
+  box-shadow:0 8px 24px rgba(79,70,229,.14);
+  margin:18px 0 26px;border:2px solid rgba(79,70,229,.16);
+  break-inside:avoid;page-break-inside:avoid;
+}
+table{width:100%;border-collapse:collapse;min-width:640px;background:#fff;font-size:18px;}
+thead th{
+  background:linear-gradient(120deg,var(--indigo),var(--pink));
+  color:#fff;font-size:17px;font-weight:800;text-align:left;
+  padding:14px 16px;letter-spacing:.3px;border-right:1px solid rgba(255,255,255,.22);
+}
+thead th:last-child{border-right:none;}
+tbody td{
+  padding:13px 16px;font-size:18px;line-height:1.7;color:var(--ink-soft);
+  border-bottom:1px solid #eef0ff;border-right:1px solid #f1f3ff;vertical-align:top;
+}
+tbody td:first-child{font-weight:700;color:var(--indigo-d);background:#f5f5ff;}
+tbody tr:nth-child(even) td{background:#fdfbff;}
+tbody tr:nth-child(even) td:first-child{background:#f0f0ff;}
+tbody tr:hover td{background:#fdf2f8;}
+tbody td:last-child{border-right:none;}
+tbody tr{break-inside:avoid;page-break-inside:avoid;}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+.gloss{display:grid;gap:12px;margin-top:14px;}
+.gloss-item{
+  background:linear-gradient(135deg,#ffffff,#f5f3ff);
+  border:1.5px solid rgba(79,70,229,.16);
+  border-left:6px solid var(--pink);
+  border-radius:12px;padding:14px 18px;
+  transition:transform .2s ease, box-shadow .2s ease;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.gloss-item:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(236,72,153,.18);}
+.gloss-item .term{font-weight:800;color:var(--indigo-d);display:inline-block;margin-bottom:4px;}
+
+/* ============================================================
+   Q&A BLOCKS
+   ============================================================ */
+.qa{
+  background:linear-gradient(135deg,#f0fdf4,#ecfdf5);
+  border-left:7px solid var(--green);
+  border-radius:14px;padding:18px 22px;margin:20px 0;scroll-margin-top:88px;
+}
+.qa .q{font-size:20px;font-weight:800;color:#065f46;margin:0 0 12px;break-after:avoid;page-break-after:avoid;}
+.qa .a-label{
+  display:inline-block;font-size:16px;font-weight:800;color:#fff;
+  background:linear-gradient(120deg,#059669,#22c55e);
+  padding:3px 14px;border-radius:999px;margin-bottom:10px;
+  break-after:avoid;page-break-after:avoid;
+}
+.qa.short{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-left-color:#4f46e5;}
+.qa.short .q{color:#3730a3;}
+.qa.short .a-label{background:linear-gradient(120deg,#4f46e5,#818cf8);}
+
+/* Poem block */
+.poem{
+  background:linear-gradient(135deg,#fdf2f8,#fce7f3);
+  border-left:7px solid var(--pink);
+  border-radius:14px;padding:22px 26px;margin:20px 0;
+  font-size:19px;line-height:2;
+  color:#831843;
+}
+.poem .poem-title{font-size:21px;font-weight:800;color:#9d174d;margin:0 0 14px;display:block;}
+.poem p{margin:0 0 10px;color:#831843;}
+.poem p:last-child{margin-bottom:0;}
+
+/* Letter block */
+.letter{
+  background:linear-gradient(135deg,#fefce8,#fef9c3);
+  border:2px solid #eab308;
+  border-radius:14px;padding:24px 28px;margin:20px 0;
+  font-size:19px;line-height:1.9;color:#713f12;
+}
+.letter p{margin:0 0 12px;color:#713f12;}
+.letter p:last-child{margin-bottom:0;}
+.letter .letter-head{font-weight:800;color:#854d0e;}
+
+/* ============================================================
+   SCROLL TOP
+   ============================================================ */
+#scrollTop{
+  position:fixed;right:22px;bottom:26px;z-index:1150;
+  width:58px;height:58px;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(135deg,var(--pink),var(--orange));
+  color:#fff;font-size:24px;font-weight:800;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(236,72,153,.45);
+  opacity:0;visibility:hidden;transform:translateY(24px) scale(.85);
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+}
+#scrollTop.show{opacity:1;visibility:visible;transform:translateY(0) scale(1);}
+#scrollTop:hover{background:linear-gradient(135deg,var(--indigo),var(--violet));transform:translateY(-5px) scale(1.08);box-shadow:0 18px 36px rgba(79,70,229,.5);}
+#scrollTop:active{transform:scale(.94);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  text-align:center;padding:26px 18px;font-size:17px;font-weight:600;
+  color:#5b21b6;border-top:3px dashed rgba(79,70,229,.25);margin-top:12px;
+}
+
+/* ============================================================
+   PDF CAPTURE MODE
+   ============================================================ */
+body.pdf-capture{
+  background:#ffffff !important;
+  background-image:none !important;
+  background-attachment:scroll !important;
+}
+body.pdf-capture .menu-btn,
+body.pdf-capture .print-btn,
+body.pdf-capture #scrollTop,
+body.pdf-capture .drawer,
+body.pdf-capture .overlay,
+body.pdf-capture .pdf-loading{
+  display:none !important;
+}
+body.pdf-capture .print-toc{
+  display:block !important;
+  break-after:page;
+  page-break-after:always;
+}
+body.pdf-capture .page{
+  padding:22px 26px 30px !important;
+  max-width:100% !important;
+  overflow:visible !important;
+}
+body.pdf-capture .table-wrap{overflow:visible !important;}
+body.pdf-capture table{
+  min-width:0 !important;
+  width:100% !important;
+  table-layout:fixed;
+}
+body.pdf-capture thead th,
+body.pdf-capture tbody td{
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
+body.pdf-capture .hero::before,
+body.pdf-capture .hero::after{display:none !important;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:640px){
+  body{font-size:19px;}
+  p,ul,ol,li{font-size:19px;}
+  .page{padding:92px 14px 90px;}
+  .hero{padding:30px 22px;border-radius:20px;}
+  .section{padding:22px 18px;}
+  .sub-block{padding:16px 16px;}
+  .qa{padding:16px 16px;}
+  .poem{padding:18px 18px;font-size:18px;}
+  .letter{padding:18px 18px;font-size:18px;}
+  .menu-btn{width:52px;height:52px;top:14px;left:14px;}
+  .print-btn{height:46px;padding:0 14px;top:14px;right:14px;}
+  .print-btn .ico{font-size:18px;}
+  .print-btn .txt{font-size:14px;}
+  table{font-size:17px;min-width:580px;}
+  thead th,tbody td{font-size:17px;padding:11px 12px;}
+  #scrollTop{right:16px;bottom:18px;width:52px;height:52px;font-size:21px;}
+  .pdf-loading-box{padding:26px 22px;}
+  .pdf-loading-box p{font-size:17px;}
+  .pdf-loading-box small{font-size:13px;}
+  .pdf-spinner{width:46px;height:46px;}
+}
+
+/* ============================================================
+   PRINT (Ctrl+P fallback)
+   ============================================================ */
+@page{size:A4;margin:13mm 12mm 15mm 12mm;}
+
+@media print{
+  html,body{background:#fff !important;background-image:none !important;font-size:20px !important;}
+  body{line-height:1.72;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;orphans:3;widows:3;}
+  .menu-btn,.print-btn,.drawer,.overlay,#scrollTop,.pdf-loading{display:none !important;}
+  .page{max-width:100%;padding:0 !important;margin:0;}
+
+  .hero{box-shadow:none !important;border-radius:12px;padding:20px 22px;margin-bottom:14px;break-inside:avoid;break-after:avoid;}
+  .hero::before,.hero::after{display:none !important;}
+  .hero h1{font-size:21px;margin-bottom:6px;}
+  .hero .hero-sub{font-size:17px;}
+  .hero .chips{margin-top:12px;gap:6px;}
+  .hero .chip{font-size:12px;padding:4px 11px;}
+
+  .print-toc{display:block;break-after:page;page-break-after:always;}
+
+  .section{box-shadow:none !important;border:1px solid #e5e7eb;border-top-width:6px;padding:16px 18px 12px;margin-bottom:14px;border-radius:12px;}
+  .section > h2{box-shadow:none !important;font-size:21px;padding:8px 18px;margin-bottom:14px;}
+
+  .sub-block{padding:14px 16px;margin:16px 0;}
+  h4{margin:14px 0 6px;}
+  p,ul,ol,li{font-size:19px;line-height:1.7;}
+  li{margin-bottom:6px;}
+
+  .note,.qa,.gloss-item,.poem,.letter{box-shadow:none !important;}
+  .qa{padding:14px 16px;margin:14px 0;}
+  .gloss-item{padding:11px 14px;}
+  .gloss{gap:8px;}
+
+  .table-wrap{overflow:visible !important;box-shadow:none !important;border-radius:10px;margin:12px 0 18px;}
+  table{min-width:0 !important;width:100%;font-size:14px;}
+  thead{display:table-header-group;}
+  thead th{font-size:13px;padding:8px 9px;}
+  tbody td{font-size:13.5px;padding:7px 9px;line-height:1.5;}
+
+  a{color:inherit !important;text-decoration:none !important;}
+  .footer{border-top:2px dashed rgba(79,70,229,.35);font-size:14px;padding:14px 10px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HAMBURGER -->
+<button class="menu-btn" id="menuBtn" aria-label="विषयसूची खोल्नुहोस्" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- PDF BUTTON -->
+<button class="print-btn" id="printBtn" aria-label="PDF डाउनलोड गर्नुहोस्" title="PDF डाउनलोड गर्नुहोस्">
+  <span class="ico">⬇️</span>
+  <span class="txt">PDF</span>
+</button>
+
+<!-- PDF LOADING MODAL -->
+<div class="pdf-loading" id="pdfLoading" aria-hidden="true">
+  <div class="pdf-loading-box">
+    <div class="pdf-spinner"></div>
+    <p>PDF तयार हुँदैछ...</p>
+    <small>लामो दस्ताबेज भएकाले १०–४० सेकेन्ड लाग्न सक्छ।<br>कृपया पर्खनुहोस् — तयार भएपछि स्वतः डाउनलोड हुनेछ।</small>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- DRAWER / TOC -->
+<aside class="drawer" id="drawer" aria-label="विषयसूची">
+  <div class="drawer-head">
+    <h2>📚 विषयसूची (Contents)</h2>
+    <p>कक्षा १२ · एकाइ ७ · पाठ १</p>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#top" class="toc-link">🏠 गृहपृष्ठ / परिचय</a>
+    <a href="#directive" class="toc-link">📌 अध्ययन निर्देशिका</a>
+
+    <div class="group-title">खण्ड १ — शब्दावली</div>
+    <a href="#glossary" class="toc-link">📚 पारिभाषिक शब्दावली</a>
+
+    <div class="group-title">खण्ड २ — प्राज्ञिक नोट</div>
+    <a href="#khand2" class="toc-link">📖 विस्तृत प्राज्ञिक नोट</a>
+    <a href="#concept" class="sub toc-link">१. वर्गको अवधारणा</a>
+    <a href="#marx" class="sub toc-link">२. कार्ल मार्क्सको वर्ग सिद्धान्त</a>
+    <a href="#modern" class="sub toc-link">३. आधुनिक वर्ग वर्गीकरण</a>
+    <a href="#bases" class="sub toc-link">४. वर्ग निर्माणका आधार</a>
+    <a href="#transformation" class="sub toc-link">५. सामाजिक रूपान्तरण</a>
+    <a href="#means" class="sub toc-link">६. रूपान्तरणका माध्यम</a>
+    <a href="#nepal" class="sub toc-link">७. नेपालमा प्रयासहरू</a>
+
+    <div class="group-title">खण्ड ३ — क्रियाकलाप</div>
+    <a href="#khand3" class="toc-link">📝 क्रियाकलाप समाधान</a>
+
+    <div class="group-title">खण्ड ४ — अभ्यास</div>
+    <a href="#khand4" class="toc-link">✍️ अभ्यास प्रश्नोत्तर</a>
+
+    <div class="group-title">खण्ड ५ — NEB प्रश्नोत्तर</div>
+    <a href="#khand5" class="toc-link">🎯 NEB नमुना प्रश्नोत्तर</a>
+    <a href="#very-short" class="sub toc-link">अति संक्षिप्त प्रश्न</a>
+    <a href="#short" class="sub toc-link">संक्षिप्त प्रश्न</a>
+    <a href="#long" class="sub toc-link">विस्तृत प्रश्न</a>
+  </nav>
+</aside>
+
+<!-- PAGE -->
+<main class="page" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>🇳🇵 कक्षा १२ सामाजिक अध्ययन तथा जीवनोपयोगी शिक्षा<br>एकाइ ७: हाम्रो सामाजिक मूल्य र मान्यता — पाठ १</h1>
+    <p class="hero-sub">वर्ग र सामाजिक रूपान्तरण (Class and Social Transformation) — पूर्ण शैक्षिक क्याप्सुल</p>
+    <div class="chips">
+      <span class="chip">NEB नयाँ पाठ्यक्रम</span>
+      <span class="chip">शब्दावली + तालिका</span>
+      <span class="chip">क्रियाकलाप समाधान</span>
+      <span class="chip">नमुना प्रश्नोत्तर</span>
+    </div>
+  </header>
+
+  <!-- PRINT-ONLY TOC -->
+  <nav class="print-toc" aria-hidden="true">
+    <h2>विषयसूची (Contents)</h2>
+    <ol>
+      <li><a href="#directive">अध्ययन निर्देशिका</a></li>
+      <li><a href="#glossary">खण्ड १: विषयगत पारिभाषिक शब्दावली</a></li>
+      <li><a href="#khand2">खण्ड २: विस्तृत प्राज्ञिक अध्ययन नोट</a>
+        <ul class="p-sub">
+          <li><a href="#concept">१. वर्गको अवधारणा</a></li>
+          <li><a href="#marx">२. कार्ल मार्क्सको वर्ग सिद्धान्त</a></li>
+          <li><a href="#modern">३. आधुनिक समाजशास्त्र अनुसार वर्ग वर्गीकरण</a></li>
+          <li><a href="#bases">४. वर्ग निर्माणका मुख्य आधारहरू</a></li>
+          <li><a href="#transformation">५. सामाजिक रूपान्तरणको अवधारणा र प्रकृति</a></li>
+          <li><a href="#means">६. सामाजिक रूपान्तरणका माध्यमहरू</a></li>
+          <li><a href="#nepal">७. नेपालमा सामाजिक रूपान्तरणका प्रयासहरू</a></li>
+        </ul>
+      </li>
+      <li><a href="#khand3">खण्ड ३: पाठ्यपुस्तकका क्रियाकलापहरूको समाधान</a></li>
+      <li><a href="#khand4">खण्ड ४: पाठ्यपुस्तकका अभ्यास प्रश्नोत्तर</a></li>
+      <li><a href="#khand5">खण्ड ५: NEB बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर</a></li>
+    </ol>
+  </nav>
+
+  <!-- DIRECTIVE -->
+  <section class="section s3" id="directive">
+    <h2>📌 अध्ययन निर्देशिका</h2>
+    <p>यो शैक्षिक क्याप्सुल कक्षा १२ सामाजिक अध्ययनको <strong>एकाइ ७ ("हाम्रो सामाजिक मूल्य र मान्यता") अन्तर्गतको पाठ १ ("वर्ग र सामाजिक रूपान्तरण")</strong> को पूर्ण, अद्यावधिक र परीक्षा-विशेष अध्ययन सामग्री हो।</p>
+    <p>यसमा वर्गको अवधारणा, कार्ल मार्क्सको वर्ग सिद्धान्त, आधुनिक समाजशास्त्र अनुसारका ३ वर्गहरू, वर्ग निर्माणका आधारहरू, सामाजिक रूपान्तरणको प्रकृति र माध्यमहरू, नेपालमा सामाजिक रूपान्तरणका संवैधानिक तथा नीतिगत प्रयासहरू, पाठ्यपुस्तकका सम्पूर्ण क्रियाकलापहरू (Activities Solved), अभ्यासका प्रश्नोत्तर (Exercises Solved) र NEB बोर्ड परीक्षा विशेष ३-स्तरीय नमुना प्रश्नोत्तरहरू समेटिएका छन्।</p>
+  </section>
+
+  <!-- ================= खण्ड १ ================= -->
+  <section class="section" id="glossary">
+    <h2>📚 खण्ड १: विषयगत पारिभाषिक शब्दावली (Glossary Guide)</h2>
+    <div class="gloss">
+      <div class="gloss-item"><span class="term">वर्ग (Class):</span> आर्थिक अवस्था, आम्दानी, पेसा, सम्पत्ति र उत्पादनका साधनमाथिको पहुँचका आधारमा समाजमा निर्माण हुने मानिसहरूको विशिष्ट समूह। (ल्याटिन शब्द <em>Classics</em> बाट आएको)।</div>
+      <div class="gloss-item"><span class="term">सर्वहारा वर्ग (Proletariat):</span> कार्ल मार्क्सका अनुसार उत्पादनका साधनमाथि आफ्नै स्वामित्व नभएको, केवल आफ्नो श्रम बेचेर जीवनयापन गर्ने श्रमजीवी वा मजदुर वर्ग।</div>
+      <div class="gloss-item"><span class="term">पुँजीपति वर्ग (Bourgeoisie):</span> उत्पादनका साधन (कलकारखाना, जमिन, पुँजी) माथि पूर्ण अधिकार र स्वामित्व भएको तथा मजदुरको श्रम शोषण गरी नाफा कमाउने धनी वर्ग।</div>
+      <div class="gloss-item"><span class="term">वर्गसङ्घर्ष (Class Struggle):</span> शोषक (मालिक/पुँजीपति) र शोषित (दास/कितान/मजदुर) वर्गबिच आफ्ना अधिकार, साधनको पहुँच र हितका लागि हुने द्वन्द्व वा आन्दोलन।</div>
+      <div class="gloss-item"><span class="term">निरपेक्ष गरिबी (Absolute Poverty):</span> मानिसलाई जीवनयापनका लागि आवश्यक पर्ने न्यूनतम गाँस, बास, कपास, स्वास्थ्य र शिक्षाजस्ता आधारभूत आवश्यकता पनि पूरा गर्न नसक्ने चरम गरिबीको अवस्था।</div>
+      <div class="gloss-item"><span class="term">सामाजिक रूपान्तरण (Social Transformation):</span> समाजमा विद्यमान विभेद, थिचोमिचो, गरिबी र विषमताको अन्त्य गर्दै पिछडिएका र सीमान्तकृत वर्गलाई न्यायपूर्ण, समतामूलक र सम्मानित जीवनयापनको अवस्थामा पुर्‍याउने निरन्तर र सकारात्मक प्रक्रिया।</div>
+      <div class="gloss-item"><span class="term">उत्पादनका साधन (Means of Production):</span> वस्तु तथा सेवा उत्पादन गर्न आवश्यक पर्ने भू-भाग (जमिन), श्रम, पुँजी, प्रविधि, कच्चा पदार्थ र कलकारखाना।</div>
+      <div class="gloss-item"><span class="term">लक्ष्यित वर्ग (Targeted Group):</span> राज्यको विकास र अधिकारको पहुँचबाट पछाडि पारिएका महिला, दलित, अपाङ्गता भएका व्यक्ति, सीमान्तकृत, मधेसी र गरिब समुदाय।</div>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड २ ================= -->
+  <section class="section s2" id="khand2">
+    <h2>📖 खण्ड २: विस्तृत प्राज्ञिक अध्ययन नोट (Detailed Academic Notes)</h2>
+
+    <!-- १ -->
+    <div class="sub-block" id="concept">
+      <h3>१. वर्गको अवधारणा (Concept of Class)</h3>
+      <ul>
+        <li><strong>उत्पत्ति:</strong> वर्ग शब्द अंग्रेजीको <strong>'Class'</strong> को रूपान्तरण हो, जुन ल्याटिन भाषाको <strong>'Classics'</strong> बाट आएको हो। यसको शाब्दिक अर्थ मानिसहरूको समूह हो।</li>
+        <li><strong>परिभाषा:</strong> आर्थिक आधार वा आम्दानी, सम्पत्ति, पदीय स्थिति, पेसा र उत्पादनका साधनमाथिको पहुँचका आधारमा समाजमा निर्माण हुने मानिसहरूको समूहलाई वर्ग भनिन्छ।</li>
+        <li><strong>विशेषता:</strong> वर्गले व्यक्तिको सामाजिक प्रतिष्ठा, जीवनशैली, उपभोग क्षमता र राजनीतिक पहुँचमा प्रत्यक्ष प्रभाव पार्दछ।</li>
+      </ul>
+    </div>
+
+    <!-- २ -->
+    <div class="sub-block" id="marx">
+      <h3>२. कार्ल मार्क्सको वर्ग विभाजन र वर्गसङ्घर्षको सिद्धान्त</h3>
+      <p>जर्मन दार्शनिक कार्ल मार्क्सका अनुसार समाजमा शक्ति र स्रोतसाधनमा पहुँच हुने र नहुने गरी दुई मुख्य वर्ग हुन्छन्। मानव समाजको विकासक्रमसँगै वर्गको स्वरूप परिवर्तन हुँदै आएको छ:</p>
+      <ol>
+        <li><strong>आदिम साम्यवाद (Primitive Communism):</strong> उत्पादनका साधनहरूमाथि सामूहिक स्वामित्व थियो। त्यसैले कुनै वर्ग, शोषण वा निजी सम्पत्ति थिएन।</li>
+        <li><strong>दास युग (Slave Society):</strong> उत्पादनका साधनका मालिक <strong>'मालिक वर्ग' (Master)</strong> र उनीहरूको सेवा गर्ने <strong>'दास वर्ग' (Slave)</strong> मा समाज विभाजित भयो।</li>
+        <li><strong>सामन्ती युग (Feudal Society):</strong> जमिनका मालिक <strong>'सामन्त/जमिनदार' (Feudal Lord)</strong> र जमिनमा श्रम गर्ने <strong>'मोही/किसान' (Peasant/Tenant)</strong> बिच विभाजन भयो।</li>
+        <li><strong>पुँजीवादी युग (Capitalist Society):</strong> उद्योग-कलकारखानाका मालिक <strong>'पुँजीपति वर्ग' (Bourgeoisie)</strong> र श्रम बेच्ने <strong>'सर्वहारा/मजदुर वर्ग' (Proletariat)</strong> बिच विभाजन भयो।</li>
+      </ol>
+      <div class="note">
+        <p><strong>निष्कर्ष:</strong> मार्क्सका अनुसार यी दुई वर्गबिच निरन्तर <strong>वर्गसङ्घर्ष (Class Struggle)</strong> चलिरहन्छ र यसै सङ्घर्षले समाजलाई नयाँ युगमा लैजान्छ।</p>
+      </div>
+    </div>
+
+    <!-- ३ -->
+    <div class="sub-block" id="modern">
+      <h3>३. आधुनिक समाजशास्त्र अनुसार वर्गको वर्गीकरण (Three Classes)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>वर्गको प्रकार</th>
+              <th>मुख्य विशेषताहरू</th>
+              <th>समाजमा पर्ने मानिसहरू</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>१. उच्च वर्ग (Upper Class)</td>
+              <td>
+                • आर्थिक रूपले अत्यन्त सम्पन्न, उच्च आम्दानी र बचत।<br>
+                • उत्पादनका साधन र लगानीमाथि नियन्त्रण।<br>
+                • उच्च सामाजिक प्रतिष्ठा र राजनीतिक/प्रशासनिक पहुँच।
+              </td>
+              <td>ठुला उद्योगी, व्यापारी, पुँजीपति, जमिनदार, उच्च पदस्थ राजनीतिज्ञ र प्रशासक।</td>
+            </tr>
+            <tr>
+              <td>२. मध्यम वर्ग (Middle Class)</td>
+              <td>
+                • मध्यमस्तरीय आम्दानी र आफ्नै सिप, कला वा बौद्धिकताको प्रयोग।<br>
+                • सहरीकरण र शिक्षाको विस्तारसँगै द्रुत गतिमा वृद्धि भइरहेको।<br>
+                • आकस्मिक ठुलो खर्च पर्दा निम्न वर्गमा झर्न सक्ने जोखिम।
+              </td>
+              <td>जागिरे, शिक्षक, डाक्टर, मध्यम व्यवसायी, साना किसान र पेसाकर्मी।</td>
+            </tr>
+            <tr>
+              <td>३. निम्न वर्ग (Lower Class)</td>
+              <td>
+                • अति न्यून आम्दानी, "हातमौखिक जोड्न धौ धौ" हुने अवस्था।<br>
+                • जमिन वा उत्पादनका साधनमाथि स्वामित्व नभएको।<br>
+                • नेपालमा निरपेक्ष गरिबीको रेखामा रहेका (करिब १५.१९%) मानिसहरू।
+              </td>
+              <td>दैनिक ज्यालादारी मजदुर, कृषि/उद्योगका श्रमिक, घरेलु कामदार र भूमिहीन।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ४ -->
+    <div class="sub-block" id="bases">
+      <h3>४. वर्ग निर्माणका मुख्य आधारहरू (Bases of Class Formation)</h3>
+      <p>समाजमा वर्गको निर्माण केवल एउटै तत्त्वले नभई बहुआयामिक आधारहरूबाट हुन्छ:</p>
+      <ul>
+        <li><strong>(क) आर्थिक आधार (Economic Basis):</strong> आम्दानीको परिमाण, सम्पत्तिको स्वामित्व, लगानी क्षमता र उत्पादन प्रक्रियामा व्यक्तिको पहुँच (मालिक वा श्रमिक)।</li>
+        <li><strong>(ख) सांस्कृतिक आधार (Cultural Basis):</strong> परम्परागत वर्णव्यवस्था, सांस्कृतिक रीतिरिवाज, शिक्षाको स्तर र समाजमा पछाडि पारिएका समुदायको आर्थिक पहुँचमा अवरोध।</li>
+        <li><strong>(ग) सामाजिक आधार (Social Basis):</strong> समाजमा पाइने इज्जत, प्रतिष्ठा, पद, जातिय/सांस्कृतिक हैसियत र सामाजिक अन्तरक्रियाको स्तर।</li>
+        <li><strong>(घ) पदीय आधार (Positional Basis):</strong> राजनीतिक वा प्रशासनिक निकायमा उच्च ओहदा वा शक्तिमा पहुँच हुनु वा नहुनु।</li>
+      </ul>
+    </div>
+
+    <!-- ५ -->
+    <div class="sub-block" id="transformation">
+      <h3>५. सामाजिक रूपान्तरणको अवधारणा र प्रकृति</h3>
+      <ul>
+        <li><strong>अवधारणा:</strong> समाजमा रहेका गरिब, कमजोर, हेपिएका र उत्पीडित वर्गलाई विभेद र शोषणबाट मुक्त गरी समाजको मूल प्रवाहमा ल्याएर समतामूलक र न्यायपूर्ण अवस्थामा पुर्‍याउनु नै <strong>सामाजिक रूपान्तरण</strong> हो।</li>
+        <li><strong>प्रकृति:</strong>
+          <ol>
+            <li>यो एक विश्वव्यापी र निरन्तर चलिरहने प्रक्रिया हो।</li>
+            <li>यसको गति सधैँ एकनास हुँदैन (कहिले तीव्र त कहिले सुस्त हुन्छ)।</li>
+            <li>यो आकस्मिक घटनाबाट वा क्रमिक सुधारबाट हुन सक्छ।</li>
+            <li>पिछडिएका वर्गले रूपान्तरणको अनुभूति नगरेसम्म समाजको रूपान्तरण पूर्ण हुँदैन।</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ६ -->
+    <div class="sub-block" id="means">
+      <h3>६. सामाजिक रूपान्तरणका मुख्य माध्यमहरू (Means of Social Transformation)</h3>
+      <p>नेपालजस्तो बहुसांस्कृतिक र बहुजातीय मुलुकमा सामाजिक रूपान्तरण ल्याउने मुख्य माध्यमहरू देहाय बमोजिम छन्:</p>
+      <ul>
+        <li><strong>प्रगति र विकास:</strong> भौतिक पूर्वाधार, सडक, विद्युत् र सञ्चारको पहुँच।</li>
+        <li><strong>शिक्षा तथा चेतनाको विकास:</strong> साक्षरता वृद्धि, अन्धविश्वास र कुरीतिको अन्त्य।</li>
+        <li><strong>सांस्कृतिक परिवर्तन र राजनीतिक जागरण:</strong> अधिकारप्रतिको सचेतना र लोकतान्त्रिक अभ्यास।</li>
+        <li><strong>सरकारी नीति र कानुनी व्यवस्था:</strong> आरक्षण, समावेशी नीति र मौलिक हकको कार्यान्वयन।</li>
+        <li><strong>सूचना प्रविधि, आधुनिकीकरण र विश्वव्यापीकरण:</strong> प्रविधिको प्रयोगले ज्ञान र रोजगारमा पहुँच।</li>
+        <li><strong>औद्योगिकीकरण र बसाइँसराइ:</strong> कृषिबाट गैर-कृषि क्षेत्रमा श्रमको स्थानान्तरण।</li>
+      </ul>
+    </div>
+
+    <!-- ७ -->
+    <div class="sub-block" id="nepal">
+      <h3>७. नेपालमा सामाजिक रूपान्तरणका लागि भएका मुख्य प्रयासहरू</h3>
+      <ul>
+        <li><strong>संवैधानिक प्रावधान:</strong> नेपालको संविधानले मौलिक हकका रूपमा समानताको हक (धारा १८), सामाजिक न्यायको हक (धारा ४२) र दलितको हक (धारा ४०) को ग्यारेन्टी गरेको छ।</li>
+        <li><strong>आवधिक योजना (१५ औँ योजना):</strong> 'समृद्ध नेपाल, सुखी नेपाली' को दीर्घकालीन सोचसहित गरिबी निवारण र सामाजिक समानता कायम गर्ने लक्ष्य।</li>
+        <li><strong>समावेशी र सकारात्मक विभेद नीति:</strong> महिला, दलित, आदिवासी जनजाति, मधेसी, अपाङ्गता भएका व्यक्तिका लागि निजामती, शिक्षा र राजनीतिमा आरक्षणको व्यवस्था।</li>
+        <li><strong>कुप्रथाको अन्त्य:</strong> कमैया, हलिया, कमलरी, छाउपडी, छुवाछूत र जातीय विभेद अन्त्यका लागि कानुनी कारबाही र पुनर्स्थापना कार्यक्रम।</li>
+        <li><strong>सामाजिक सुरक्षा:</strong> जेष्ठ नागरिक, एकल महिला, अपाङ्गता भएका व्यक्ति र लोपोन्मुख जातिलाई सामाजिक सुरक्षा भत्ता।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ३ ================= -->
+  <section class="section s3" id="khand3">
+    <h2>📝 खण्ड ३: पाठ्यपुस्तकका क्रियाकलापहरूको पूर्ण समाधान</h2>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप १: समाजमा वर्ग विभाजन हुनुका कारण र यसले ल्याउने सकारात्मक/नकारात्मक परिणामबारे प्यानल छलफल प्रस्तुत गर्नुहोस्।</h3>
+      <p><strong>उत्तर — प्यानल छलफलको मुख्य निष्कर्ष र प्रतिवेदन:</strong></p>
+
+      <h4>क) वर्ग विभाजन हुनुका कारणहरू</h4>
+      <ol>
+        <li>उत्पादनका साधन (जमिन, पुँजी, प्रविधि) माथिको असमान स्वामित्व।</li>
+        <li>व्यक्तिको आम्दानी, पेसा, शिक्षा र सिपको स्तरमा रहेको भिन्नता।</li>
+        <li>परम्परागत सामाजिक संरचना, वर्णव्यवस्था र शक्तिमाथिको पहुँचको असमानता।</li>
+      </ol>
+
+      <h4>ख) वर्ग विभाजनका परिणामहरू (तुलनात्मक तालिका)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>सकारात्मक परिणाम (Positive Impacts)</th>
+              <th>नकारात्मक परिणाम (Negative Impacts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>• प्रतिस्पर्धात्मक भावनाको विकास भई मेहनत गर्ने बानी बस्छ।</td>
+              <td>• समाजमा धनी र गरिबबिचको खाडल (उचनिच) फराकिलो हुन्छ।</td>
+            </tr>
+            <tr>
+              <td>• श्रमको विशिष्टीकरण (Specialization of labor) हुन्छ।</td>
+              <td>• निम्न वर्गमाथि शोषण, दमन र विभेद सिर्जना हुन्छ।</td>
+            </tr>
+            <tr>
+              <td>• आर्थिक गतिशीलता र नवीन प्रविधिको प्रयोगमा प्रोत्साहन मिल्छ।</td>
+              <td>• वर्गसङ्घर्ष, सामाजिक अपराध, असन्तोष र अशान्ति बढ्छ।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप २: दिएको सामाजिक रूपान्तरणका माध्यमहरूको अध्ययन गरी तिनको परिणाम देखाउने तालिका पूरा गर्नुहोस्।</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>सामाजिक रूपान्तरणका माध्यम</th>
+              <th>रूपान्तरणको परिणाम</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>प्रगति र विकास</td><td>भौतिक पूर्वाधारको विस्तार, जीवनस्तरमा सुधार र रोजगारीको सिर्जना।</td></tr>
+            <tr><td>विचार एवम् सिद्धान्तको प्रयोग</td><td>सामाजिक चेतना, समानता र नयाँ राजनीतिक सोचको विकास।</td></tr>
+            <tr><td>आन्दोलन तथा क्रान्ति</td><td>पुराना निरङ्कुश व्यवस्थाको अन्त्य र नयाँ युग/व्यवस्थाको सुरुवात।</td></tr>
+            <tr><td>शिक्षा तथा चेतनाको विकास</td><td>अन्धविश्वास, कुरीति र जातिय/लैङ्गिक विभेदको अन्त्य।</td></tr>
+            <tr><td>राजनीतिक जागरण</td><td>नागरिक अधिकार प्राप्तिको सचेतना र शासनमा जनसहभागिता।</td></tr>
+            <tr><td>सूचना प्रविधिको विकास</td><td>सूचनामा सहज पहुँच, ज्ञानको विस्तार र डिजिटल साक्षरता।</td></tr>
+            <tr><td>सांस्कृतिक परिवर्तन</td><td>परम्परागत रुढिवादी सोचको रूपान्तरण र आधुनिक मूल्य-मान्यताको विकास।</td></tr>
+            <tr><td>बसाइँसराइ</td><td>सांस्कृतिक आदानप्रदान, नयाँ सिप सिकाइ र सहरीकरण।</td></tr>
+            <tr><td>औद्योगिकीकरण</td><td>कृषिमा आधारित श्रमको उद्योग/सेवामा स्थानान्तरण र आम्दानीमा वृद्धि।</td></tr>
+            <tr><td>सरकारी नीति तथा कानुनी व्यवस्था</td><td>समावेशीकरण, सामाजिक न्याय र लक्षित वर्गको उत्थान।</td></tr>
+            <tr><td>विश्वव्यापीकरण तथा आधुनिकीकरण</td><td>विश्वव्यापी ज्ञान, प्रविधि र अन्तर्राष्ट्रिय सम्बन्धको सुदृढीकरण।</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>क्रियाकलाप ३: वर्गविहीन समाजको परिकल्पना गरी एक कथा वा कविता तयार पार्नुहोस्।</h3>
+      <div class="poem">
+        <span class="poem-title">मेरो सपनाको वर्गविहीन समाज</span>
+        <p>न होस् कोही मालिक, न होस् कोही दास,<br>सबैको होस् यहाँ समान गाँस र बास।<br>न त धनीको घमण्ड, न गरिबको रोदन,<br>सबै हातले पाउन् श्रमको उचित सम्मान।</p>
+        <p>जमिन र कलकारखाना सबैका हुन् साझा,<br>सबै मिलेर बजाऔँ समानताको बाजा।<br>जात, लिङ्ग र वर्गको मेटियोस् यो रेखा,<br>मानवता नै बनोस् हाम्रो नयाँ परिचय र लेखा।</p>
+        <p>जहाँ खुसी फुल्छन् हरेकका आँगनमा,<br>न्याय र समता छाओस् हाम्रो समाजमा।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ४ ================= -->
+  <section class="section s4" id="khand4">
+    <h2>✍️ खण्ड ४: पाठ्यपुस्तकका अभ्यासका प्रश्नोत्तरहरू (Exercises Solved)</h2>
+
+    <div class="qa">
+      <p class="q">प्रश्न (क): समाजमा वर्ग निर्माण किन हुन्छ?</p>
+      <span class="a-label">उत्तर</span>
+      <p>समाजमा मानिसहरूको आर्थिक अवस्था, उत्पादनका साधनमाथिको पहुँच, आम्दानीको स्रोत, पेसा, शिक्षा, सामाजिक प्रतिष्ठा र राजनीतिक/प्रशासनिक पहुँचमा असमानता हुने भएकाले वर्ग निर्माण हुन्छ। समाजशास्त्रीय दृष्टिकोण अनुसार उत्पादनका साधन (जस्तै: जमिन, पुँजी र उद्योग) माथि कसैको पूर्ण स्वामित्व हुनु र कसैले केवल श्रम बेचेर जीवनयापन गर्नुपर्ने बाध्यताले समाजलाई उच्च, मध्यम र निम्न वर्गमा विभाजन गर्दछ।</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्रश्न (ख): वर्गीय विभाजनले निम्त्याउने समस्याहरू औँल्याउनुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>वर्गीय विभाजनले समाजमा देहाय बमोजिमका गम्भीर समस्याहरू निम्त्याउँछ:</p>
+      <ol>
+        <li><strong>आर्थिक असमानता र खाडल:</strong> धनी अझ धनी र गरिब अझ गरिब हुँदै जाने स्थिति।</li>
+        <li><strong>शोषण र दमन:</strong> उच्च वर्गद्वारा निम्न वर्गका मानिसहरूको श्रम, अधिकार र क्षमतामाथि शोषण हुनु।</li>
+        <li><strong>वर्गसङ्घर्ष र सामाजिक अशान्ति:</strong> साधन र अधिकार प्राप्तिका लागि वर्गबिच द्वन्द्व, हडताल र अशान्ति सिर्जना हुनु।</li>
+        <li><strong>अवसरबाट वञ्चितीकरण:</strong> निम्न वर्गका बालबालिका गुणस्तरीय शिक्षा, स्वास्थ्य र पोषण जस्ता मौलिक हकबाट वञ्चित हुनु।</li>
+        <li><strong>मनोवैज्ञानिक हीनभाव:</strong> समाजमा तल्लो वर्गका मानिसहरूमा आत्मसम्मानको कमी र हीनग्रन्थि उत्पन्न हुनु।</li>
+      </ol>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्रश्न (ग): सामाजिक रूपान्तरणका उपायहरू बुँदागत रूपमा लेख्नुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <p>समाजमा विद्यमान वर्गीय र सामाजिक असमानता हटाई रूपान्तरण ल्याउने मुख्य उपायहरू निम्न अनुसार छन्:</p>
+      <ul>
+        <li><strong>गुणस्तरीय र व्यावहारिक शिक्षाको विस्तार:</strong> सबै नागरिकमा चेतना र सिपको विकास गर्ने।</li>
+        <li><strong>रोजगारी र आयआर्जनका अवसर सिर्जना:</strong> कृषि आधुनिकीकरण, साना तथा घरेलु उद्योग र उद्यमशीलता प्रवर्धन गर्ने।</li>
+        <li><strong>सहानुभूतिपूर्ण र लक्षित कार्यक्रम सञ्चालन:</strong> गरिब, दलित, महिला र सीमान्तकृत वर्गका लागि विशेष छात्रवृत्ति, तालिम र पुँजी अनुदान दिने।</li>
+        <li><strong>समावेशी र समतामूलक नीतिको कार्यान्वयन:</strong> राज्यका हरेक अङ्गमा पिछडिएका वर्गको सार्थक सहभागिता गराउने।</li>
+        <li><strong>सामाजिक सुरक्षाको दायरा विस्तार:</strong> असाहाय, वृद्ध, अपाङ्गता भएका व्यक्ति र विपन्नलाई सामाजिक सुरक्षा सुनिश्चित गर्ने।</li>
+        <li><strong>कानुनी कडाइ र कुरीति उन्मूलन:</strong> छुवाछूत, दाइजो, छाउपडी जस्ता सामाजिक कुप्रथा अन्त्यका लागि कडा कानुनी सजाय दिने।</li>
+      </ul>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्रश्न (घ): नेपालको सामाजिक रूपान्तरणको अवस्थाको चर्चा गर्दै साथीलाई पठाउने पत्रको नमुना तयार पार्नुहोस्।</p>
+      <span class="a-label">उत्तर</span>
+      <div class="letter">
+        <p class="letter-head">मिति: २०८३/०८/१६<br>काठमाडौँ, नेपाल</p>
+        <p><strong>प्रिय साथी असीम,</strong><br>सप्रेम नमस्ते।</p>
+        <p>आशा छ, त्यहाँ तिमी र तिम्रो परिवार सञ्चै हुनुहुन्छ। यहाँ म पनि कुशल छु। आज मैले विद्यालयमा सामाजिक अध्ययन विषय अन्तर्गत "नेपालको सामाजिक रूपान्तरणको अवस्था" का बारेमा पढेको कुरा तिमीलाई पत्रमार्फत सेयर गर्न मन लाग्यो।</p>
+        <p>साथी, नेपालमा पछिल्ला दशकहरूमा सामाजिक रूपान्तरणको गति सकारात्मक दिशामा अघि बढेको छ। वि.सं. २०६२/६३ को ऐतिहासिक जनआन्दोलन र २०७२ को सङ्घीय लोकतान्त्रिक गणतन्त्रात्मक संविधानपश्चात् नेपालमा ठुलो राजनीतिक र सामाजिक परिवर्तन आएको छ। संविधानले महिला, दलित, आदिवासी जनजाति, मधेसी र सीमान्तकृत वर्गलाई राज्यका संरचनामा आरक्षण र समावेशी सहभागिताको ग्यारेन्टी गरेको छ। कमैया, हलिया, कमलरी र छाउपडी जस्ता कुप्रथाहरू कानुनी रूपमा अन्त्य भइसकेका छन्।</p>
+        <p>शिक्षा र सूचना प्रविधिको विकासले मानिसहरूको सोचाइमा ठुलो परिवर्तन ल्याएको छ। साक्षरता दर बढेको छ र जातिय तथा लैङ्गिक विभेदहरू घट्दै गएका छन्। यद्यपि, अझै पनि ग्रामीण क्षेत्रमा गरिबी, बेरोजगारी र चेतनाको कमीका कारण केही सामाजिक विभेदहरू बाँकी नै छन्। सामाजिक प्रगति सूचकाङ्क (SPI) मा नेपाल ११४ औँ र मानव विकास सूचकाङ्क (HDI) मा १४३ औँ स्थानमा रहनुले हामीले अझै धेरै काम गर्न बाँकी रहेको देखाउँछ।</p>
+        <p>जबसम्म निम्न वर्गका मानिसहरूको आर्थिक र सामाजिक जीवनस्तर उठ्न सक्दैन, तबसम्म रूपान्तरण पूर्ण हुँदैन। तिम्रो विचारमा हाम्रो समाजलाई अझ समतामूलक बनाउन के गर्नुपर्ला? पत्रको उत्तरमा लेख्नु है।</p>
+        <p>बाँकी कुरा अर्को पत्रमा गरौँला। घरमा आमाबुबालाई मेरो ढोग ढोग भनिदिनु।</p>
+        <p><strong>तिम्रो साथी,</strong><br>रोहन खड्का</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <p class="q">प्रश्न (ङ): किन सामाजिक आधारलाई वर्ग विभाजनको मुख्य आधार मानिन्छ?</p>
+      <span class="a-label">उत्तर</span>
+      <p>मानिसको सामाजिक हैसियत, इज्जत, प्रतिष्ठा, पद, जातिय अवस्था र सामाजिक अन्तरक्रियाको स्तरले समाजमा उसको स्थान निर्धारण गर्ने भएकाले सामाजिक आधारलाई वर्ग विभाजनको मुख्य आधार मानिन्छ। आर्थिक अवस्था सबल भए तापनि कतिपय समाजमा परम्परागत सामाजिक मान्यता, कुलीन परिवार वा उच्च पदका आधारमा मानिसलाई हेर्ने दृष्टिकोण फरक हुन्छ। सामाजिक आधारले मानिसलाई समाजको माथिल्लो वा तल्लो स्तरमा वर्गीकृत गर्ने र उसले पाउने मान-सम्मान र अवसरमा प्रभाव पार्ने भएकाले यसलाई वर्ग विभाजनको आधार मानिएको हो।</p>
+    </div>
+  </section>
+
+  <!-- ================= खण्ड ५ ================= -->
+  <section class="section s5" id="khand5">
+    <h2>🎯 खण्ड ५: NEB बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर</h2>
+
+    <div id="very-short">
+      <h3>❓ अति संक्षिप्त प्रश्नोत्तर (१ अङ्क)</h3>
+
+      <div class="qa short">
+        <p class="q">१. 'वर्ग' (Class) शब्द कुन ल्याटिन शब्दबाट आएको हो?</p>
+        <span class="a-label">उत्तर</span>
+        <p>'वर्ग' शब्द ल्याटिन भाषाको <strong>'Classics'</strong> शब्दबाट आएको हो।</p>
+      </div>
+
+      <div class="qa short">
+        <p class="q">२. कार्ल मार्क्सका अनुसार आधुनिक पुँजीवादी समाजका दुई मुख्य वर्गहरू के-के हुन्?</p>
+        <span class="a-label">उत्तर</span>
+        <p>कार्ल मार्क्सका अनुसार पुँजीवादी समाजका दुई वर्गहरू <strong>पुँजीपति वर्ग (Bourgeoisie)</strong> र <strong>सर्वहारा वर्ग (Proletariat)</strong> हुन्।</p>
+      </div>
+
+      <div class="qa short">
+        <p class="q">३. नेपालमा हाल निरपेक्ष गरिबीको रेखा मुनि रहेको जनसङ्ख्या प्रतिशत कति छ?</p>
+        <span class="a-label">उत्तर</span>
+        <p>१५ औँ योजना अनुसार नेपालमा निरपेक्ष गरिबीको रेखा मुनि रहेको जनसङ्ख्या <strong>करिब १५.१९ प्रतिशत</strong> रहेको छ।</p>
+      </div>
+    </div>
+
+    <div id="short">
+      <h3>👥 संक्षिप्त प्रश्नोत्तर (५ अङ्क)</h3>
+
+      <div class="qa">
+        <p class="q">प्र. १: "आधुनिक समाजमा मध्यम वर्गको भूमिका महत्त्वपूर्ण हुन्छ।" यस भनाइलाई पुष्टि गर्नुहोस्।</p>
+        <span class="a-label">उत्तर</span>
+        <p>आधुनिक समाजशास्त्रमा मध्यम वर्गलाई समाजको मेरुदण्ड मानिन्छ। यस वर्गको भूमिका देहायका कारणहरूले गर्दा अत्यन्तै महत्त्वपूर्ण हुन्छ:</p>
+        <ul>
+          <li><strong>आर्थिक स्थायित्व:</strong> मध्यम वर्गले ठुलो परिमाणमा कर बुझाउने, उपभोग गर्ने र बचत गर्ने भएकाले देशको अर्थतन्त्रलाई चलायमान र स्थिर राख्छ।</li>
+          <li><strong>सामाजिक सन्तुलन:</strong> यसले उच्च वर्ग र निम्न वर्गबिचको दूरी घटाउन र द्वन्द्व साम्य पार्न सेतु (पुल) को काम गर्छ।</li>
+          <li><strong>नवाचार र पेसागत दक्षता:</strong> डाक्टर, इन्जिनियर, शिक्षक, प्रशासक र साना उद्यमीहरू धेरैजसो मध्यम वर्गकै हुने भएकाले विकास र नवप्रवर्तनमा यिनको योगदान उच्च हुन्छ।</li>
+          <li><strong>लोकतान्त्रिक चेतना:</strong> मध्यम वर्ग शिक्षित र अधिकारप्रति सचेत हुने भएकाले सुशासन, कानुनको शासन र लोकतन्त्रको संरक्षणमा नेतृत्वदायी भूमिका खेल्छ।</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="long">
+      <h3>🏆 विस्तृत/विश्लेषणात्मक प्रश्नोत्तर (८ अङ्क)</h3>
+
+      <div class="qa">
+        <p class="q">प्र. १: नेपालमा वर्गीय विभेद अन्त्य गरी समतामूलक समाज निर्माण गर्न संविधान र राज्यले गरेका प्रयासहरूको समीक्षा गर्दै आगामी दिनमा अपनाउनुपर्ने थप उपायहरू प्रस्तुत गर्नुहोस्।</p>
+        <span class="a-label">उत्तर</span>
+
+        <h4>परिचय</h4>
+        <p>ऐतिहासिक रूपमा नेपालमा आर्थिक, सामाजिक, सांस्कृतिक र पदीय आधारमा वर्गीय विभेद रहँदै आएको छ। यस्तो वर्गीय विभेदले समाजमा शोषित र उत्पीडित वर्ग सिर्जना गरी समग्र राष्ट्रको विकासमा बाधा पुर्‍याउँछ। यसै सन्दर्भमा नेपाललाई समतामूलक र न्यायपूर्ण बनाउन राज्य र संविधानले महत्त्वपूर्ण कदमहरू चालेका छन्।</p>
+
+        <h4>नेपालमा वर्गीय विभेद अन्त्यका लागि भएका संवैधानिक र राज्यका प्रयासहरू</h4>
+        <ol>
+          <li><strong>संवैधानिक ग्यारेन्टी:</strong> नेपालको संविधानले मौलिक हक अन्तर्गत समानताको हक (धारा १८), सामाजिक न्यायको हक (धारा ४२), दलितको हक (धारा ४०) र रोजगारको हक (धारा ३३) को व्यवस्था गरी वर्गीय र जातिय विभेदलाई दण्डनीय बनाएको छ।</li>
+          <li><strong>आरक्षण र समावेशी नीति:</strong> निजामती सेवा, सुरक्षा निकाय, शिक्षा र राजनीतिमा महिला, दलित, आदिवासी जनजाति, मधेसी र अपाङ्गता भएका व्यक्तिका लागि ४५% आरक्षणको व्यवस्था गरी मूल प्रवाहमा ल्याइएको छ।</li>
+          <li><strong>कुप्रथा र विभेदको अन्त्य:</strong> कमैया, हलिया, कमलरी, छाउपडी जस्ता कुप्रथाको कानुनी उन्मूलन गरी उनीहरूको पुनर्स्थापना र भूमि सुधारका कार्यक्रम सञ्चालन गरिएका छन्।</li>
+          <li><strong>सामाजिक सुरक्षा कार्यक्रम:</strong> जेष्ठ नागरिक, एकल महिला, लोपोन्मुख जाति र विपन्न नागरिकलाई सामाजिक सुरक्षा भत्ता र निःशुल्क स्वास्थ्य बिमाको व्यवस्था गरिएको छ।</li>
+          <li><strong>लक्ष्यित विकास कार्यक्रम:</strong> १५ औँ योजनाले 'समृद्ध नेपाल, सुखी नेपाली' को राष्ट्रिय लक्ष्यसहित गरिबी निवारण र आयआर्जनका कार्यक्रमलाई प्राथमिकता दिएको छ।</li>
+        </ol>
+
+        <h4>समीक्षा (विद्यमान चुनौतीहरू)</h4>
+        <p>यी प्रयासहरूका बाबजुद नीतिगत कार्यान्वयनमा फितलोपन, भ्रष्टाचार, लक्षित वर्गसम्म स्रोत नपुग्नु र परम्परागत सामन्ती सोच कायमै रहनाले ग्रामीण र दुर्गम क्षेत्रमा वर्गीय तथा सामाजिक विभेद पूर्ण रूपमा अन्त्य हुन सकेको छैन।</p>
+
+        <h4>आगामी दिनमा अपनाउनुपर्ने थप उपायहरू</h4>
+        <ul>
+          <li><strong>उत्पादनमुखी रोजगारी र सिप विकास:</strong> केवल भत्ता र आरक्षणमा सीमित नभई निम्न वर्गका लागि सीपमूलक तालिम र बिना धितो सहुलियतपूर्ण ऋण उपलब्ध गराउने।</li>
+          <li><strong>गुणस्तरीय शिक्षा र स्वास्थ्यमा समान पहुँच:</strong> सरकारी विद्यालय र अस्पतालको स्तर सुधार गरी धनी र गरिबबिचको शैक्षिक/स्वास्थ्य खाडल पुर्ने।</li>
+          <li><strong>भूमिहीन र सुकुम्बासी समस्याको स्थायी समाधान:</strong> 'जमिन जोत्नेको' सिद्धान्त अनुसार वास्तविक किसानलाई भूमिको स्वामित्व दिने।</li>
+          <li><strong>कडा कानुनी कार्यान्वयन र चेतना अभिवृद्धि:</strong> सामाजिक विभेद र उत्पीडन गर्नेहरूलाई राजनीतिक संरक्षण नदिई कडा सजाय दिने र जनचेतना फैलाउने।</li>
+        </ul>
+
+        <h4>निष्कर्ष</h4>
+        <p>नेपालमा वर्गीय विभेद अन्त्य गरी समतामूलक समाज निर्माण गर्न कानुनी र संवैधानिक आधारहरू बनेका छन्। अब राज्यले आर्थिक सशक्तिकरण र सामाजिक चेतनामार्फत यी नीतिहरूको इमानदार कार्यान्वयन गरेमा मात्र वास्तविक रूपान्तरण सम्भव छ।</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    ✦ कक्षा १२ · एकाइ ७ · पाठ १ — वर्ग र सामाजिक रूपान्तरण ✦
+  </div>
+
+</main>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" aria-label="माथि जानुहोस्" title="माथि जानुहोस्">▲</button>
+
+<!-- SCRIPT -->
+<script>
+(function () {
+  "use strict";
+
+  const menuBtn    = document.getElementById('menuBtn');
+  const printBtn   = document.getElementById('printBtn');
+  const drawer     = document.getElementById('drawer');
+  const overlay    = document.getElementById('overlay');
+  const scrollTop  = document.getElementById('scrollTop');
+  const tocLinks   = document.querySelectorAll('.toc-link');
+  const pdfLoading = document.getElementById('pdfLoading');
+
+  /* ---------- Drawer ---------- */
+  function openDrawer(){
+    drawer.classList.add('open');
+    overlay.classList.add('show');
+    menuBtn.classList.add('active');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('show');
+    menuBtn.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  function toggleDrawer(){
+    drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+  }
+
+  menuBtn.addEventListener('click', toggleDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  /* ---------- TOC smooth jump ---------- */
+  tocLinks.forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      closeDrawer();
+      setTimeout(function(){
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 84;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 220);
+    });
+  });
+
+  /* ============================================================
+     PDF DOWNLOAD (direct — no print dialog)
+     ============================================================ */
+  async function downloadPDF(){
+    if (typeof window.html2pdf === 'undefined') {
+      alert('PDF लाइब्रेरी अझै लोड भएको छैन। कृपया केही सेकेन्ड पर्खेर फेरि प्रयास गर्नुहोस्।\n\n(इन्टरनेट जडान भएको सुनिश्चित गर्नुहोस्।)');
+      return;
+    }
+
+    if (drawer.classList.contains('open')) closeDrawer();
+    document.body.style.overflow = '';
+
+    pdfLoading.classList.add('show');
+    pdfLoading.setAttribute('aria-hidden','false');
+    printBtn.disabled = true;
+
+    document.body.classList.add('pdf-capture');
+    await new Promise(function(r){ setTimeout(r, 220); });
+
+    const element = document.querySelector('.page');
+
+    function buildOptions(scale){
+      return {
+        margin: [10, 10, 12, 10],
+        filename: 'Class-12-Unit-7-Lesson-1-Class-Social-Transformation.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: {
+          scale: scale,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          windowWidth: 1024,
+          scrollX: 0,
+          scrollY: 0,
+          x: 0,
+          y: 0
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: ['.gloss-item', '.note', '.table-wrap', 'tr', '.poem', '.letter']
+        }
+      };
+    }
+
+    let success = false;
+    const scalesToTry = [3, 2.2, 1.6];
+
+    for (let i = 0; i < scalesToTry.length; i++) {
+      try {
+        await window.html2pdf().set(buildOptions(scalesToTry[i])).from(element).save();
+        success = true;
+        break;
+      } catch (err) {
+        console.warn('PDF attempt at scale ' + scalesToTry[i] + ' failed:', err);
+        await new Promise(function(r){ setTimeout(r, 350); });
+      }
+    }
+
+    document.body.classList.remove('pdf-capture');
+    pdfLoading.classList.remove('show');
+    pdfLoading.setAttribute('aria-hidden','true');
+    printBtn.disabled = false;
+
+    if (!success) {
+      const proceed = confirm(
+        'सीधा PDF बनाउन सकिएन।\n\n' +
+        'अब प्रिन्ट विन्डो खुल्नेछ — त्यहाँ "Save as PDF" वा "PDF मा सुरक्षित गर्नुहोस्" छान्नुहोस्।\n\n' +
+        'प्रिन्ट विन्डो खोल्ने?'
+      );
+      if (proceed) setTimeout(function(){ window.print(); }, 200);
+    }
+  }
+
+  printBtn.addEventListener('click', downloadPDF);
+
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.altKey && (e.key === 'p' || e.key === 'P')) {
+      e.preventDefault();
+      downloadPDF();
+    }
+  });
+
+  window.addEventListener('beforeprint', function(){
+    if (drawer.classList.contains('open')) closeDrawer();
+    document.body.style.overflow = '';
+  });
+
+  /* ---------- Scroll-top button ---------- */
+  function handleScroll(){
+    if (window.pageYOffset > 320) {
+      scrollTop.classList.add('show');
+    } else {
+      scrollTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', handleScroll, { passive:true });
+  handleScroll();
+
+  scrollTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+
+</body>
+</html>
