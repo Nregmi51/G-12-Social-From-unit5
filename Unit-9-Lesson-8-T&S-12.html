@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>एकाइ ९, पाठ ८ – बसाइँसराइको प्रभाव (कक्षा १२)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pine: #166534;
+            --pine-deep: #14532D;
+            --pine-light: #F0FDF4;
+
+            --copper: #B45309;
+            --copper-deep: #78350F;
+            --copper-light: #FEF3C7;
+
+            --honey: #D97706;
+            --honey-deep: #92400E;
+            --honey-light: #FFFBEB;
+
+            --sage: #4D7C0F;
+            --sage-deep: #365314;
+            --sage-light: #F7FEE7;
+
+            --terracotta: #C2410C;
+            --terracotta-deep: #7C2D12;
+            --terracotta-light: #FFF7ED;
+
+            --olive: #3F6212;
+            --olive-deep: #1A2E05;
+
+            --ink: #1C1917;
+            --soft: #57534E;
+            --paper: #ffffff;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background:
+                radial-gradient(1200px 600px at 5% 0%, #FEF9C3 0%, transparent 55%),
+                radial-gradient(1100px 550px at 95% 3%, #ECFCCB 0%, transparent 55%),
+                radial-gradient(1200px 700px at 50% 100%, #FED7AA 0%, transparent 55%),
+                linear-gradient(180deg, #FEFCE8 0%, #ECFDF5 50%, #FFF7ED 100%);
+            color: var(--ink);
+            padding: 16px 12px 30px;
+            line-height: 2;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: var(--paper);
+            color: var(--ink);
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(22, 101, 52, 0.18);
+            padding: 28px 22px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #14532D 0%, #166534 25%, #4D7C0F 45%, #B45309 70%, #D97706 100%);
+        }
+
+        /* ----- HEADER ----- */
+        .main-header {
+            border-bottom: 4px solid #D9F99D;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .main-header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.25;
+            background: linear-gradient(90deg, #14532D 0%, #166534 30%, #B45309 65%, #D97706 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #166534;
+        }
+        .main-header h1 i {
+            -webkit-text-fill-color: #B45309;
+            color: #B45309;
+            margin-right: 10px;
+        }
+        .main-header .subtitle {
+            font-size: 1.16rem;
+            color: var(--soft);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .badge-class {
+            background: linear-gradient(90deg, #166534, #B45309);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 18px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-left: 6px;
+            box-shadow: 0 3px 12px rgba(180, 83, 9, 0.40);
+        }
+
+        .credit-bar {
+            background: linear-gradient(90deg, #F0FDF4, #FEF3C7, #FFF7ED);
+            border-radius: 60px;
+            padding: 14px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px 20px;
+            margin: 6px 0 24px;
+            border: 2px solid #D9F99D;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .credit-bar .name { color: var(--pine-deep); font-weight: 800; font-size: 1.15rem; }
+        .credit-bar .email { color: var(--copper-deep); font-weight: 700; }
+        .credit-bar i { color: var(--pine); margin-right: 6px; }
+
+        /* ----- TABLE OF CONTENTS ----- */
+        .toc-section {
+            background: linear-gradient(135deg, #14532D 0%, #166534 40%, #4D7C0F 70%, #B45309 100%);
+            border-radius: 20px;
+            padding: 18px 24px;
+            margin: 6px 0 28px;
+            box-shadow: 0 8px 24px rgba(22, 101, 52, 0.30);
+        }
+        .toc-section h3 {
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1.36rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toc-section h3 i { color: #FEF08A; font-size: 1.3rem; }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px 16px;
+        }
+        .toc-grid a {
+            color: #ECFCCB;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16.5px;
+            padding: 4px 0 4px 6px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .toc-grid a:hover {
+            color: #FEF08A;
+            border-bottom-color: #FEF08A;
+            transform: translateX(4px);
+        }
+        .toc-grid a i { color: #FEF08A; font-size: 0.6rem; min-width: 14px; }
+
+        @media (max-width: 700px) {
+            .toc-grid { grid-template-columns: 1fr 1fr; }
+            .toc-grid a { font-size: 15px; }
+        }
+        @media (max-width: 480px) {
+            .toc-grid { grid-template-columns: 1fr; }
+            .toc-grid a { font-size: 14px; }
+        }
+
+        /* ----- SECTION HEADERS (rotating forest gradients) ----- */
+        .section-head {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #ffffff;
+            background: linear-gradient(135deg, #14532D 0%, #166534 50%, #15803D 100%);
+            margin: 42px 0 16px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            scroll-margin-top: 80px;
+            box-shadow: 0 6px 20px rgba(22, 101, 52, 0.32);
+        }
+        .section-head:nth-of-type(2n) {
+            background: linear-gradient(135deg, #78350F 0%, #B45309 50%, #D97706 100%);
+            box-shadow: 0 6px 20px rgba(180, 83, 9, 0.32);
+        }
+        .section-head:nth-of-type(3n) {
+            background: linear-gradient(135deg, #365314 0%, #4D7C0F 50%, #65A30D 100%);
+            box-shadow: 0 6px 20px rgba(77, 124, 15, 0.32);
+        }
+        .section-head:nth-of-type(5n) {
+            background: linear-gradient(135deg, #7C2D12 0%, #C2410C 50%, #B45309 100%);
+            box-shadow: 0 6px 20px rgba(194, 65, 12, 0.32);
+        }
+        .section-head i { font-size: 1.5rem; color: #FEF08A; }
+        .section-head .mark-badge {
+            color: var(--pine-deep);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 14px;
+            border-radius: 40px;
+            margin-left: 4px;
+            background: #ffffff;
+        }
+        .section-head .mark-badge.gold { background: #FEF08A; color: #713F12; }
+        .section-head .mark-badge.green { background: #BBF7D0; color: #14532D; }
+        .section-head .mark-badge.purple { background: #DDD6FE; color: #3B0764; }
+        .section-head .mark-badge.blue { background: #BAE6FD; color: #0C4A6E; }
+        .section-head .mark-badge.pink { background: #FBCFE8; color: #831843; }
+
+        .sub-head {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--pine-deep);
+            margin: 28px 0 12px;
+            padding-left: 14px;
+            border-left: 6px solid var(--copper);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            scroll-margin-top: 80px;
+        }
+        .sub-head i { color: var(--copper); font-size: 1.1rem; }
+
+        .sub-head-sm {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pine-deep);
+            margin: 18px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sub-head-sm i { color: var(--copper); }
+
+        /* ----- CONTENT BOXES ----- */
+        .content-box {
+            border-radius: 16px;
+            padding: 20px 26px;
+            margin: 14px 0 18px;
+            border-left: 6px solid var(--pine);
+            font-weight: 500;
+            line-height: 2;
+        }
+        .content-box p,
+        .content-box ul,
+        .content-box ol,
+        .content-box li {
+            font-size: 1.19rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .content-box ul,
+        .content-box ol { padding-left: 28px; margin: 8px 0 8px; }
+        .content-box li { margin-bottom: 6px; }
+        .content-box strong { color: var(--pine-deep); font-weight: 900; }
+
+        .content-box.brown-light   { border-left-color: var(--pine);       background: #F0FDF4; }
+        .content-box.amber-light   { border-left-color: var(--copper);     background: #FEF3C7; }
+        .content-box.blue-light    { border-left-color: var(--sage);       background: #F7FEE7; }
+        .content-box.green-light   { border-left-color: var(--pine);       background: #F0FDF4; }
+        .content-box.purple-light  { border-left-color: var(--terracotta); background: #FFF7ED; }
+        .content-box.teal-light    { border-left-color: #0D9488;           background: #F0FDFA; }
+        .content-box.pink-light    { border-left-color: var(--honey);      background: #FFFBEB; }
+        .content-box.gold-light    { border-left-color: var(--honey);      background: #FEFCE8; }
+
+        /* ----- TABLES ----- */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0 14px;
+            border-radius: 14px;
+            border: 2px solid #D9F99D;
+            box-shadow: 0 4px 16px rgba(22, 101, 52, 0.08);
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 1.05rem; min-width: 320px; }
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #D9F99D;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: linear-gradient(135deg, #14532D 0%, #166534 100%);
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1.08rem;
+        }
+        td { font-weight: 500; font-size: 1.05rem; }
+        tbody tr:nth-child(even) { background: #F0FDF4; }
+        tbody tr:hover { background: #DCFCE7; }
+        .table-caption {
+            background: linear-gradient(90deg, #F0FDF4, #FEF3C7);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: var(--pine-deep);
+            border-bottom: 2px solid #D9F99D;
+        }
+
+        /* ----- Q&A BLOCKS ----- */
+        .qa-block {
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin: 14px 0 18px;
+            border-left: 6px solid var(--pine);
+        }
+        .qa-block.color1 { border-left-color: var(--pine);       background: #F0FDF4; }
+        .qa-block.color2 { border-left-color: var(--copper);     background: #FEF3C7; }
+        .qa-block.color3 { border-left-color: var(--sage);       background: #F7FEE7; }
+        .qa-block.color4 { border-left-color: var(--honey);      background: #FFFBEB; }
+        .qa-block.color5 { border-left-color: var(--terracotta); background: #FFF7ED; }
+        .qa-block.color6 { border-left-color: #0D9488;           background: #F0FDFA; }
+        .qa-block.color7 { border-left-color: #A855F7;           background: #FAF5FF; }
+        .qa-block.color8 { border-left-color: #15803D;           background: #F0FDF4; }
+
+        .qa-block .q {
+            font-weight: 900;
+            color: var(--pine-deep);
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            font-size: 1.22rem;
+        }
+        .qa-block .q .qnum {
+            color: var(--copper);
+            font-weight: 900;
+            min-width: 30px;
+        }
+        .qa-block .a {
+            margin-top: 6px;
+            padding-left: 46px;
+            color: #1c1917;
+            font-weight: 500;
+            font-size: 1.19rem;
+        }
+        .qa-block .a ul,
+        .qa-block .a ol { padding-left: 24px; margin: 6px 0 6px; }
+        .qa-block .a li { margin-bottom: 5px; font-weight: 500; }
+        .qa-block .a strong { color: var(--pine-deep); font-weight: 900; }
+        .qa-block .a .step-title {
+            font-weight: 700;
+            color: var(--copper-deep);
+            font-size: 1.1rem;
+        }
+
+        /* ----- GLOSSARY GRID ----- */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0 8px;
+        }
+        .glossary-item {
+            background: #FEFCE8;
+            border-radius: 12px;
+            padding: 14px 18px;
+            border-left: 5px solid var(--pine);
+            transition: transform .2s;
+        }
+        .glossary-item:nth-child(4n+1) { border-left-color: var(--pine);       background: #F0FDF4; }
+        .glossary-item:nth-child(4n+2) { border-left-color: var(--copper);     background: #FEF3C7; }
+        .glossary-item:nth-child(4n+3) { border-left-color: var(--sage);       background: #F7FEE7; }
+        .glossary-item:nth-child(4n)   { border-left-color: var(--honey);      background: #FFFBEB; }
+        .glossary-item:hover { transform: translateY(-2px); }
+        .glossary-item strong {
+            color: var(--pine-deep);
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+        .glossary-item p {
+            margin-top: 3px;
+            font-size: 1.125rem;
+            color: #2d1a1e;
+            font-weight: 500;
+        }
+
+        /* ----- FLOW CHART (CSS) ----- */
+        .mermaid-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: 16px 0;
+            padding: 18px 12px;
+            background: linear-gradient(135deg, #F0FDF4, #FEF3C7, #F7FEE7);
+            border-radius: 20px;
+            border: 2px dashed var(--copper);
+        }
+        .mermaid-step {
+            background: #ffffff;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--pine-deep);
+            box-shadow: 0 3px 10px rgba(22, 101, 52, 0.15);
+            border: 2px solid var(--pine);
+            text-align: center;
+            min-width: 160px;
+        }
+        .mermaid-step.root {
+            background: linear-gradient(135deg, #14532D, #166534);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(22, 101, 52, 0.40);
+        }
+        .mermaid-step.rise    { border-color: var(--sage);     color: var(--sage-deep); }
+        .mermaid-step.decline { border-color: var(--honey);    color: var(--honey-deep); }
+        .mermaid-arrow {
+            font-size: 1.6rem;
+            color: var(--copper);
+            line-height: 1;
+            font-weight: 800;
+        }
+        @media (max-width: 600px) {
+            .mermaid-step { font-size: 0.85rem; padding: 6px 14px; min-width: 120px; }
+        }
+        @media (min-width: 768px) {
+            .mermaid-flow {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 4px 14px;
+            }
+        }
+
+        /* ----- MNEMONIC CARD ----- */
+        .mnemonic-card {
+            background: linear-gradient(135deg, #FEF9C3, #FEFCE8);
+            border-radius: 14px;
+            padding: 16px 22px;
+            border: 2px solid #FDE047;
+            border-left: 6px solid var(--honey);
+            margin: 12px 0;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
+        }
+        .mnemonic-card .mn-title {
+            font-weight: 900;
+            color: var(--honey-deep);
+            font-size: 1.12rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .mnemonic-card .mn-title i { color: var(--honey); }
+        .mnemonic-card .mn-code {
+            display: inline-block;
+            background: linear-gradient(90deg, #166534, #B45309);
+            color: #ffffff;
+            font-weight: 900;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .mnemonic-card p,
+        .mnemonic-card li {
+            font-weight: 500;
+            font-size: 1.08rem;
+            margin-bottom: 4px;
+        }
+        .mnemonic-card ul { padding-left: 24px; }
+        .mnemonic-card strong { color: var(--pine-deep); font-weight: 900; }
+
+        /* ----- ACTIVITY BOX ----- */
+        .activity-box {
+            background: linear-gradient(135deg, #F7FEE7, #F0FDF4);
+            border-radius: 16px;
+            padding: 18px 22px;
+            border: 2px solid #BBF7D0;
+            margin: 12px 0;
+            border-left: 6px solid var(--sage);
+        }
+        .activity-box .act-title {
+            font-weight: 900;
+            color: var(--sage-deep);
+            font-size: 1.1rem;
+        }
+        .activity-box p,
+        .activity-box li {
+            font-weight: 500;
+            font-size: 1.12rem;
+        }
+        .activity-box ul,
+        .activity-box ol { padding-left: 24px; }
+
+        /* ----- CLASSROOM REPORT BOX (कक्षा छलफल) ----- */
+        .classroom-report-box {
+            background: linear-gradient(135deg, #F0FDF4, #FEF3C7);
+            border-radius: 18px;
+            padding: 26px 30px;
+            margin: 20px 0;
+            border: 2px solid #BBF7D0;
+            border-top: 8px solid var(--pine);
+            box-shadow: 0 8px 24px rgba(22, 101, 52, 0.12);
+            position: relative;
+        }
+        .classroom-report-box::before {
+            content: "📊";
+            position: absolute;
+            top: -18px;
+            left: 24px;
+            background: var(--pine);
+            color: #fff;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(22, 101, 52, 0.30);
+        }
+        .classroom-report-box .report-title {
+            text-align: center;
+            padding: 8px 0 14px;
+            margin-bottom: 16px;
+            border-bottom: 3px double #BBF7D0;
+        }
+        .classroom-report-box .report-title .report-label {
+            display: inline-block;
+            background: linear-gradient(90deg, #166534, #B45309);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 3px 18px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .classroom-report-box .report-title h4 {
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: var(--pine-deep);
+            line-height: 1.4;
+            margin: 0;
+        }
+        .classroom-report-box .report-meta {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--soft);
+            font-style: italic;
+            margin-top: 4px;
+            text-align: center;
+        }
+        .classroom-report-box h5 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--copper-deep);
+            margin: 14px 0 8px;
+            padding-left: 10px;
+            border-left: 4px solid var(--copper);
+        }
+        .classroom-report-box ol {
+            padding-left: 24px;
+            margin: 6px 0 10px;
+        }
+        .classroom-report-box ol li {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.85;
+            margin-bottom: 6px;
+            color: #1c1917;
+        }
+        .classroom-report-box ol li strong { color: var(--pine-deep); font-weight: 800; }
+
+        /* ----- SPEECH BOX (वक्तृत्वकला) ----- */
+        .speech-box {
+            background: linear-gradient(135deg, #FEF3C7, #FFFBEB);
+            border-radius: 18px;
+            padding: 28px 32px;
+            margin: 20px 0;
+            border: 3px solid #FCD34D;
+            border-left: 8px solid var(--honey);
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.12);
+            position: relative;
+            font-family: 'Noto Sans Devanagari', serif;
+        }
+        .speech-box::before {
+            content: "🎤";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #B45309, #D97706);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 18px rgba(180, 83, 9, 0.35);
+        }
+        .speech-box .speech-title {
+            display: inline-block;
+            background: linear-gradient(90deg, #B45309, #D97706);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 4px 20px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            margin-top: 12px;
+            letter-spacing: 0.4px;
+        }
+        .speech-box .speech-heading {
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: var(--copper-deep);
+            margin: 0 0 12px 0;
+            line-height: 1.45;
+        }
+        .speech-box .salutation {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--honey-deep);
+            margin-bottom: 14px;
+            display: block;
+        }
+        .speech-box p {
+            font-size: 1.13rem;
+            font-weight: 500;
+            line-height: 2;
+            color: #3d2b09;
+            margin-bottom: 12px;
+            text-align: justify;
+            padding-left: 4px;
+        }
+        .speech-box p::first-letter { font-weight: 700; }
+        .speech-box .thanks {
+            text-align: right;
+            font-weight: 800;
+            color: var(--copper-deep);
+            font-size: 1.12rem;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 2px dashed #FCD34D;
+        }
+
+        /* ----- COMMUNITY TABLE (समुदाय अध्ययन) ----- */
+        .community-table {
+            margin: 18px 0;
+            border-radius: 16px;
+            border: 3px solid #D9F99D;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(22, 101, 52, 0.12);
+        }
+        .community-table .comm-head {
+            background: linear-gradient(135deg, #14532D, #4D7C0F, #B45309);
+            padding: 14px 20px;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .community-table .comm-head i { color: #FEF08A; }
+        .community-table table { margin: 0; }
+        .community-table th {
+            background: linear-gradient(135deg, #78350F, #B45309);
+            font-size: 1.02rem;
+        }
+        .community-table td { font-weight: 500; }
+        .community-table .area-cell {
+            background: linear-gradient(90deg, #FEF3C7, #FFFBEB);
+            font-weight: 900;
+            color: var(--copper-deep);
+        }
+
+        /* ----- SCROLL UP BUTTON ----- */
+        #scrollUpBtn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: linear-gradient(135deg, #14532D, #166534);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(22, 101, 52, 0.50);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            font-weight: 800;
+        }
+        #scrollUpBtn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #scrollUpBtn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(180, 83, 9, 0.6);
+        }
+
+        /* ----- FOOTER ----- */
+        .footer-copy {
+            margin-top: 40px;
+            padding: 22px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #14532D 0%, #166534 25%, #4D7C0F 50%, #B45309 75%, #D97706 100%);
+            color: #ffffff;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 28px;
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+        .footer-copy i { color: #FEF08A; margin-right: 6px; }
+        .footer-copy .highlight { font-weight: 800; color: #FEF08A; }
+
+        hr {
+            border: none;
+            border-top: 3px dotted #D9F99D;
+            margin: 28px 0 10px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #14532D 0%, #166534 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 12px 0;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(20, 83, 45, 0.30);
+        }
+        .tip-box i { margin-right: 8px; color: #FEF08A; }
+        .tip-box strong { color: #FEF08A; }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 600px) {
+            .container { padding: 16px 12px 24px; border-radius: 20px; }
+            .main-header h1 { font-size: 1.5rem; }
+            .section-head { font-size: 1.35rem; padding: 10px 16px; }
+            .sub-head { font-size: 1.15rem; }
+            .qa-block .a { padding-left: 12px; }
+            .qa-block .q { font-size: 1.05rem; flex-wrap: wrap; }
+            .credit-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                font-size: 0.9rem;
+                padding: 10px 16px;
+            }
+            .glossary-grid { grid-template-columns: 1fr; }
+            #scrollUpBtn {
+                width: 50px; height: 50px; font-size: 1.3rem;
+                bottom: 18px; right: 18px;
+            }
+            .toc-section { padding: 14px 16px; }
+            .content-box { padding: 14px 16px; }
+            .content-box p,
+            .content-box ul,
+            .content-box ol,
+            .content-box li { font-size: 1.02rem; }
+            .qa-block .a { font-size: 1.02rem; }
+            table { font-size: 0.9rem; }
+            th, td { font-size: 0.9rem; padding: 6px 8px; }
+            .glossary-item strong { font-size: 1.05rem; }
+            .glossary-item p { font-size: 0.98rem; }
+            .activity-box p,
+            .activity-box li { font-size: 1.02rem; }
+            .mnemonic-card p,
+            .mnemonic-card li { font-size: 1.0rem; }
+            .mermaid-step { font-size: 0.8rem; padding: 4px 12px; min-width: 100px; }
+            .toc-grid a { font-size: 15px; }
+            .classroom-report-box { padding: 22px 16px; }
+            .classroom-report-box .report-title h4 { font-size: 1.1rem; }
+            .classroom-report-box ol li { font-size: 1.02rem; }
+            .speech-box { padding: 24px 18px; }
+            .speech-box .speech-heading { font-size: 1.05rem; }
+            .speech-box p { font-size: 1.02rem; }
+            .community-table .comm-head { font-size: 1rem; padding: 12px 14px; }
+        }
+        @media (min-width: 768px) {
+            .container { padding: 36px 46px 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="main-header">
+            <div>
+                <h1>
+                    <i class="fas fa-people-arrows"></i>
+                    एकाइ ९, पाठ ८: बसाइँसराइको प्रभाव
+                </h1>
+                <div class="subtitle">
+                    कक्षा १२ · सामाजिक अध्ययन तथा जीवनोपयोगी शिक्षा
+                    <span class="badge-class"><i class="fas fa-check-circle"></i> सम्पूर्ण अध्ययन क्याप्सुल</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CREDIT BAR ===== -->
+        <div class="credit-bar">
+            <span>
+                <i class="fas fa-user-edit"></i>
+                <span class="name">Prepared by: Narayan Sir</span>
+            </span>
+            <span>
+                <i class="fas fa-envelope"></i>
+                <span class="email">nregmi511@gmail.com</span>
+            </span>
+            <span>
+                <i class="fas fa-copyright"></i>
+                कक्षा १२ – एकाइ ९, पाठ ८
+            </span>
+        </div>
+
+        <!-- ===== TABLE OF CONTENTS ===== -->
+        <div class="toc-section" id="toc">
+            <h3><i class="fas fa-list-ul"></i> विषयसूची</h3>
+            <div class="toc-grid">
+                <a href="#section1"><i class="fas fa-chevron-right"></i> पारिभाषिक शब्दावली</a>
+                <a href="#section2"><i class="fas fa-chevron-right"></i> विस्तृत प्राज्ञिक नोट</a>
+                <a href="#section3"><i class="fas fa-chevron-right"></i> घोक्ने सुत्रहरू</a>
+                <a href="#section4"><i class="fas fa-chevron-right"></i> क्रियाकलाप समाधान</a>
+                <a href="#section5"><i class="fas fa-chevron-right"></i> अभ्यास समाधान</a>
+                <a href="#section6"><i class="fas fa-chevron-right"></i> NEB प्रश्नोत्तर</a>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== १. पारिभाषिक शब्दावली ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section1">
+            <i class="fas fa-book-open"></i>
+            १. पारिभाषिक शब्दावली
+            <span class="mark-badge blue">Glossary</span>
+        </div>
+
+        <div class="glossary-grid">
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> बसाइँसराइको प्रभाव</strong>
+                <p>मानिसहरू एक स्थानबाट अर्को स्थानमा आवास सरेपछि उद्गम स्थल (Origin) र गन्तव्य स्थल (Destination) को आर्थिक, जनसाङ्ख्यिकी, सामाजिक, सांस्कृतिक र पर्यावरणीय क्षेत्रमा पर्ने सकारात्मक तथा नकारात्मक परिवर्तनलाई <strong>बसाइँसराइको प्रभाव</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> विप्रेषण (Remittance)</strong>
+                <p>वैदेशिक वा आन्तरिक रोजगारीमा गएका कामदारहरूले आफ्नो कार्यक्षेत्रबाट आर्जन गरी घरपरिवारलाई पठाउने रकमलाई <strong>विप्रेषण</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> जनसाङ्ख्यिकीय असन्तुलन</strong>
+                <p>युवा तथा पुरुष जनशक्ति बसाइँ सरेर जाँदा उद्गम स्थलमा बालबालिका, वृद्धवृद्धा र महिलाको बाहुल्य हुनु र गन्तव्य स्थलमा अत्यधिक जनघनत्व बढ्नुलाई <strong>जनसाङ्ख्यिकीय असन्तुलन</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> सामाजिक विखण्डन</strong>
+                <p>लामो समयसम्म परिवारका सदस्यहरू टाढा रहँदा, संयुक्त परिवार भत्केर एकल परिवार बन्दा वा गाउँमा परम्परागत सहकार्य र आत्मीयता घट्दै जाँदा सिर्जना हुने पारिवारिक तथा सामाजिक दूरीलाई <strong>सामाजिक विखण्डन</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> उपभोगवादी संस्कृति</strong>
+                <p>उत्पादकत्व बढाउने वा बचत गर्नेभन्दा विप्रेषणको रकम भड्किलो रहनसहन, फेसन, विलासिताका वस्तु र अचल सम्पत्ति (घरजग्गा) मा खर्च गर्ने प्रवृत्तिलाई <strong>उपभोगवादी संस्कृति</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> सांस्कृतिक विचलन</strong>
+                <p>बसाइँसराइका कारण मानिसहरूले आफ्नो मौलिक परम्परा, भाषा, चाडपर्व र नैतिक मूल्यमान्यता छाडेर बाह्य वा विदेशी रहनसहनको अन्धअनुकरण गर्नुलाई <strong>सांस्कृतिक विचलन</strong> भनिन्छ।</p>
+            </div>
+            <div class="glossary-item">
+                <strong><i class="fas fa-arrow-right" style="color:#166534; margin-right:4px;"></i> सुकुम्बासीकरण र सहरी चाप</strong>
+                <p>गाउँबाट शहरतर्फ तीव्र बसाइँसराइ हुँदा शहरका सार्वजनिक तथा खुला जमिन अतिक्रमण भई सुकुम्बासी बस्ती निर्माण हुनु र भौतिक पूर्वाधारमा क्षमताभन्दा बढी चाप पर्नुलाई <strong>सुकुम्बासीकरण र सहरी चाप</strong> भनिन्छ।</p>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== २. विस्तृत प्राज्ञिक नोट ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section2">
+            <i class="fas fa-book"></i>
+            २. विस्तृत प्राज्ञिक अध्ययन नोट
+            <span class="mark-badge gold">Detailed Notes</span>
+        </div>
+
+        <!-- Flowchart overview -->
+        <div class="mermaid-flow">
+            <div class="mermaid-step root">बसाइँसराइको बहुआयामिक प्रभाव</div>
+            <div class="mermaid-arrow">→</div>
+            <div class="mermaid-step rise">आर्थिक</div>
+            <div class="mermaid-step rise">जनसाङ्ख्यिकी</div>
+            <div class="mermaid-step rise">सामाजिक</div>
+            <div class="mermaid-step decline">सांस्कृतिक</div>
+        </div>
+
+        <!-- २.१ Practical Context -->
+        <div class="sub-head">
+            <i class="fas fa-book-open-reader"></i>
+            २.१ व्यावहारिक सन्दर्भ कथा (विक्रमको अनुभव)
+        </div>
+
+        <div class="content-box amber-light">
+            <p>पाठ्यपुस्तकमा प्रस्तुत बिक्रमको कथाअनुसार, दशैँमा पहाड घर जाँदा गाउँ युवाविहीन बनेको, खेतबारी बाँझो रहेको, घरमा वृद्धवृद्धा र बालबालिका मात्र बाँकी रहेको, मानिसहरू सदरमुकाम वा तराईमा सरेको, मर्दापर्दा र पुजाआजामा मानिसहरूको उपस्थिति न्यून भएको र विप्रेषणको रकम उत्पादनमूलक काममा नलागी उपभोगमा खर्च भएको यथार्थले नेपालमा बसाइँसराइको गम्भीर प्रभावलाई प्रस्ट पार्छ।</p>
+        </div>
+
+        <!-- २.२ Economic Impact -->
+        <div class="sub-head">
+            <i class="fas fa-coins"></i>
+            २.२ आर्थिक प्रभाव (Economic Impact)
+        </div>
+
+        <div class="content-box green-light">
+            <p><strong>सकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>विप्रेषण (Remittance) प्राप्ति:</strong> वैदेशिक र सहरी रोजगारीबाट प्राप्त विप्रेषणले घरपरिवारको आर्थिक स्तर सुधार्न, गरिबी घटाउन र अर्थतन्त्रलाई गतिशील बनाउन मद्दत गर्छ।</li>
+                <li><strong>जीवनस्तरमा सुधार:</strong> विप्रेषणको रकम शिक्षा, स्वास्थ्य, पोषण र घरायसी सम्पत्ति वृद्धिमा लगानी हुन्छ।</li>
+                <li><strong>नयाँ ज्ञान र प्रविधिको हस्तान्तरण:</strong> गन्तव्य स्थलबाट फर्किएका मानिसहरूले नयाँ सीप, प्रविधि र व्यावसायिक सोच उद्गम स्थलमा भित्र्याउँछन्।</li>
+            </ul>
+        </div>
+
+        <div class="content-box pink-light">
+            <p><strong>नकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>कृषि योग्य जमिन बाँझो रहने:</strong> युवा जनशक्ति बाहिरिँदा गाउँका खेतबारी बाँझै रहन्छन्, जसले गर्दा कृषि उत्पादन घट्छ र खाद्यान्न आयातमा निर्भरता बढ्छ।</li>
+                <li><strong>अनुत्पादक क्षेत्रमा लगानी:</strong> विप्रेषणको ठुलो हिस्सा उत्पादनमूलक उद्योग वा कृषिमा नभई घरजग्गा खरिद, फेसन र विलासितामा खर्च हुन्छ।</li>
+                <li><strong>गन्तव्य स्थलमा आर्थिक असमानता:</strong> शहर र तराईमा आवास, रोजगारी र स्रोतसाधनको माग बढ्दा मूल्यवृद्धि र आर्थिक असमानता सिर्जना हुन्छ।</li>
+            </ul>
+        </div>
+
+        <!-- २.३ Demographic Impact -->
+        <div class="sub-head">
+            <i class="fas fa-users"></i>
+            २.३ जनसाङ्ख्यिकी प्रभाव (Demographic Impact)
+        </div>
+
+        <div class="content-box blue-light">
+            <p><strong>सकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li>उद्गम स्थल (ग्रामीण क्षेत्र) मा जनसङ्ख्याको तीव्र वृद्धिलाई नियन्त्रण गर्न मद्दत पुग्छ।</li>
+                <li>लामो समयसम्म दम्पतीहरू अलग बस्दा जन्मदरमा स्वाभाविक कमी आउँछ।</li>
+            </ul>
+            <p><strong>नकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>उमेर र लिङ्ग असन्तुलन:</strong> गाउँमा युवा र पुरुषको सङ्ख्या घट्छ भने महिला, बालबालिका र वृद्धवृद्धाको अनुपात अत्यधिक बढ्छ।</li>
+                <li><strong>गन्तव्यमा जनघनत्वको चाप:</strong> तराई र प्रमुख सहरी क्षेत्रमा जनसङ्ख्याको चाप अत्यधिक बढी स्रोतसाधनको अभाव हुन्छ।</li>
+            </ul>
+        </div>
+
+        <!-- २.४ Social Impact -->
+        <div class="sub-head">
+            <i class="fas fa-people-group"></i>
+            २.४ सामाजिक प्रभाव (Social Impact)
+        </div>
+
+        <div class="content-box amber-light">
+            <p><strong>सकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>सामाजिक आधुनिकीकरण:</strong> बसाइँ सरेर जाने मानिसहरूले नयाँ दृष्टिकोण, समानता, सहिष्णुता र अधिकारप्रति सचेतना सिक्छन्।</li>
+                <li><strong>एकल परिवारको विकास:</strong> संयुक्त परिवारको बोझ कम भई साना र व्यवस्थित एकल परिवारको अवधारणा फस्टाउँछ।</li>
+            </ul>
+            <p><strong>नकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>रेखदेख र सुरक्षामा समस्या:</strong> गाउँमा वृद्धवृद्धा र बालबालिकाको स्याहारसुसार, बिरामी पर्दा सहयोग र सुरक्षा दिने युवा जनशक्तिको अभाव हुन्छ।</li>
+                <li><strong>सहरी विकृति र अपराध:</strong> शहरमा जनचाप बढ्दा बेरोजगारी, आवास समस्या, ढल/पानीको सङ्कट, भीडभाड, चोरी, डकैती र अन्य सामाजिक अपराधहरू बढ्छन्।</li>
+                <li><strong>सुकुम्बासी समस्या:</strong> सार्वजनिक र खुला जमिन अतिक्रमण भई असुरक्षित सुकुम्बासी बस्तीहरू निर्माण हुन्छन्।</li>
+            </ul>
+        </div>
+
+        <!-- २.५ Cultural Impact -->
+        <div class="sub-head">
+            <i class="fas fa-masks-theater"></i>
+            २.५ सांस्कृतिक प्रभाव (Cultural Impact)
+        </div>
+
+        <div class="content-box gold-light">
+            <p><strong>सकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>बहुसांस्कृतिक साटफेर:</strong> फरक-फरक जाति, भाषा र संस्कृतिका मानिसहरूबिच घुलमिल भई भाइचारा, सद्भाव र भाषिक आदानप्रदान हुन्छ।</li>
+            </ul>
+            <p><strong>नकारात्मक प्रभावहरू:</strong></p>
+            <ul>
+                <li><strong>मौलिक संस्कृतिमा विचलन:</strong> परम्परागत रीतितिथि, चाडपर्व र मौलिक भाषा लोप हुँदै जाने र बाह्य विकृत संस्कृतिको प्रभाव बढ्ने गर्छ।</li>
+                <li><strong>छडापन र विकृति:</strong> सहरी वातावरणमा परम्परागत सामाजिक नियन्त्रण खुकुलो हुँदा छाडापन र अनुशासनहीनता बढ्छ।</li>
+            </ul>
+        </div>
+
+        <!-- २.६ Comparison Table -->
+        <div class="sub-head">
+            <i class="fas fa-table-columns"></i>
+            २.६ उद्गम र गन्तव्य स्थलको मास्टर तुलना तालिका
+        </div>
+
+        <div class="table-wrap">
+            <div class="table-caption"><i class="fas fa-table"></i> उद्गम (गाउँ) र गन्तव्य (शहर/तराई) स्थलको प्रभाव तुलना</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:14%;">क्षेत्र</th>
+                        <th style="width:43%;">उद्गम स्थलमा प्रभाव (गाउँ)</th>
+                        <th style="width:43%;">गन्तव्य स्थलमा प्रभाव (शहर/तराई)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>आर्थिक</strong></td>
+                        <td>विप्रेषण भित्रिने तर कृषि जमिन बाँझो रहने, उत्पादन घट्ने।</td>
+                        <td>श्रमशक्तिको उपलब्धता तर घरजग्गाको मूल्यवृद्धि र उपभोगवादी चाप।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>जनसाङ्ख्यिकी</strong></td>
+                        <td>जनसङ्ख्या र जन्मदर घट्ने, युवाविहीन भई वृद्ध-बालबालिका मात्र रहने।</td>
+                        <td>जनघनत्व अत्यधिक बढ्ने, उमेर-लिङ्ग संरचनामा सहरी चाप।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>सामाजिक</strong></td>
+                        <td>परम्परागत सहकार्य घट्ने, सामाजिक कार्यमा मानिस नपाइने।</td>
+                        <td>भीडभाड, सुकुम्बासी समस्या, बेरोजगारी र अपराधमा वृद्धि।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>सांस्कृतिक</strong></td>
+                        <td>मौलिक संस्कृति र चाडपर्वमा रौनक घट्ने।</td>
+                        <td>बहुसांस्कृतिक साटफेर हुने तर मौलिक पहिचान गुम्ने जोखिम।</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== ३. घोक्ने सुत्रहरू ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section3">
+            <i class="fas fa-brain"></i>
+            ३. सुत्रत्मक घोक्ने बुँदाहरू
+            <span class="mark-badge green">Mnemonics</span>
+        </div>
+
+        <div class="mnemonic-card">
+            <div class="mn-title"><i class="fas fa-key"></i> सुत्र १ — ४ मुख्य प्रभाव क्षेत्रहरू</div>
+            <div class="mn-code">आ – ज – सा – सा</div>
+            <ul>
+                <li><strong>आ:</strong> आर्थिक प्रभाव (Economic Impact)</li>
+                <li><strong>ज:</strong> जनसाङ्ख्यिकी प्रभाव (Demographic Impact)</li>
+                <li><strong>सा:</strong> सामाजिक प्रभाव (Social Impact)</li>
+                <li><strong>सा:</strong> सांस्कृतिक प्रभाव (Cultural Impact)</li>
+            </ul>
+        </div>
+
+        <div class="mnemonic-card">
+            <div class="mn-title"><i class="fas fa-key"></i> सुत्र २ — आर्थिक सकारात्मक प्रभावहरू</div>
+            <div class="mn-code">वि – जी – प्र</div>
+            <ul>
+                <li><strong>वि:</strong> विप्रेषण (Remittance) प्राप्ति</li>
+                <li><strong>जी:</strong> जीवनस्तर (Standard of Living) मा सुधार</li>
+                <li><strong>प्र:</strong> प्रविधि र नयाँ सीपको आगमन</li>
+            </ul>
+        </div>
+
+        <div class="mnemonic-card">
+            <div class="mn-title"><i class="fas fa-key"></i> सुत्र ३ — आर्थिक नकारात्मक प्रभावहरू</div>
+            <div class="mn-code">बाँ – उप – घर</div>
+            <ul>
+                <li><strong>बाँ:</strong> खेतबारी बाँझो रहने</li>
+                <li><strong>उप:</strong> उपभोगवादी (Consumerist) खर्च बढ्ने</li>
+                <li><strong>घर:</strong> घरजग्गामा अनुत्पादक लगानी</li>
+            </ul>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== ४. क्रियाकलाप समाधान ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section4">
+            <i class="fas fa-pen-to-square"></i>
+            ४. क्रियाकलापहरूको पूर्ण समाधान
+            <span class="mark-badge green">Activities</span>
+        </div>
+
+        <!-- Activity 1 — Classroom Report -->
+        <div class="activity-box">
+            <p class="act-title"><i class="fas fa-users-rectangle"></i> क्रियाकलाप १: बसाइँसराइले पार्ने आर्थिक प्रभाव सम्बन्धमा कक्षामा छलफल गरी निष्कर्ष प्रस्तुत गर्नुहोस्।</p>
+        </div>
+
+        <div class="classroom-report-box">
+            <div class="report-title">
+                <div class="report-label">📊 कक्षा छलफल प्रतिवेदन</div>
+                <h4>"बसाइँसराइको आर्थिक प्रभाव"</h4>
+                <div class="report-meta">आयोजक: कक्षा १२ सामाजिक अध्ययन छात्र/छात्रा समूह</div>
+            </div>
+
+            <h5>मुख्य निष्कर्षहरू:</h5>
+            <ol>
+                <li><strong>विप्रेषणको सकारात्मक योगदान:</strong> वैदेशिक तथा आन्तरिक बसाइँसराइले पठाउने विप्रेषण रकमले नेपालको कुल गार्हस्थ्य उत्पादन (GDP) मा करिब एक-चौथाइ योगदान दिएको छ र ग्रामीण गरिबी निवारणमा मद्दत पुर्‍याएको छ।</li>
+                <li><strong>उत्पादन क्षेत्रमा मन्दी:</strong> गाउँबाट युवा जनशक्ति पलायन हुँदा कृषि योग्य जमिन बाँझो रहने, पशुपालन घट्ने र खाद्यान्नमा परनिर्भरता बढेको छ।</li>
+                <li><strong>अनुत्पादक खर्चको जोखिम:</strong> प्राप्त विप्रेषणको ८०% भन्दा बढी रकम दैनिक उपभोग, फेसन, र सहरी घरजग्गामा खर्च हुने गरेको छ, जसले उत्पादनमूलक उद्योग प्रवर्धन गर्न सकेको छैन।</li>
+                <li><strong>गन्तव्यमा बजार विस्तार:</strong> शहर र तराईमा बसाइँसराइ बढेकाले उद्योग, व्यापार र सेवा क्षेत्रको बजार फराकिलो भएको छ।</li>
+            </ol>
+        </div>
+
+        <!-- Activity 2 — Speech -->
+        <div class="activity-box">
+            <p class="act-title"><i class="fas fa-microphone-lines"></i> क्रियाकलाप २: बसाइँसराइले पार्ने सामाजिक र सांस्कृतिक प्रभाव सम्बन्धमा कक्षामा वक्तृत्वकला प्रतियोगिता सञ्चालन गर्नुहोस्।</p>
+        </div>
+
+        <div class="speech-box">
+            <div class="speech-title">🎤 वक्तृत्वकला नमुना भाषण</div>
+            <p class="speech-heading">"बसाइँसराइ: सामाजिक-सांस्कृतिक रूपान्तरण कि विकृति?"</p>
+
+            <span class="salutation">आदरणीय सभाध्यक्ष महोदय, निर्णायक मण्डल, गुरुवर्ग र मेरा सहपाठी मित्रहरू!</span>
+
+            <p>आजको यस वक्तृत्वकला प्रतियोगितामा म बसाइँसराइले हाम्रो समाज र संस्कृतिमा पारेको प्रभावबारे आफ्ना विचारहरू राख्न गइरहेको छु।</p>
+
+            <p>महोदय, मानिस अवसरको खोजीमा एक ठाउँबाट अर्को ठाउँमा सर्नु नैसर्गिक अधिकार हो। तर, आज नेपालमा भइरहेको अनियन्त्रित बसाइँसराइले हाम्रा गाउँहरू रित्तिँदै गएका छन्। गाउँमा आज मर्दा काँध दिने र जन्मिँदा सोह्रश्राद्ध गर्ने मानिसको अभाव छ। वृद्ध आमाबाबु र साना बालबालिका मात्र गाउँमा बाँकी रहँदा सामाजिक सुरक्षा र भावनात्मक सम्बन्धमा ठुलो धक्का पुगेको छ।</p>
+
+            <p>अर्कोतर्फ, शहरमा जाँदा मानिसहरूले नयाँ विचार, प्रविधि र समानता त सिक्छन्, तर आफ्ना मौलिक परम्परा, भाषा र चाडपर्वहरू भुल्दै गएका छन्। पश्चिमा संस्कृतिको अन्धअनुकरण, छडापन र सहरी अपराधले सामाजिक सद्भाव बिग्रँदै गएको छ।</p>
+
+            <p>तसर्थ, बसाइँसराइलाई रोक्न सकिँदैन, तर यसलाई व्यवस्थित गर्न गाउँमै स्वास्थ्य, शिक्षा र रोजगारीका अवसर पुर्‍याउनु आजको आवश्यकता हो।</p>
+
+            <div class="thanks">धन्यवाद!</div>
+        </div>
+
+        <!-- Activity 3 — Community Table -->
+        <div class="activity-box">
+            <p class="act-title"><i class="fas fa-map-location-dot"></i> क्रियाकलाप ३: तपाईं बसेको समुदायमा बसाइँसराइले पारेका प्रभावहरू सङ्कलन गरी कक्षामा प्रस्तुत गर्नुहोस्।</p>
+        </div>
+
+        <div class="community-table">
+            <div class="comm-head"><i class="fas fa-house-chimney"></i> मेरो समुदाय (काभ्रेपलाञ्चोक/बनेपा क्षेत्र) मा बसाइँसराइले पारेका प्रभावहरूको अध्ययन तालिका</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:8%;">क्र.सं.</th>
+                        <th style="width:18%;">प्रभावको क्षेत्र</th>
+                        <th style="width:37%;">सकारात्मक प्रभावहरू</th>
+                        <th style="width:37%;">नकारात्मक प्रभावहरू</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>१</td>
+                        <td class="area-cell">आर्थिक</td>
+                        <td>विदेश र काठमाडौँबाट पैसा भित्रिँदा घर पक्की बनेका, पसल र व्यवसाय फस्टाएका।</td>
+                        <td>गाउँका कृषियोग्य जमिन घडेरीमा परिणत भएका, खेतीपाती छाडिएको।</td>
+                    </tr>
+                    <tr>
+                        <td>२</td>
+                        <td class="area-cell">सामाजिक</td>
+                        <td>बालबालिकाले राम्रा निजी तथा सरकारी विद्यालयमा पढ्न पाएका।</td>
+                        <td>गाउँमा चाडपर्व र मेलापातमा मानिसको उपस्थिति घटेको, छिमेकी आत्मीयता कम भएको।</td>
+                    </tr>
+                    <tr>
+                        <td>३</td>
+                        <td class="area-cell">सांस्कृतिक</td>
+                        <td>विभिन्न जातजातिका मानिसहरू एकै ठाउँमा बस्दा बहुसांस्कृतिक समझदारी बढेको।</td>
+                        <td>मौलिक देउसीभैलो, भजन र परम्परागत रीतिथिति लोप हुँदै आधुनिक डिजे संस्कृति बढेको।</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== ५. अभ्यास समाधान ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section5">
+            <i class="fas fa-list-check"></i>
+            ५. अभ्यासका सम्पूर्ण प्रश्नोत्तरहरू
+            <span class="mark-badge purple">Exercises</span>
+        </div>
+
+        <!-- Exercise (क) -->
+        <div class="qa-block color1">
+            <div class="q"><span class="qnum">(क)</span><span>बसाइँसराइले पार्ने आर्थिक प्रभावहरूको सूची तयार पार्नुहोस्।</span></div>
+            <div class="a">
+                <p>बसाइँसराइले मानिसको व्यक्तिगत, पारिवारिक र राष्ट्रिय अर्थतन्त्रमा बहुआयामिक प्रभाव पार्छ। यसका मुख्य मुख्य आर्थिक प्रभावहरूलाई निम्न बमोजिम सूचीकृत गर्न सकिन्छ:</p>
+                <ol>
+                    <li><strong>विप्रेषण (Remittance) को आगमन:</strong> वैदेशिक तथा आन्तरिक रोजगारीबाट प्राप्त रकमले परिवारको जीवनस्तर सुधार्न र गरिबी न्यूनीकरणमा प्रत्यक्ष योगदान पुर्‍याउँछ।</li>
+                    <li><strong>कृषि भूमिको बाँझोपन:</strong> गाउँका कर्मठ र युवा जनशक्ति शहर वा विदेश पलायन हुँदा खेतीयोग्य जमिन बाँझो भई कृषि उत्पादन घट्छ।</li>
+                    <li><strong>उपभोगवादी खर्चमा वृद्धि:</strong> आर्जित रकम उत्पादनमूलक उद्योग वा कृषिमा लगानी हुनुको सट्टा घरजग्गा, फेसन र आयातित विलासिताका सामानमा खर्च हुन्छ।</li>
+                    <li><strong>नयाँ सीप र प्रविधिको हस्तान्तरण:</strong> गन्तव्य स्थलबाट फर्किएका आप्रवासीहरूले नयाँ व्यावसायिक ज्ञान, प्रविधि र पूँजी भित्र्याउँछन्।</li>
+                    <li><strong>सहरी भौतिक पूर्वाधारमा आर्थिक चाप:</strong> शहरमा जनसङ्ख्या बढ्दा सडक, खानेपानी, बिजुली, स्वास्थ्य र शिक्षा पूर्वाधार निर्माणमा राज्यको व्ययभार अत्यधिक बढ्छ।</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Exercise (ख) -->
+        <div class="qa-block color2">
+            <div class="q"><span class="qnum">(ख)</span><span>"बसाइँसराइले आर्थिक सामाजिक उन्नयन मात्र नगरी सामाजिक विकृति समेत बढाएको छ" भन्ने पक्षमा आफ्ना विचारहरू प्रस्तुत गर्नुहोस्।</span></div>
+            <div class="a">
+                <p><strong>बसाइँसराइ र सामाजिक विकृतिबारे विश्लेषणात्मक विचार:</strong></p>
+                <p>बसाइँसराइले मानिसलाई आर्थिक समृद्धि र नयाँ अवसरहरू त प्रदान गर्छ, तर यसको अनियन्त्रित र अव्यवस्थित स्वरूपले समाजमा गम्भीर विकृति र विसङ्गतिहरू समेत निम्त्याएको छ। यस भनाइलाई पुष्टि गर्ने मुख्य तर्कहरू निम्न अनुसार छन्:</p>
+                <ol>
+                    <li><strong>पारिवारिक विखण्डन र भावनात्मक दूरी:</strong> वैदेशिक वा सहरी रोजगारीका कारण दम्पतीहरू लामो समय अलग बस्नुपर्दा सम्बन्ध विच्छेद, अविश्वास र पारिवारिक विघटनका घटनाहरू बढेका छन्।</li>
+                    <li><strong>वृद्धवृद्धा र बालबालिकाको असुरक्षा:</strong> गाउँमा युवा जनशक्ति नरहँदा वृद्ध आमाबाबुको हेरचाह र साना बालबालिकाको संवेगात्मक विकासमा गम्भीर समस्या पैदा भएको छ।</li>
+                    <li><strong>सहरी अपराध र सुकुम्बासी समस्या:</strong> शहरतर्फको तीव्र चापले गर्दा रोजगारी नपाएका युवाहरू चोरी, डकैती, लागुऔषध दुर्व्यसन र हत्या जस्ता आपराधिक क्रियाकलापमा संलग्न हुने खतरा बढेको छ। साथै, अव्यवस्थित सुकुम्बासी बस्तीले सहरी वातावरण कुरुप बनाएको छ।</li>
+                    <li><strong>मौलिक मूल्यमान्यताको ह्रास:</strong> सहरी र विदेशी रहनसहनको अन्धअनुकरणले गर्दा सामाजिक अनुशासन, ठुलाबडाप्रतिको आदर र परम्परागत नैतिकता घटेर छडापन बढेको छ।</li>
+                </ol>
+                <p>तसर्थ, बसाइँसराइले आर्थिक सहजता ल्याए पनि यसले ल्याएका सामाजिक र मानवीय विकृतिहरूलाई सम्बोधन गर्न नीतिगत व्यवस्था र स्थानीय रोजगारी प्रवर्धन गर्नु आवश्यक छ।</p>
+            </div>
+        </div>
+
+        <!-- Exercise (ग) -->
+        <div class="qa-block color3">
+            <div class="q"><span class="qnum">(ग)</span><span>बसाइँसराइका सांस्कृतिक प्रभावहरूको समीक्षा गर्नुहोस्।</span></div>
+            <div class="a">
+                <p><strong>बसाइँसराइका सांस्कृतिक प्रभावहरूको समीक्षात्मक विश्लेषण:</strong></p>
+                <p>बसाइँसराइ एक यस्तो प्रक्रिया हो जसले मानिससँगै उनीहरूका भाषा, धर्म, संस्कार र संस्कृतिलाई पनि एक ठाउँबाट अर्को ठाउँमा पुर्‍याउँछ। यसका सांस्कृतिक प्रभावहरू सकारात्मक र नकारात्मक दुवै रूपमा देखा पर्छन्:</p>
+                <p><span class="step-title">१. सकारात्मक सांस्कृतिक प्रभावहरू:</span></p>
+                <ul>
+                    <li><strong>सांस्कृतिक आदानप्रदान र सहिष्णुता:</strong> गन्तव्य स्थलमा विभिन्न जातजाति, भाषा र धर्मका मानिसहरू सँगै बस्दा बहुसांस्कृतिक चेतना, भाइचारा र अन्तरसांस्कृतिक सहिष्णुताको विकास हुन्छ।</li>
+                    <li><strong>मानवीय मूल्यको विस्तार:</strong> मानिसहरूले नयाँ ठाउँमा जाँदा भाइचारा, समानता, र आधुनिक जीवनशैलीका सकारात्मक पक्षहरू सिक्छन्।</li>
+                </ul>
+                <p><span class="step-title">२. नकारात्मक सांस्कृतिक प्रभावहरू:</span></p>
+                <ul>
+                    <li><strong>मौलिक संस्कृतिमा विचलन:</strong> आफ्नो जन्मथलो छाडेर शहर वा विदेशमा बस्दा मौलिक भाषा, भेषभूषा, लोकगीत र परम्परागत चाडपर्वप्रतिको मोह घट्छ र ती लोप हुने खतरा हुन्छ।</li>
+                    <li><strong>विदेशी संस्कृतिको अन्धअनुकरण:</strong> विदेशी वा बाह्य रहनसहन, खानपान र भड्किलो फेसनको नक्कल गर्दा स्थानीय सांस्कृतिक पहिचान गुम्छ।</li>
+                    <li><strong>छडापन र परम्परागत नियन्त्रणको अन्त्य:</strong> सहरी वातावरणमा परम्परागत सामाजिक नियन्त्रण नरहने भएकाले युवापुस्तामा अनुशासनहीनता र सांस्कृतिक विकृति बढ्छ।</li>
+                </ul>
+                <p><strong>निष्कर्ष:</strong> बसाइँसराइले ल्याउने सांस्कृतिक विविधता स्वागतयोग्य भए पनि आफ्नो मौलिक संस्कृति, भाषा र पहिचानलाई जोगाउँदै आधुनिकतालाई अपनाउनु नै आजको मुख्य चुनौती हो।</p>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ===== ६. NEB प्रश्नोत्तर ===== -->
+        <!-- ========================================================== -->
+        <div class="section-head" id="section6">
+            <i class="fas fa-graduation-cap"></i>
+            ६. NEB बोर्ड परीक्षा विशेष नमुना प्रश्नोत्तर
+            <span class="mark-badge pink">NEB Practice</span>
+        </div>
+
+        <!-- 1-mark -->
+        <div class="sub-head">
+            <i class="fas fa-circle-check"></i>
+            अति संक्षिप्त प्रश्नहरू (१ अङ्क)
+        </div>
+
+        <div class="qa-block color1">
+            <div class="q"><span class="qnum">प्र.न. १:</span><span>बसाइँसराइले उद्गम स्थलको कृषि क्षेत्रमा पारेको मुख्य नकारात्मक प्रभाव के हो?</span></div>
+            <div class="a"><p><strong>उत्तर:</strong> बसाइँसराइले उद्गम स्थलका कर्मठ युवा जनशक्ति पलायन गराउँदा कृषि योग्य जमिन बाँझो रहने र कृषि उत्पादन घट्ने मुख्य नकारात्मक प्रभाव पारेको छ।</p></div>
+        </div>
+
+        <div class="qa-block color2">
+            <div class="q"><span class="qnum">प्र.न. २:</span><span>विप्रेषण (Remittance) को रकम अनुत्पादक क्षेत्रमा खर्च हुनु भनेको के हो?</span></div>
+            <div class="a"><p><strong>उत्तर:</strong> विप्रेषणको रकम कृषि वा उद्योग जस्ता उत्पादनमूलक क्षेत्रमा नलगाई घरजग्गा खरिद, फेसन र विलासिताका सामानमा खर्च हुनुलाई अनुत्पादक क्षेत्रमा खर्च हुनु भनिन्छ।</p></div>
+        </div>
+
+        <!-- 5-mark -->
+        <div class="sub-head">
+            <i class="fas fa-pen-nib"></i>
+            संक्षिप्त प्रश्न (५ अङ्क)
+        </div>
+
+        <div class="qa-block color5">
+            <div class="q"><span class="qnum">प्र.न. ३:</span><span>बसाइँसराइले गन्तव्य स्थल (Place of Destination) मा पार्ने सामाजिक र पर्यावरणीय प्रभावहरू स्पष्ट पार्नुहोस्।</span></div>
+            <div class="a">
+                <p><span class="step-title">📌 १. परिचय:</span></p>
+                <p>मानिसहरू गाउँ वा कम विकसित क्षेत्रबाट शहर तथा सुगम क्षेत्रतर्फ बसाइँ सर्दा गन्तव्य स्थलमा जनसङ्ख्याको अत्यधिक चाप पर्न गई सामाजिक र पर्यावरणीय क्षेत्रमा ठुलो प्रभाव पर्छ।</p>
+
+                <p><span class="step-title">📊 २. गन्तव्य स्थलमा पर्ने मुख्य प्रभावहरू:</span></p>
+                <ol>
+                    <li><strong>सुकुम्बासी बस्तीको विस्तार:</strong> अनियन्त्रित आप्रवासनका कारण शहरका सरकारी र खुला जमिन अतिक्रमण भई असुरक्षित सुकुम्बासी बस्तीहरू निर्माण हुन्छन्।</li>
+                    <li><strong>सार्वजनिक सेवा सुविधामा चाप:</strong> खानेपानी, बिजुली, ढल निकासी, सडक र यातायातका साधनमा क्षमताभन्दा बढी चाप परी सेवा प्रवाह प्रभावित हुन्छ।</li>
+                    <li><strong>वातावरण प्रदूषण:</strong> गाडीको धुवाँ, कलकारखाना, इँटाभट्टा र ठोस फोहोरमैलाको अव्यवस्थित विसर्जनले वायु, जल र ध्वनि प्रदूषण बढाउँछ।</li>
+                    <li><strong>सामाजिक अपराध र बेरोजगारी:</strong> सबै आप्रवासीले योग्यता अनुसारको काम नपाउँदा बेरोजगारी, चोरी, हत्या र सामाजिक अशान्ति बढ्छ।</li>
+                    <li><strong>बहुसांस्कृतिक घुलमिल:</strong> विभिन्न स्थानका मानिसहरू एकै ठाउँमा आउँदा सांस्कृतिक आदानप्रदान र सहिष्णुता भने कायम हुन्छ।</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 8-mark -->
+        <div class="sub-head">
+            <i class="fas fa-trophy"></i>
+            विस्तृत प्रश्न (८ अङ्क — NEB ४-चरण ढाँचा)
+        </div>
+
+        <div class="qa-block color8">
+            <div class="q"><span class="qnum">प्र.न. ४:</span><span>"नेपालमा अनियन्त्रित बसाइँसराइले ग्रामीण र सहरी दुवै क्षेत्रको विकासमा असन्तुलन पैदा गरेको छ।" — यस भनाइलाई आधार मानी बसाइँसराइका बहुआयामिक प्रभावहरूको विश्लेषण गर्दै यसलाई व्यवस्थित बनाउने प्रभावकारी उपायहरू प्रस्तुत गर्नुहोस्।</span></div>
+            <div class="a">
+
+                <p><span class="step-title">📌 १. परिचय (Introduction):</span></p>
+                <p>मानिसहरूको एक ठाउँबाट अर्को ठाउँमा हुने भौगोलिक स्थानान्तरण नै बसाइँसराइ हो। नेपालमा विगत केही दशकदेखि पहाडबाट तराई र गाउँबाट शहरतर्फ तीव्र बसाइँसराइ भइरहेको छ। यस अनियन्त्रित बसाइँसराइले उद्गम (गाउँ) र गन्तव्य (शहर) दुवै क्षेत्रको सन्तुलित विकासमा गम्भीर चुनौती सिर्जना गरेको छ।</p>
+
+                <div class="mermaid-flow" style="margin:14px 0;">
+                    <div class="mermaid-step root">अनियन्त्रित बसाइँसराइ</div>
+                    <div class="mermaid-arrow">→</div>
+                    <div class="mermaid-step decline">गाउँ: जनशक्ति अभाव</div>
+                    <div class="mermaid-step decline">शहर: अति जनघनत्व</div>
+                    <div class="mermaid-arrow">→</div>
+                    <div class="mermaid-step rise">समाधानका उपायहरू</div>
+                </div>
+
+                <p><span class="step-title">📊 २. बहुआयामिक असन्तुलन र प्रभाव विश्लेषण:</span></p>
+
+                <div class="content-box pink-light" style="margin:10px 0;">
+                    <p><strong>(क) ग्रामीण क्षेत्रमा परेको असर (उद्गम स्थल):</strong></p>
+                    <ul>
+                        <li><strong>जनशक्ति र विकासको अभाव:</strong> गाउँमा युवा र दक्ष जनशक्ति नरहँदा स्थानीय विकास निर्माण र सामाजिक कार्यहरू ठप्प भएका छन्।</li>
+                        <li><strong>कृषि सङ्कट:</strong> खेतीयोग्य जमिन झाडीमा परिणत भएका छन्, जसले राष्ट्रिय खाद्यान्न उत्पादनमा ह्रास ल्याएको छ।</li>
+                        <li><strong>सामाजिक सुन्यता:</strong> गाउँमा वृद्ध आमाबाबु र बालबालिका मात्र बाँकी रहँदा सामाजिक आत्मीयता र चाडपर्वको रौनक हराएको छ।</li>
+                    </ul>
+                </div>
+
+                <div class="content-box amber-light" style="margin:10px 0;">
+                    <p><strong>(ख) सहरी क्षेत्रमा परेको असर (गन्तव्य स्थल):</strong></p>
+                    <ul>
+                        <li><strong>भौतिक पूर्वाधारको सङ्कट:</strong> आवास, सडक, खानेपानी, ढल र विद्युत् प्रणालीले जनसङ्ख्याको चाप धान्न सकेका छैनन्।</li>
+                        <li><strong>पर्यावरणीय र सामाजिक विकृति:</strong> फोहोरमैला व्यवस्थापनमा समस्या, हरियाली पार्कको अभाव, प्रदूषण, सुकुम्बासी समस्या र अपराधमा वृद्धि भएको छ।</li>
+                    </ul>
+                </div>
+
+                <p><span class="step-title">💡 ३. बसाइँसराइलाई व्यवस्थित गर्ने प्रभावकारी उपायहरू:</span></p>
+                <ol>
+                    <li><strong>गाउँमै गुणस्तरीय पूर्वाधार विकास:</strong> ग्रामीण क्षेत्रमा गुणस्तरीय शिक्षा, स्वास्थ्य, सञ्चार र सडक पुर्‍याई मानिसहरूलाई गाउँमै बस्ने वातावरण बनाउने।</li>
+                    <li><strong>स्थानीय रोजगारी र कृषिको आधुनिकीकरण:</strong> कृषिमा अनुदान, यान्त्रीकीकरण र ग्रामीण स्वरोजगार कार्यक्रम सञ्चालन गरी युवाहरूलाई आकर्षित गर्ने।</li>
+                    <li><strong>एकीकृत र व्यवस्थित बस्ती विकास:</strong> छरिएर रहेका ग्रामीण बस्तीहरूलाई एकीकृत गरी आधुनिक सेवा सुविधा प्रदान गर्ने र शहरहरूमा स्मार्ट सिटी (Smart City) अवधारणा लागू गर्ने।</li>
+                    <li><strong>विप्रेषणको उत्पादनमूलक उपयोग:</strong> वैदेशिक रोजगारीबाट भित्रिएको विप्रेषणलाई सेयर बजार, साना उद्योग र कृषि फार्महरूमा लगानी गर्न प्रोत्साहन गर्ने।</li>
+                </ol>
+
+                <p><span class="step-title">🎯 ४. निष्कर्ष (Conclusion):</span></p>
+                <p>बसाइँसराइलाई पूर्ण रूपमा रोक्न नसकिए पनि यसलाई योजनाबद्ध र सन्तुलित बनाउनु आजको मुख्य आवश्यकता हो। सङ्घीयताको सही कार्यान्वयन गरी गाउँ-गाउँमा अधिकार र सुविधाहरू पुर्‍याउन सकेमा मात्र बसाइँसराइको नकारात्मक प्रभाव कम गरी दिगो विकास हासिल गर्न सकिन्छ।</p>
+
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <i class="fas fa-lightbulb"></i>
+            <strong>परीक्षा सुझाव:</strong> १ अङ्कमा सिधा १–२ वाक्य (मुख्य प्रभाव उल्लेख), ५ अङ्कमा परिचय + ५ बुँदा + निष्कर्ष, र ८ अङ्कमा ४-चरण ढाँचा (परिचय → गाउँ/शहर दुवै पक्षको विश्लेषण → ४ समाधान उपाय → निष्कर्ष) अनिवार्य पालना गर्नुहोस्। विप्रेषण (Remittance), जनसाङ्ख्यिकीय असन्तुलन, सुकुम्बासीकरण, र स्मार्ट सिटी जस्ता शब्दहरूको सही प्रयोगले अङ्क बढाउँछ।
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer-copy">
+            <span><i class="fas fa-book"></i> कक्षा १२ · एकाइ ९ · पाठ ८ — बसाइँसराइको प्रभाव</span>
+            <span class="highlight"><i class="fas fa-user-edit"></i> Prepared by: Narayan Sir</span>
+            <span><i class="fas fa-envelope"></i> nregmi511@gmail.com</span>
+        </div>
+
+    </div>
+
+    <button id="scrollUpBtn" aria-label="माथि जानुहोस्">↑</button>
+
+    <script>
+        const scrollUpBtn = document.getElementById('scrollUpBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 420) scrollUpBtn.classList.add('visible');
+            else scrollUpBtn.classList.remove('visible');
+        });
+        scrollUpBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
